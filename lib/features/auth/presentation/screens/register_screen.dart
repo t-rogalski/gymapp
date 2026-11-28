@@ -27,7 +27,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   bool _obscurePassword = true;
   bool _obscureConfirm = true;
 
-  static const _goals = {'hypertrophy': 'Masa', 'strength': 'Siła'};
+  static const _goals = {'hypertrophy': 'Hipertrofia', 'strength': 'Siła'};
   static const _equipmentOptions = {
     'barbell': 'Sztanga',
     'dumbbell': 'Hantle',
