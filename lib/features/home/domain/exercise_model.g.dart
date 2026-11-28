@@ -11,7 +11,7 @@ _$JointStressImpl _$$JointStressImplFromJson(Map<String, dynamic> json) =>
       shoulder: (json['shoulder'] as num?)?.toInt() ?? 0,
       elbow: (json['elbow'] as num?)?.toInt() ?? 0,
       knee: (json['knee'] as num?)?.toInt() ?? 0,
-      lowerBack: (json['lowerBack'] as num?)?.toInt() ?? 0,
+      lowerBack: (json['lower_back'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$$JointStressImplToJson(_$JointStressImpl instance) =>
@@ -19,68 +19,71 @@ Map<String, dynamic> _$$JointStressImplToJson(_$JointStressImpl instance) =>
       'shoulder': instance.shoulder,
       'elbow': instance.elbow,
       'knee': instance.knee,
-      'lowerBack': instance.lowerBack,
+      'lower_back': instance.lowerBack,
     };
 
 _$ExerciseModelImpl _$$ExerciseModelImplFromJson(Map<String, dynamic> json) =>
     _$ExerciseModelImpl(
       id: json['id'] as String,
       name: json['name'] as String,
-      primaryMuscles: (json['primaryMuscles'] as List<dynamic>)
+      primaryMuscles: (json['primary_muscles'] as List<dynamic>)
           .map((e) => e as String)
           .toList(),
       secondaryMuscles:
-          (json['secondaryMuscles'] as List<dynamic>?)
+          (json['secondary_muscles'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??
           const [],
       movementPattern: $enumDecode(
         _$MovementPatternEnumMap,
-        json['movementPattern'],
+        json['movement_pattern'],
       ),
-      exerciseRole: $enumDecode(_$ExerciseRoleEnumMap, json['exerciseRole']),
+      exerciseRole: $enumDecode(_$ExerciseRoleEnumMap, json['exercise_role']),
       equipment: $enumDecode(_$EquipmentEnumMap, json['equipment']),
       laterality: $enumDecode(_$LateralityEnumMap, json['laterality']),
-      fatigueScore: (json['fatigueScore'] as num?)?.toInt() ?? 2,
-      recoveryCost: (json['recoveryCost'] as num?)?.toInt() ?? 2,
-      axialLoad: (json['axialLoad'] as num?)?.toInt() ?? 1,
+      fatigueScore: (json['fatigue_score'] as num?)?.toInt() ?? 2,
+      recoveryCost: (json['recovery_cost'] as num?)?.toInt() ?? 2,
+      axialLoad: (json['axial_load'] as num?)?.toInt() ?? 1,
       stability: (json['stability'] as num?)?.toInt() ?? 2,
-      skillRequirement: (json['skillRequirement'] as num?)?.toInt() ?? 2,
+      skillRequirement: (json['skill_requirement'] as num?)?.toInt() ?? 2,
       sfr: (json['sfr'] as num?)?.toInt() ?? 3,
-      lengthBias: $enumDecode(_$LengthBiasEnumMap, json['lengthBias']),
-      loadingScheme: $enumDecode(_$LoadingSchemeEnumMap, json['loadingScheme']),
+      lengthBias: $enumDecode(_$LengthBiasEnumMap, json['length_bias']),
+      loadingScheme: $enumDecode(
+        _$LoadingSchemeEnumMap,
+        json['loading_scheme'],
+      ),
       jointStress: JointStress.fromJson(
-        json['jointStress'] as Map<String, dynamic>,
+        json['joint_stress'] as Map<String, dynamic>,
       ),
       sets: (json['sets'] as num?)?.toInt() ?? 3,
       reps: (json['reps'] as num?)?.toInt() ?? 10,
-      restSeconds: (json['restSeconds'] as num?)?.toInt() ?? 90,
-      emojiIcon: json['emojiIcon'] as String? ?? '',
+      restSeconds: (json['rest_seconds'] as num?)?.toInt() ?? 90,
+      emojiIcon: json['emoji_icon'] as String? ?? '',
     );
 
 Map<String, dynamic> _$$ExerciseModelImplToJson(_$ExerciseModelImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
-      'primaryMuscles': instance.primaryMuscles,
-      'secondaryMuscles': instance.secondaryMuscles,
-      'movementPattern': _$MovementPatternEnumMap[instance.movementPattern]!,
-      'exerciseRole': _$ExerciseRoleEnumMap[instance.exerciseRole]!,
+      'primary_muscles': instance.primaryMuscles,
+      'secondary_muscles': instance.secondaryMuscles,
+      'movement_pattern': _$MovementPatternEnumMap[instance.movementPattern]!,
+      'exercise_role': _$ExerciseRoleEnumMap[instance.exerciseRole]!,
       'equipment': _$EquipmentEnumMap[instance.equipment]!,
       'laterality': _$LateralityEnumMap[instance.laterality]!,
-      'fatigueScore': instance.fatigueScore,
-      'recoveryCost': instance.recoveryCost,
-      'axialLoad': instance.axialLoad,
+      'fatigue_score': instance.fatigueScore,
+      'recovery_cost': instance.recoveryCost,
+      'axial_load': instance.axialLoad,
       'stability': instance.stability,
-      'skillRequirement': instance.skillRequirement,
+      'skill_requirement': instance.skillRequirement,
       'sfr': instance.sfr,
-      'lengthBias': _$LengthBiasEnumMap[instance.lengthBias]!,
-      'loadingScheme': _$LoadingSchemeEnumMap[instance.loadingScheme]!,
-      'jointStress': instance.jointStress,
+      'length_bias': _$LengthBiasEnumMap[instance.lengthBias]!,
+      'loading_scheme': _$LoadingSchemeEnumMap[instance.loadingScheme]!,
+      'joint_stress': instance.jointStress,
       'sets': instance.sets,
       'reps': instance.reps,
-      'restSeconds': instance.restSeconds,
-      'emojiIcon': instance.emojiIcon,
+      'rest_seconds': instance.restSeconds,
+      'emoji_icon': instance.emojiIcon,
     };
 
 const _$MovementPatternEnumMap = {

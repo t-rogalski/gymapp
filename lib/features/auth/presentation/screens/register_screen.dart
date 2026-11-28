@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../providers/auth_provider.dart';
+import '../../../../core/network/api_exception.dart';
 
 class RegisterScreen extends ConsumerStatefulWidget {
   const RegisterScreen({super.key});
@@ -12,22 +13,32 @@ class RegisterScreen extends ConsumerStatefulWidget {
 }
 
 class _RegisterScreenState extends ConsumerState<RegisterScreen> {
-  final _nameController = TextEditingController();
-  final _emailController = TextEditingController();
+  final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmController = TextEditingController();
 
-  String _fitnessLevel = 'beginner';
+  String _experienceLevel = 'beginner';
+  String _goal = 'hypertrophy';
+  final Set<String> _equipment = {'dumbbell'};
   double _weightKg = 75.0;
   int _heightCm = 175;
+  int _birthYear = 2000;
   bool _isLoading = false;
   bool _obscurePassword = true;
   bool _obscureConfirm = true;
 
+  static const _goals = {'hypertrophy': 'Masa', 'strength': 'Siła'};
+  static const _equipmentOptions = {
+    'barbell': 'Sztanga',
+    'dumbbell': 'Hantle',
+    'cable': 'Wyciągi',
+    'machine': 'Maszyny',
+    'pullUpBar': 'Drążek',
+  };
+
   @override
   void dispose() {
-    _nameController.dispose();
-    _emailController.dispose();
+    _usernameController.dispose();
     _passwordController.dispose();
     _confirmController.dispose();
     super.dispose();
@@ -35,11 +46,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
   int get _passwordStrength {
     final p = _passwordController.text;
-    if (p.length < 6) return 0;
-    int score = 1;
-    if (p.length >= 8) score++;
-    if (RegExp(r'[A-Z]').hasMatch(p) && RegExp(r'[0-9]').hasMatch(p)) score++;
-    return score;
+    if (p.length < 8) return 0;
+    final met = [
+      RegExp(r'[A-Z]'),
+      RegExp(r'[a-z]'),
+      RegExp(r'\d'),
+    ].where((r) => r.hasMatch(p)).length;
+    return met <= 1 ? 1 : met; // 1 = słabe, 2 = średnie, 3 = silne
   }
 
   Color get _strengthColor {
@@ -69,16 +82,19 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   }
 
   String? _validate() {
-    if (_nameController.text.trim().isEmpty) return 'Podaj imię';
     if (!RegExp(
-      r'^[^@]+@[^@]+\.[^@]+',
-    ).hasMatch(_emailController.text.trim())) {
-      return 'Nieprawidłowy adres e-mail';
+      r'^[a-zA-Z0-9_]{3,30}$',
+    ).hasMatch(_usernameController.text.trim())) {
+      return 'Nazwa użytkownika: 3–30 znaków (litery, cyfry, _)';
     }
-    if (_passwordController.text.length < 6)
-      return 'Hasło musi mieć min. 6 znaków';
-    if (_passwordController.text != _confirmController.text)
-      return 'Hasła nie są zgodne';
+    final p = _passwordController.text;
+    if (p.length < 8) return 'Hasło musi mieć min. 8 znaków';
+    if (!RegExp(r'[A-Z]').hasMatch(p) ||
+        !RegExp(r'[a-z]').hasMatch(p) ||
+        !RegExp(r'\d').hasMatch(p)) {
+      return 'Hasło musi zawierać wielką i małą literę oraz cyfrę';
+    }
+    if (p != _confirmController.text) return 'Hasła nie są zgodne';
     return null;
   }
 
@@ -96,17 +112,32 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     await ref
         .read(authNotifierProvider.notifier)
         .register(
-          name: _nameController.text.trim(),
-          email: _emailController.text.trim(),
+          username: _usernameController.text.trim(),
           password: _passwordController.text,
-          fitnessLevel: _fitnessLevel,
-          weightKg: _weightKg,
+          birthYear: _birthYear,
           heightCm: _heightCm,
+          weightKg: _weightKg,
+          experienceLevel: _experienceLevel,
+          goal: _goal,
+          availableEquipment: _equipment.toList(),
         );
 
     if (!mounted) return;
     setState(() => _isLoading = false);
-    // Navigation is handled automatically by GoRouter redirect + refreshListenable
+
+    final authState = ref.read(authNotifierProvider);
+    if (authState.hasError) {
+      final err = authState.error;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            err is ApiException ? err.message : 'Coś poszło nie tak',
+          ),
+          backgroundColor: Colors.red.shade400,
+        ),
+      );
+    }
+    // nawigacja: GoRouter redirect + refreshListenable
   }
 
   @override
@@ -129,23 +160,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 ),
                 const SizedBox(height: 32),
 
-                // Name
+                // Username field
                 TextField(
-                  controller: _nameController,
+                  controller: _usernameController,
+                  autocorrect: false,
                   decoration: const InputDecoration(
-                    hintText: 'Imię i nazwisko',
+                    hintText: 'Nazwa użytkownika',
                     prefixIcon: Icon(Icons.person_outline),
-                  ),
-                ),
-                const SizedBox(height: 16),
-
-                // Email
-                TextField(
-                  controller: _emailController,
-                  keyboardType: TextInputType.emailAddress,
-                  decoration: const InputDecoration(
-                    hintText: 'Adres e-mail',
-                    prefixIcon: Icon(Icons.email_outlined),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -224,22 +245,25 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // Fitness level
+                // Poziom zaawansowania
                 SegmentedButton<String>(
                   segments: const [
                     ButtonSegment(
                       value: 'beginner',
                       label: Text('Początkujący'),
                     ),
-                    ButtonSegment(value: 'intermediate', label: Text('Średni')),
+                    ButtonSegment(
+                      value: 'intermediate',
+                      label: Text('Średniozaawansowany'),
+                    ),
                     ButtonSegment(
                       value: 'advanced',
                       label: Text('Zaawansowany'),
                     ),
                   ],
-                  selected: {_fitnessLevel},
+                  selected: {_experienceLevel},
                   onSelectionChanged: (v) =>
-                      setState(() => _fitnessLevel = v.first),
+                      setState(() => _experienceLevel = v.first),
                   style: SegmentedButton.styleFrom(
                     selectedBackgroundColor: AppColors.sage,
                     selectedForegroundColor: AppColors.warmWhite,
@@ -247,50 +271,78 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 ),
                 const SizedBox(height: 20),
 
-                // Weight slider
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Waga',
-                      style: TextStyle(color: AppColors.textSecondary),
-                    ),
-                    Text(
-                      '${_weightKg.toStringAsFixed(1)} kg',
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                  ],
-                ),
-                Slider(
+                // Waga slider
+                _SliderField(
+                  label: 'Waga',
                   value: _weightKg,
                   min: 40,
                   max: 150,
                   divisions: 220,
-                  activeColor: AppColors.sageMid,
-                  onChanged: (v) => setState(() => _weightKg = v),
+                  unit: 'kg',
+                  decimals: 1,
+                  onChanged: (v) =>
+                      setState(() => _weightKg = (v * 10).round() / 10),
                 ),
+                const SizedBox(height: 8),
 
-                // Height slider
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      'Wzrost',
-                      style: TextStyle(color: AppColors.textSecondary),
-                    ),
-                    Text(
-                      '$_heightCm cm',
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                  ],
-                ),
-                Slider(
+                // Wzrost slider
+                _SliderField(
+                  label: 'Wzrost',
                   value: _heightCm.toDouble(),
                   min: 140,
                   max: 220,
                   divisions: 80,
-                  activeColor: AppColors.sageMid,
+                  unit: 'cm',
                   onChanged: (v) => setState(() => _heightCm = v.round()),
+                ),
+                const SizedBox(height: 8),
+
+                // Rok urodzenia slider
+                _SliderField(
+                  label: 'Rok urodzenia',
+                  value: _birthYear.toDouble(),
+                  min: 1940,
+                  max: (DateTime.now().year - 10).toDouble(),
+                  divisions: DateTime.now().year - 10 - 1940,
+                  unit: '',
+                  onChanged: (v) => setState(() => _birthYear = v.round()),
+                ),
+                const SizedBox(height: 12),
+                const SizedBox(height: 12),
+
+                // Cel
+                SegmentedButton<String>(
+                  segments: [
+                    for (final e in _goals.entries)
+                      ButtonSegment(value: e.key, label: Text(e.value)),
+                  ],
+                  selected: {_goal},
+                  onSelectionChanged: (v) => setState(() => _goal = v.first),
+                  style: SegmentedButton.styleFrom(
+                    selectedBackgroundColor: AppColors.sage,
+                    selectedForegroundColor: AppColors.warmWhite,
+                  ),
+                ),
+                const SizedBox(height: 16),
+
+                // Sprzęt
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final e in _equipmentOptions.entries)
+                        FilterChip(
+                          label: Text(e.value),
+                          selected: _equipment.contains(e.key),
+                          onSelected: (on) => setState(
+                            () => on
+                                ? _equipment.add(e.key)
+                                : _equipment.remove(e.key),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 24),
 
@@ -340,6 +392,171 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _SliderField extends StatelessWidget {
+  const _SliderField({
+    required this.label,
+    required this.value,
+    required this.min,
+    required this.max,
+    required this.unit,
+    required this.onChanged,
+    this.divisions,
+    this.decimals = 0,
+  });
+
+  final String label;
+  final double value;
+  final double min;
+  final double max;
+  final String unit; // np. 'kg', 'cm' albo '' dla roku
+  final int? divisions;
+  final int decimals; // ile miejsc po przecinku (waga: 1)
+  final ValueChanged<double> onChanged;
+
+  String _format(double v) => v.toStringAsFixed(decimals);
+
+  Future<void> _edit(BuildContext context) async {
+    final result = await showDialog<double>(
+      context: context,
+      builder: (_) => _NumberInputDialog(
+        title: label,
+        initial: value,
+        min: min,
+        max: max,
+        unit: unit,
+        decimals: decimals,
+      ),
+    );
+    if (result != null) onChanged(result);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(label, style: const TextStyle(color: AppColors.textSecondary)),
+            InkWell(
+              borderRadius: BorderRadius.circular(8),
+              onTap: () => _edit(context),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                child: Row(
+                  children: [
+                    Text(
+                      unit.isEmpty ? _format(value) : '${_format(value)} $unit',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.sageDark,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    const Icon(
+                      Icons.edit_outlined,
+                      size: 14,
+                      color: AppColors.sageDark,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+        Slider(
+          value: value.clamp(min, max),
+          min: min,
+          max: max,
+          divisions: divisions,
+          activeColor: AppColors.sageMid,
+          onChanged: onChanged,
+        ),
+      ],
+    );
+  }
+}
+
+class _NumberInputDialog extends StatefulWidget {
+  const _NumberInputDialog({
+    required this.title,
+    required this.initial,
+    required this.min,
+    required this.max,
+    required this.unit,
+    required this.decimals,
+  });
+
+  final String title;
+  final double initial;
+  final double min;
+  final double max;
+  final String unit;
+  final int decimals;
+
+  @override
+  State<_NumberInputDialog> createState() => _NumberInputDialogState();
+}
+
+class _NumberInputDialogState extends State<_NumberInputDialog> {
+  late final TextEditingController _controller;
+  String? _errorText;
+
+  String _format(double v) => v.toStringAsFixed(widget.decimals);
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: _format(widget.initial));
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final parsed = double.tryParse(
+      _controller.text.trim().replaceAll(',', '.'),
+    );
+    if (parsed == null || parsed < widget.min || parsed > widget.max) {
+      setState(() {
+        _errorText =
+            'Podaj wartość od ${_format(widget.min)} do ${_format(widget.max)}';
+      });
+      return;
+    }
+    Navigator.pop(context, parsed);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(widget.title),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        keyboardType: TextInputType.numberWithOptions(
+          decimal: widget.decimals > 0,
+        ),
+        decoration: InputDecoration(
+          suffixText: widget.unit.isEmpty ? null : widget.unit,
+          errorText: _errorText,
+        ),
+        onSubmitted: (_) => _submit(),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Anuluj'),
+        ),
+        TextButton(onPressed: _submit, child: const Text('OK')),
+      ],
     );
   }
 }

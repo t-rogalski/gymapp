@@ -13,15 +13,15 @@ _$GeneratorConfigImpl _$$GeneratorConfigImplFromJson(
       (json['goals'] as List<dynamic>?)?.map((e) => e as String).toList() ??
       const [],
   level: json['level'] as String? ?? 'intermediate',
-  daysPerWeek: (json['daysPerWeek'] as num?)?.toInt() ?? 4,
+  daysPerWeek: (json['days_per_week'] as num?)?.toInt() ?? 4,
   availableEquipment:
-      (json['availableEquipment'] as List<dynamic>?)
+      (json['available_equipment'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList() ??
       const [],
-  sessionMinutes: (json['sessionMinutes'] as num?)?.toInt() ?? 60,
+  sessionMinutes: (json['session_minutes'] as num?)?.toInt() ?? 60,
   injuredJoints:
-      (json['injuredJoints'] as List<dynamic>?)
+      (json['injured_joints'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList() ??
       const [],
@@ -33,9 +33,9 @@ Map<String, dynamic> _$$GeneratorConfigImplToJson(
 ) => <String, dynamic>{
   'goals': instance.goals,
   'level': instance.level,
-  'daysPerWeek': instance.daysPerWeek,
-  'availableEquipment': instance.availableEquipment,
-  'sessionMinutes': instance.sessionMinutes,
-  'injuredJoints': instance.injuredJoints,
+  'days_per_week': instance.daysPerWeek,
+  'available_equipment': instance.availableEquipment,
+  'session_minutes': instance.sessionMinutes,
+  'injured_joints': instance.injuredJoints,
   'seed': instance.seed,
 };

@@ -8,44 +8,34 @@ part of 'user_model.dart';
 
 _$UserModelImpl _$$UserModelImplFromJson(Map<String, dynamic> json) =>
     _$UserModelImpl(
-      id: json['id'] as String,
-      name: json['name'] as String,
-      email: json['email'] as String,
-      avatarInitials: json['avatarInitials'] as String? ?? '',
-      workoutsCompleted: (json['workoutsCompleted'] as num?)?.toInt() ?? 0,
-      currentStreak: (json['currentStreak'] as num?)?.toInt() ?? 0,
-      weightKg: (json['weightKg'] as num?)?.toDouble() ?? 0.0,
-      heightCm: (json['heightCm'] as num?)?.toInt() ?? 0,
-      fitnessLevel: json['fitnessLevel'] as String? ?? 'beginner',
-      fitnessGoals:
-          (json['fitnessGoals'] as List<dynamic>?)
-              ?.map((e) => e as String)
-              .toList() ??
-          const [],
+      id: _idFromJson(json['id']),
+      username: json['username'] as String,
+      birthYear: (json['birth_year'] as num).toInt(),
+      heightCm: (json['height_cm'] as num).toInt(),
+      weightKg: _doubleFromJson(json['weight_kg']),
+      experienceLevel: json['experience_level'] as String? ?? 'beginner',
+      goal: json['goal'] as String? ?? '',
       availableEquipment:
-          (json['availableEquipment'] as List<dynamic>?)
+          (json['available_equipment'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??
-          const [],
-      injuredJoints:
-          (json['injuredJoints'] as List<dynamic>?)
+          const <String>[],
+      injuries:
+          (json['injuries'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??
-          const [],
+          const <String>[],
     );
 
 Map<String, dynamic> _$$UserModelImplToJson(_$UserModelImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'name': instance.name,
-      'email': instance.email,
-      'avatarInitials': instance.avatarInitials,
-      'workoutsCompleted': instance.workoutsCompleted,
-      'currentStreak': instance.currentStreak,
-      'weightKg': instance.weightKg,
-      'heightCm': instance.heightCm,
-      'fitnessLevel': instance.fitnessLevel,
-      'fitnessGoals': instance.fitnessGoals,
-      'availableEquipment': instance.availableEquipment,
-      'injuredJoints': instance.injuredJoints,
+      'username': instance.username,
+      'birth_year': instance.birthYear,
+      'height_cm': instance.heightCm,
+      'weight_kg': instance.weightKg,
+      'experience_level': instance.experienceLevel,
+      'goal': instance.goal,
+      'available_equipment': instance.availableEquipment,
+      'injuries': instance.injuries,
     };

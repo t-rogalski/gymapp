@@ -14,7 +14,7 @@ class HomeScreen extends ConsumerWidget {
     final user = ref.watch(authNotifierProvider).valueOrNull;
     final plans = ref.watch(workoutPlansNotifierProvider);
     final active = ref.watch(activePlanProvider);
-    final firstName = user?.name.split(' ').first ?? 'Użytkowniku';
+    // final firstName = user?.name.split(' ').first ?? 'Użytkowniku';
 
     return Scaffold(
       body: SafeArea(
@@ -31,7 +31,7 @@ class HomeScreen extends ConsumerWidget {
                 const SizedBox(height: 8),
                 // Greeting
                 Text(
-                  'Cześć, $firstName!',
+                  'Cześć, firstName!',
                   style: const TextStyle(
                     fontSize: 26,
                     fontWeight: FontWeight.w700,
@@ -41,16 +41,16 @@ class HomeScreen extends ConsumerWidget {
                 const SizedBox(height: 16),
 
                 // Quick stats pills
-                Row(
-                  children: [
-                    _StatPill(label: 'Seria: ${user?.currentStreak ?? 12} dni'),
-                    const SizedBox(width: 8),
-                    _StatPill(label: 'Sesje: ${user?.workoutsCompleted ?? 47}'),
-                    const SizedBox(width: 8),
-                    const _StatPill(label: 'Zmiana: -2.5kg'),
-                  ],
-                ),
-                const SizedBox(height: 28),
+                // Row(
+                //   children: [
+                //     _StatPill(label: 'Seria: ${user?.currentStreak ?? 12} dni'),
+                //     const SizedBox(width: 8),
+                //     _StatPill(label: 'Sesje: ${user?.workoutsCompleted ?? 47}'),
+                //     const SizedBox(width: 8),
+                //     const _StatPill(label: 'Zmiana: -2.5kg'),
+                //   ],
+                // ),
+                // const SizedBox(height: 28),
 
                 // Active plan section
                 if (active != null) ...[

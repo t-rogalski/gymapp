@@ -21,18 +21,17 @@ UserModel _$UserModelFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$UserModel {
+  @JsonKey(fromJson: _idFromJson)
   String get id => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  String get email => throw _privateConstructorUsedError;
-  String get avatarInitials => throw _privateConstructorUsedError;
-  int get workoutsCompleted => throw _privateConstructorUsedError;
-  int get currentStreak => throw _privateConstructorUsedError;
-  double get weightKg => throw _privateConstructorUsedError;
+  String get username => throw _privateConstructorUsedError;
+  int get birthYear => throw _privateConstructorUsedError;
   int get heightCm => throw _privateConstructorUsedError;
-  String get fitnessLevel => throw _privateConstructorUsedError;
-  List<String> get fitnessGoals => throw _privateConstructorUsedError;
+  @JsonKey(fromJson: _doubleFromJson)
+  double get weightKg => throw _privateConstructorUsedError;
+  String get experienceLevel => throw _privateConstructorUsedError;
+  String get goal => throw _privateConstructorUsedError;
   List<String> get availableEquipment => throw _privateConstructorUsedError;
-  List<String> get injuredJoints => throw _privateConstructorUsedError;
+  List<String> get injuries => throw _privateConstructorUsedError;
 
   /// Serializes this UserModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -50,18 +49,15 @@ abstract class $UserModelCopyWith<$Res> {
       _$UserModelCopyWithImpl<$Res, UserModel>;
   @useResult
   $Res call({
-    String id,
-    String name,
-    String email,
-    String avatarInitials,
-    int workoutsCompleted,
-    int currentStreak,
-    double weightKg,
+    @JsonKey(fromJson: _idFromJson) String id,
+    String username,
+    int birthYear,
     int heightCm,
-    String fitnessLevel,
-    List<String> fitnessGoals,
+    @JsonKey(fromJson: _doubleFromJson) double weightKg,
+    String experienceLevel,
+    String goal,
     List<String> availableEquipment,
-    List<String> injuredJoints,
+    List<String> injuries,
   });
 }
 
@@ -81,17 +77,14 @@ class _$UserModelCopyWithImpl<$Res, $Val extends UserModel>
   @override
   $Res call({
     Object? id = null,
-    Object? name = null,
-    Object? email = null,
-    Object? avatarInitials = null,
-    Object? workoutsCompleted = null,
-    Object? currentStreak = null,
-    Object? weightKg = null,
+    Object? username = null,
+    Object? birthYear = null,
     Object? heightCm = null,
-    Object? fitnessLevel = null,
-    Object? fitnessGoals = null,
+    Object? weightKg = null,
+    Object? experienceLevel = null,
+    Object? goal = null,
     Object? availableEquipment = null,
-    Object? injuredJoints = null,
+    Object? injuries = null,
   }) {
     return _then(
       _value.copyWith(
@@ -99,49 +92,37 @@ class _$UserModelCopyWithImpl<$Res, $Val extends UserModel>
                 ? _value.id
                 : id // ignore: cast_nullable_to_non_nullable
                       as String,
-            name: null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
+            username: null == username
+                ? _value.username
+                : username // ignore: cast_nullable_to_non_nullable
                       as String,
-            email: null == email
-                ? _value.email
-                : email // ignore: cast_nullable_to_non_nullable
-                      as String,
-            avatarInitials: null == avatarInitials
-                ? _value.avatarInitials
-                : avatarInitials // ignore: cast_nullable_to_non_nullable
-                      as String,
-            workoutsCompleted: null == workoutsCompleted
-                ? _value.workoutsCompleted
-                : workoutsCompleted // ignore: cast_nullable_to_non_nullable
+            birthYear: null == birthYear
+                ? _value.birthYear
+                : birthYear // ignore: cast_nullable_to_non_nullable
                       as int,
-            currentStreak: null == currentStreak
-                ? _value.currentStreak
-                : currentStreak // ignore: cast_nullable_to_non_nullable
+            heightCm: null == heightCm
+                ? _value.heightCm
+                : heightCm // ignore: cast_nullable_to_non_nullable
                       as int,
             weightKg: null == weightKg
                 ? _value.weightKg
                 : weightKg // ignore: cast_nullable_to_non_nullable
                       as double,
-            heightCm: null == heightCm
-                ? _value.heightCm
-                : heightCm // ignore: cast_nullable_to_non_nullable
-                      as int,
-            fitnessLevel: null == fitnessLevel
-                ? _value.fitnessLevel
-                : fitnessLevel // ignore: cast_nullable_to_non_nullable
+            experienceLevel: null == experienceLevel
+                ? _value.experienceLevel
+                : experienceLevel // ignore: cast_nullable_to_non_nullable
                       as String,
-            fitnessGoals: null == fitnessGoals
-                ? _value.fitnessGoals
-                : fitnessGoals // ignore: cast_nullable_to_non_nullable
-                      as List<String>,
+            goal: null == goal
+                ? _value.goal
+                : goal // ignore: cast_nullable_to_non_nullable
+                      as String,
             availableEquipment: null == availableEquipment
                 ? _value.availableEquipment
                 : availableEquipment // ignore: cast_nullable_to_non_nullable
                       as List<String>,
-            injuredJoints: null == injuredJoints
-                ? _value.injuredJoints
-                : injuredJoints // ignore: cast_nullable_to_non_nullable
+            injuries: null == injuries
+                ? _value.injuries
+                : injuries // ignore: cast_nullable_to_non_nullable
                       as List<String>,
           )
           as $Val,
@@ -159,18 +140,15 @@ abstract class _$$UserModelImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
-    String id,
-    String name,
-    String email,
-    String avatarInitials,
-    int workoutsCompleted,
-    int currentStreak,
-    double weightKg,
+    @JsonKey(fromJson: _idFromJson) String id,
+    String username,
+    int birthYear,
     int heightCm,
-    String fitnessLevel,
-    List<String> fitnessGoals,
+    @JsonKey(fromJson: _doubleFromJson) double weightKg,
+    String experienceLevel,
+    String goal,
     List<String> availableEquipment,
-    List<String> injuredJoints,
+    List<String> injuries,
   });
 }
 
@@ -189,17 +167,14 @@ class __$$UserModelImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? name = null,
-    Object? email = null,
-    Object? avatarInitials = null,
-    Object? workoutsCompleted = null,
-    Object? currentStreak = null,
-    Object? weightKg = null,
+    Object? username = null,
+    Object? birthYear = null,
     Object? heightCm = null,
-    Object? fitnessLevel = null,
-    Object? fitnessGoals = null,
+    Object? weightKg = null,
+    Object? experienceLevel = null,
+    Object? goal = null,
     Object? availableEquipment = null,
-    Object? injuredJoints = null,
+    Object? injuries = null,
   }) {
     return _then(
       _$UserModelImpl(
@@ -207,49 +182,37 @@ class __$$UserModelImplCopyWithImpl<$Res>
             ? _value.id
             : id // ignore: cast_nullable_to_non_nullable
                   as String,
-        name: null == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
+        username: null == username
+            ? _value.username
+            : username // ignore: cast_nullable_to_non_nullable
                   as String,
-        email: null == email
-            ? _value.email
-            : email // ignore: cast_nullable_to_non_nullable
-                  as String,
-        avatarInitials: null == avatarInitials
-            ? _value.avatarInitials
-            : avatarInitials // ignore: cast_nullable_to_non_nullable
-                  as String,
-        workoutsCompleted: null == workoutsCompleted
-            ? _value.workoutsCompleted
-            : workoutsCompleted // ignore: cast_nullable_to_non_nullable
+        birthYear: null == birthYear
+            ? _value.birthYear
+            : birthYear // ignore: cast_nullable_to_non_nullable
                   as int,
-        currentStreak: null == currentStreak
-            ? _value.currentStreak
-            : currentStreak // ignore: cast_nullable_to_non_nullable
+        heightCm: null == heightCm
+            ? _value.heightCm
+            : heightCm // ignore: cast_nullable_to_non_nullable
                   as int,
         weightKg: null == weightKg
             ? _value.weightKg
             : weightKg // ignore: cast_nullable_to_non_nullable
                   as double,
-        heightCm: null == heightCm
-            ? _value.heightCm
-            : heightCm // ignore: cast_nullable_to_non_nullable
-                  as int,
-        fitnessLevel: null == fitnessLevel
-            ? _value.fitnessLevel
-            : fitnessLevel // ignore: cast_nullable_to_non_nullable
+        experienceLevel: null == experienceLevel
+            ? _value.experienceLevel
+            : experienceLevel // ignore: cast_nullable_to_non_nullable
                   as String,
-        fitnessGoals: null == fitnessGoals
-            ? _value._fitnessGoals
-            : fitnessGoals // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
+        goal: null == goal
+            ? _value.goal
+            : goal // ignore: cast_nullable_to_non_nullable
+                  as String,
         availableEquipment: null == availableEquipment
             ? _value._availableEquipment
             : availableEquipment // ignore: cast_nullable_to_non_nullable
                   as List<String>,
-        injuredJoints: null == injuredJoints
-            ? _value._injuredJoints
-            : injuredJoints // ignore: cast_nullable_to_non_nullable
+        injuries: null == injuries
+            ? _value._injuries
+            : injuries // ignore: cast_nullable_to_non_nullable
                   as List<String>,
       ),
     );
@@ -258,60 +221,42 @@ class __$$UserModelImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$UserModelImpl implements _UserModel {
+class _$UserModelImpl extends _UserModel {
   const _$UserModelImpl({
-    required this.id,
-    required this.name,
-    required this.email,
-    this.avatarInitials = '',
-    this.workoutsCompleted = 0,
-    this.currentStreak = 0,
-    this.weightKg = 0.0,
-    this.heightCm = 0,
-    this.fitnessLevel = 'beginner',
-    final List<String> fitnessGoals = const [],
-    final List<String> availableEquipment = const [],
-    final List<String> injuredJoints = const [],
-  }) : _fitnessGoals = fitnessGoals,
-       _availableEquipment = availableEquipment,
-       _injuredJoints = injuredJoints;
+    @JsonKey(fromJson: _idFromJson) required this.id,
+    required this.username,
+    required this.birthYear,
+    required this.heightCm,
+    @JsonKey(fromJson: _doubleFromJson) required this.weightKg,
+    this.experienceLevel = 'beginner',
+    this.goal = '',
+    final List<String> availableEquipment = const <String>[],
+    final List<String> injuries = const <String>[],
+  }) : _availableEquipment = availableEquipment,
+       _injuries = injuries,
+       super._();
 
   factory _$UserModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$UserModelImplFromJson(json);
 
   @override
+  @JsonKey(fromJson: _idFromJson)
   final String id;
   @override
-  final String name;
+  final String username;
   @override
-  final String email;
+  final int birthYear;
   @override
-  @JsonKey()
-  final String avatarInitials;
+  final int heightCm;
   @override
-  @JsonKey()
-  final int workoutsCompleted;
-  @override
-  @JsonKey()
-  final int currentStreak;
-  @override
-  @JsonKey()
+  @JsonKey(fromJson: _doubleFromJson)
   final double weightKg;
   @override
   @JsonKey()
-  final int heightCm;
+  final String experienceLevel;
   @override
   @JsonKey()
-  final String fitnessLevel;
-  final List<String> _fitnessGoals;
-  @override
-  @JsonKey()
-  List<String> get fitnessGoals {
-    if (_fitnessGoals is EqualUnmodifiableListView) return _fitnessGoals;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_fitnessGoals);
-  }
-
+  final String goal;
   final List<String> _availableEquipment;
   @override
   @JsonKey()
@@ -322,18 +267,18 @@ class _$UserModelImpl implements _UserModel {
     return EqualUnmodifiableListView(_availableEquipment);
   }
 
-  final List<String> _injuredJoints;
+  final List<String> _injuries;
   @override
   @JsonKey()
-  List<String> get injuredJoints {
-    if (_injuredJoints is EqualUnmodifiableListView) return _injuredJoints;
+  List<String> get injuries {
+    if (_injuries is EqualUnmodifiableListView) return _injuries;
     // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_injuredJoints);
+    return EqualUnmodifiableListView(_injuries);
   }
 
   @override
   String toString() {
-    return 'UserModel(id: $id, name: $name, email: $email, avatarInitials: $avatarInitials, workoutsCompleted: $workoutsCompleted, currentStreak: $currentStreak, weightKg: $weightKg, heightCm: $heightCm, fitnessLevel: $fitnessLevel, fitnessGoals: $fitnessGoals, availableEquipment: $availableEquipment, injuredJoints: $injuredJoints)';
+    return 'UserModel(id: $id, username: $username, birthYear: $birthYear, heightCm: $heightCm, weightKg: $weightKg, experienceLevel: $experienceLevel, goal: $goal, availableEquipment: $availableEquipment, injuries: $injuries)';
   }
 
   @override
@@ -342,32 +287,22 @@ class _$UserModelImpl implements _UserModel {
         (other.runtimeType == runtimeType &&
             other is _$UserModelImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.email, email) || other.email == email) &&
-            (identical(other.avatarInitials, avatarInitials) ||
-                other.avatarInitials == avatarInitials) &&
-            (identical(other.workoutsCompleted, workoutsCompleted) ||
-                other.workoutsCompleted == workoutsCompleted) &&
-            (identical(other.currentStreak, currentStreak) ||
-                other.currentStreak == currentStreak) &&
-            (identical(other.weightKg, weightKg) ||
-                other.weightKg == weightKg) &&
+            (identical(other.username, username) ||
+                other.username == username) &&
+            (identical(other.birthYear, birthYear) ||
+                other.birthYear == birthYear) &&
             (identical(other.heightCm, heightCm) ||
                 other.heightCm == heightCm) &&
-            (identical(other.fitnessLevel, fitnessLevel) ||
-                other.fitnessLevel == fitnessLevel) &&
-            const DeepCollectionEquality().equals(
-              other._fitnessGoals,
-              _fitnessGoals,
-            ) &&
+            (identical(other.weightKg, weightKg) ||
+                other.weightKg == weightKg) &&
+            (identical(other.experienceLevel, experienceLevel) ||
+                other.experienceLevel == experienceLevel) &&
+            (identical(other.goal, goal) || other.goal == goal) &&
             const DeepCollectionEquality().equals(
               other._availableEquipment,
               _availableEquipment,
             ) &&
-            const DeepCollectionEquality().equals(
-              other._injuredJoints,
-              _injuredJoints,
-            ));
+            const DeepCollectionEquality().equals(other._injuries, _injuries));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -375,17 +310,14 @@ class _$UserModelImpl implements _UserModel {
   int get hashCode => Object.hash(
     runtimeType,
     id,
-    name,
-    email,
-    avatarInitials,
-    workoutsCompleted,
-    currentStreak,
-    weightKg,
+    username,
+    birthYear,
     heightCm,
-    fitnessLevel,
-    const DeepCollectionEquality().hash(_fitnessGoals),
+    weightKg,
+    experienceLevel,
+    goal,
     const DeepCollectionEquality().hash(_availableEquipment),
-    const DeepCollectionEquality().hash(_injuredJoints),
+    const DeepCollectionEquality().hash(_injuries),
   );
 
   /// Create a copy of UserModel
@@ -402,49 +334,43 @@ class _$UserModelImpl implements _UserModel {
   }
 }
 
-abstract class _UserModel implements UserModel {
+abstract class _UserModel extends UserModel {
   const factory _UserModel({
-    required final String id,
-    required final String name,
-    required final String email,
-    final String avatarInitials,
-    final int workoutsCompleted,
-    final int currentStreak,
-    final double weightKg,
-    final int heightCm,
-    final String fitnessLevel,
-    final List<String> fitnessGoals,
+    @JsonKey(fromJson: _idFromJson) required final String id,
+    required final String username,
+    required final int birthYear,
+    required final int heightCm,
+    @JsonKey(fromJson: _doubleFromJson) required final double weightKg,
+    final String experienceLevel,
+    final String goal,
     final List<String> availableEquipment,
-    final List<String> injuredJoints,
+    final List<String> injuries,
   }) = _$UserModelImpl;
+  const _UserModel._() : super._();
 
   factory _UserModel.fromJson(Map<String, dynamic> json) =
       _$UserModelImpl.fromJson;
 
   @override
+  @JsonKey(fromJson: _idFromJson)
   String get id;
   @override
-  String get name;
+  String get username;
   @override
-  String get email;
-  @override
-  String get avatarInitials;
-  @override
-  int get workoutsCompleted;
-  @override
-  int get currentStreak;
-  @override
-  double get weightKg;
+  int get birthYear;
   @override
   int get heightCm;
   @override
-  String get fitnessLevel;
+  @JsonKey(fromJson: _doubleFromJson)
+  double get weightKg;
   @override
-  List<String> get fitnessGoals;
+  String get experienceLevel;
+  @override
+  String get goal;
   @override
   List<String> get availableEquipment;
   @override
-  List<String> get injuredJoints;
+  List<String> get injuries;
 
   /// Create a copy of UserModel
   /// with the given fields replaced by the non-null parameter values.
