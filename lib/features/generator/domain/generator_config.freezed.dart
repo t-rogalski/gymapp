@@ -27,7 +27,6 @@ mixin _$GeneratorConfig {
   List<String> get availableEquipment => throw _privateConstructorUsedError;
   int get sessionMinutes => throw _privateConstructorUsedError;
   List<String> get injuredJoints => throw _privateConstructorUsedError;
-  int get seed => throw _privateConstructorUsedError;
 
   /// Serializes this GeneratorConfig to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -53,7 +52,6 @@ abstract class $GeneratorConfigCopyWith<$Res> {
     List<String> availableEquipment,
     int sessionMinutes,
     List<String> injuredJoints,
-    int seed,
   });
 }
 
@@ -78,7 +76,6 @@ class _$GeneratorConfigCopyWithImpl<$Res, $Val extends GeneratorConfig>
     Object? availableEquipment = null,
     Object? sessionMinutes = null,
     Object? injuredJoints = null,
-    Object? seed = null,
   }) {
     return _then(
       _value.copyWith(
@@ -106,10 +103,6 @@ class _$GeneratorConfigCopyWithImpl<$Res, $Val extends GeneratorConfig>
                 ? _value.injuredJoints
                 : injuredJoints // ignore: cast_nullable_to_non_nullable
                       as List<String>,
-            seed: null == seed
-                ? _value.seed
-                : seed // ignore: cast_nullable_to_non_nullable
-                      as int,
           )
           as $Val,
     );
@@ -132,7 +125,6 @@ abstract class _$$GeneratorConfigImplCopyWith<$Res>
     List<String> availableEquipment,
     int sessionMinutes,
     List<String> injuredJoints,
-    int seed,
   });
 }
 
@@ -156,7 +148,6 @@ class __$$GeneratorConfigImplCopyWithImpl<$Res>
     Object? availableEquipment = null,
     Object? sessionMinutes = null,
     Object? injuredJoints = null,
-    Object? seed = null,
   }) {
     return _then(
       _$GeneratorConfigImpl(
@@ -184,10 +175,6 @@ class __$$GeneratorConfigImplCopyWithImpl<$Res>
             ? _value._injuredJoints
             : injuredJoints // ignore: cast_nullable_to_non_nullable
                   as List<String>,
-        seed: null == seed
-            ? _value.seed
-            : seed // ignore: cast_nullable_to_non_nullable
-                  as int,
       ),
     );
   }
@@ -203,7 +190,6 @@ class _$GeneratorConfigImpl implements _GeneratorConfig {
     final List<String> availableEquipment = const [],
     this.sessionMinutes = 60,
     final List<String> injuredJoints = const [],
-    this.seed = 0,
   }) : _goals = goals,
        _availableEquipment = availableEquipment,
        _injuredJoints = injuredJoints;
@@ -249,12 +235,8 @@ class _$GeneratorConfigImpl implements _GeneratorConfig {
   }
 
   @override
-  @JsonKey()
-  final int seed;
-
-  @override
   String toString() {
-    return 'GeneratorConfig(goals: $goals, level: $level, daysPerWeek: $daysPerWeek, availableEquipment: $availableEquipment, sessionMinutes: $sessionMinutes, injuredJoints: $injuredJoints, seed: $seed)';
+    return 'GeneratorConfig(goals: $goals, level: $level, daysPerWeek: $daysPerWeek, availableEquipment: $availableEquipment, sessionMinutes: $sessionMinutes, injuredJoints: $injuredJoints)';
   }
 
   @override
@@ -275,8 +257,7 @@ class _$GeneratorConfigImpl implements _GeneratorConfig {
             const DeepCollectionEquality().equals(
               other._injuredJoints,
               _injuredJoints,
-            ) &&
-            (identical(other.seed, seed) || other.seed == seed));
+            ));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -289,7 +270,6 @@ class _$GeneratorConfigImpl implements _GeneratorConfig {
     const DeepCollectionEquality().hash(_availableEquipment),
     sessionMinutes,
     const DeepCollectionEquality().hash(_injuredJoints),
-    seed,
   );
 
   /// Create a copy of GeneratorConfig
@@ -317,7 +297,6 @@ abstract class _GeneratorConfig implements GeneratorConfig {
     final List<String> availableEquipment,
     final int sessionMinutes,
     final List<String> injuredJoints,
-    final int seed,
   }) = _$GeneratorConfigImpl;
 
   factory _GeneratorConfig.fromJson(Map<String, dynamic> json) =
@@ -335,8 +314,6 @@ abstract class _GeneratorConfig implements GeneratorConfig {
   int get sessionMinutes;
   @override
   List<String> get injuredJoints;
-  @override
-  int get seed;
 
   /// Create a copy of GeneratorConfig
   /// with the given fields replaced by the non-null parameter values.

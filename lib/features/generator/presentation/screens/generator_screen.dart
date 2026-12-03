@@ -1,9 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/loading_overlay.dart';
-import '../../../home/presentation/providers/workout_provider.dart';
 import '../providers/generator_provider.dart';
 
 class GeneratorScreen extends ConsumerWidget {
@@ -96,7 +93,7 @@ class GeneratorScreen extends ConsumerWidget {
                 width: double.infinity,
                 height: 56,
                 child: ElevatedButton(
-                  onPressed: () => _generate(context, ref),
+                  onPressed: null,
                   child: const Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -113,28 +110,6 @@ class GeneratorScreen extends ConsumerWidget {
         ),
       ),
     );
-  }
-
-  Future<void> _generate(BuildContext context, WidgetRef ref) async {
-    LoadingOverlay.show(context);
-    try {
-      final plan = await ref
-          .read(generatorNotifierProvider.notifier)
-          .generate();
-      if (!context.mounted) return;
-      LoadingOverlay.hide(context);
-      ref.read(workoutPlansNotifierProvider.notifier).addGeneratedPlan(plan);
-      context.push('/plan/${plan.id}');
-    } catch (e) {
-      if (!context.mounted) return;
-      LoadingOverlay.hide(context);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Błąd generowania: $e'),
-          backgroundColor: Colors.red.shade400,
-        ),
-      );
-    }
   }
 }
 

@@ -1,8 +1,5 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../domain/generator_config.dart';
-import '../../domain/plan_generator_engine.dart';
-import '../../../home/data/exercise_repository.dart';
-import '../../../home/domain/workout_plan_model.dart';
 
 part 'generator_provider.g.dart';
 
@@ -33,16 +30,5 @@ class GeneratorNotifier extends _$GeneratorNotifier {
 
   void updateInjuredJoints(List<String> joints) {
     state = state.copyWith(injuredJoints: joints);
-  }
-
-  Future<WorkoutPlanModel> generate() async {
-    final seed = DateTime.now().millisecondsSinceEpoch;
-    final configWithSeed = state.copyWith(seed: seed);
-    final engine = PlanGeneratorEngine(
-      config: configWithSeed,
-      exercisePool: ExerciseRepository.all,
-    );
-    await Future.delayed(const Duration(milliseconds: 400));
-    return engine.generate();
   }
 }

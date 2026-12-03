@@ -25,7 +25,6 @@ _$GeneratorConfigImpl _$$GeneratorConfigImplFromJson(
           ?.map((e) => e as String)
           .toList() ??
       const [],
-  seed: (json['seed'] as num?)?.toInt() ?? 0,
 );
 
 Map<String, dynamic> _$$GeneratorConfigImplToJson(
@@ -37,5 +36,4 @@ Map<String, dynamic> _$$GeneratorConfigImplToJson(
   'available_equipment': instance.availableEquipment,
   'session_minutes': instance.sessionMinutes,
   'injured_joints': instance.injuredJoints,
-  'seed': instance.seed,
 };

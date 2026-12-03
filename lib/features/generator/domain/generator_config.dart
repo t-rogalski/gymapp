@@ -12,7 +12,6 @@ class GeneratorConfig with _$GeneratorConfig {
     @Default([]) List<String> availableEquipment,
     @Default(60) int sessionMinutes,
     @Default([]) List<String> injuredJoints,
-    @Default(0) int seed,
   }) = _GeneratorConfig;
 
   factory GeneratorConfig.fromJson(Map<String, dynamic> json) =>
