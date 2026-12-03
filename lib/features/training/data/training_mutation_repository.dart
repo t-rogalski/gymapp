@@ -58,9 +58,56 @@ class TrainingMutationRepository {
     return TrainingWorkoutModel.fromJson(response.data!);
   });
 
-  Future<void> deleteWorkout(int planId, int workoutId) => _run(
-    () => _dio.delete<void>('/api/plans/$planId/workouts/$workoutId/'),
-  );
+  Future<List<TrainingWorkoutModel>> reorderWorkouts({
+    required int planId,
+    required List<TrainingWorkoutModel> currentWorkouts,
+    required List<TrainingWorkoutModel> reorderedWorkouts,
+  }) async {
+    final previousOrder = {
+      for (final workout in currentWorkouts) workout.id: workout.dayOrder,
+    };
+    if (previousOrder.length != reorderedWorkouts.length ||
+        previousOrder.keys
+            .toSet()
+            .difference(reorderedWorkouts.map((workout) => workout.id).toSet())
+            .isNotEmpty) {
+      throw ArgumentError('The workout lists must contain the same workouts.');
+    }
+
+    final attempted = <TrainingWorkoutModel>[];
+    try {
+      for (final workout in reorderedWorkouts) {
+        if (previousOrder[workout.id] == workout.dayOrder) continue;
+        attempted.add(workout);
+        await updateWorkout(
+          planId: planId,
+          workoutId: workout.id,
+          dayOrder: workout.dayOrder,
+        );
+      }
+    } on Object catch (error) {
+      try {
+        for (final workout in attempted.reversed) {
+          await updateWorkout(
+            planId: planId,
+            workoutId: workout.id,
+            dayOrder: previousOrder[workout.id],
+          );
+        }
+      } on Object catch (rollbackError) {
+        throw ApiException(
+          'Nie udało się zmienić kolejności treningów ($error), '
+          'a przywrócenie poprzedniej kolejności też się nie powiodło '
+          '($rollbackError).',
+        );
+      }
+      rethrow;
+    }
+    return reorderedWorkouts;
+  }
+
+  Future<void> deleteWorkout(int planId, int workoutId) =>
+      _run(() => _dio.delete<void>('/api/plans/$planId/workouts/$workoutId/'));
 
   Future<WorkoutExerciseModel> createWorkoutExercise({
     required int planId,
@@ -105,7 +152,8 @@ class TrainingMutationRepository {
     required WorkoutExerciseDraft exercise,
     int? entryId,
   }) => _run(() async {
-    final path = '/api/plans/$planId/workouts/$workoutId/exercises/'
+    final path =
+        '/api/plans/$planId/workouts/$workoutId/exercises/'
         '${entryId == null ? '' : '$entryId/'}';
     final data = {
       'exercise_id': exercise.exerciseId,

@@ -6,6 +6,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../features/training/presentation/screens/create_plan_screen.dart';
 import '../../features/training/presentation/screens/edit_training_plan_screen.dart';
 import '../../features/training/presentation/screens/training_plan_detail_screen.dart';
+import '../../features/training/presentation/screens/workout_session_screen.dart';
 import '../../features/auth/presentation/providers/auth_provider.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
@@ -114,6 +115,13 @@ GoRouter appRouter(AppRouterRef ref) {
         path: '/training-plans/:id/edit',
         builder: (context, state) => EditTrainingPlanScreen(
           planId: int.parse(state.pathParameters['id']!),
+        ),
+      ),
+      GoRoute(
+        path: '/training-plans/:planId/workouts/:workoutId/session',
+        builder: (context, state) => WorkoutSessionScreen(
+          planId: int.parse(state.pathParameters['planId']!),
+          workoutId: int.parse(state.pathParameters['workoutId']!),
         ),
       ),
     ],

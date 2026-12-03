@@ -3,83 +3,119 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:collection/collection.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../data/training_mutation_repository.dart';
-import '../../domain/training_models.dart';
+import '../controllers/workout_order_draft.dart';
 import '../providers/training_provider.dart';
 import '../widgets/confirm_delete_dialog.dart';
+import '../widgets/workout_order_actions.dart';
+import '../widgets/workout_start_card.dart';
+import '../widgets/training_plan_workout_list.dart';
 
-class TrainingPlanDetailScreen extends ConsumerWidget {
+class TrainingPlanDetailScreen extends ConsumerStatefulWidget {
   const TrainingPlanDetailScreen({required this.planId, super.key});
 
   final int planId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TrainingPlanDetailScreen> createState() =>
+      _TrainingPlanDetailScreenState();
+}
+
+class _TrainingPlanDetailScreenState
+    extends ConsumerState<TrainingPlanDetailScreen> {
+  int? _selectedWorkoutId;
+  final _orderDraft = WorkoutOrderDraft();
+
+  @override
+  void initState() {
+    super.initState();
+    _orderDraft.addListener(_onOrderDraftChanged);
+  }
+
+  @override
+  void dispose() {
+    _orderDraft
+      ..removeListener(_onOrderDraftChanged)
+      ..dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final plans = ref.watch(trainingPlansProvider);
-    final workouts = ref.watch(planWorkoutsProvider(planId));
-    final catalog = ref.watch(exerciseCatalogProvider);
+    final workouts = ref.watch(planWorkoutsProvider(widget.planId));
+    final fetchedWorkouts = [...?workouts.valueOrNull]
+      ..sort((first, second) => first.dayOrder.compareTo(second.dayOrder));
+    final workoutItems = _orderDraft.resolve(fetchedWorkouts);
+    final selectedWorkout =
+        workoutItems.firstWhereOrNull(
+          (workout) => workout.id == _selectedWorkoutId,
+        ) ??
+        workoutItems.firstOrNull;
 
     return Scaffold(
+      floatingActionButton: selectedWorkout == null
+          ? null
+          : _orderDraft.hasChanges
+          ? WorkoutOrderActions(
+              isSaving: _orderDraft.isSaving,
+              onUndo: _orderDraft.undo,
+              onConfirm: _confirmWorkoutOrder,
+            )
+          : WorkoutStartCard(
+              workouts: workoutItems,
+              selectedWorkout: selectedWorkout,
+              onWorkoutSelected: (workout) {
+                setState(() => _selectedWorkoutId = workout.id);
+              },
+              onStart: () => context.push(
+                '/training-plans/${widget.planId}/workouts/'
+                '${selectedWorkout.id}/session',
+              ),
+            ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       appBar: AppBar(
         title: Text(
           plans.valueOrNull
-                  ?.where((plan) => plan.id == planId)
+                  ?.where((plan) => plan.id == widget.planId)
                   .firstOrNull
                   ?.name ??
               'Plan treningowy',
         ),
-        actions: [
-          IconButton(
-            tooltip: 'Edytuj plan',
-            onPressed: () => context.push('/training-plans/$planId/edit'),
-            icon: const Icon(Icons.edit_outlined),
-          ),
-          IconButton(
-            tooltip: 'Usuń plan',
-            onPressed: () => _deletePlan(context, ref),
-            icon: const Icon(Icons.delete_outline),
-          ),
-        ],
+        actions: _orderDraft.hasChanges
+            ? []
+            : [
+                IconButton(
+                  tooltip: 'Edytuj plan',
+                  onPressed: () =>
+                      context.push('/training-plans/${widget.planId}/edit'),
+                  icon: const Icon(Icons.edit_outlined),
+                ),
+                IconButton(
+                  tooltip: 'Usuń plan',
+                  onPressed: () => _deletePlan(context, ref),
+                  icon: const Icon(Icons.delete_outline),
+                ),
+              ],
       ),
       body: plans.when(
         loading: _loading,
         error: (error, _) =>
             Center(child: Text('Nie udało się pobrać planu: $error')),
         data: (items) {
-          final plan = items.where((item) => item.id == planId).firstOrNull;
+          final plan = items
+              .where((item) => item.id == widget.planId)
+              .firstOrNull;
           if (plan == null) {
             return const Center(child: Text('Nie znaleziono planu'));
           }
-          return workouts.when(
-            loading: _loading,
-            error: (error, _) =>
-                Center(child: Text('Nie udało się pobrać treningów: $error')),
-            data: (workoutItems) => catalog.when(
-              loading: _loading,
-              error: (error, _) =>
-                  Center(child: Text('Nie udało się pobrać ćwiczeń: $error')),
-              data: (exercises) => ListView(
-                padding: const EdgeInsets.all(16),
-                children: [
-                  Text(
-                    '${plan.daysPerWeek} dni w tygodniu · '
-                    '${plan.mesocycleWeeks} tygodni',
-                    style: const TextStyle(color: AppColors.textSecondary),
-                  ),
-                  const SizedBox(height: 16),
-                  ...workoutItems.map(
-                    (workout) => _WorkoutDetails(
-                      planId: planId,
-                      workout: workout,
-                      exercisesById: {
-                        for (final exercise in exercises) exercise.id: exercise,
-                      },
-                    ),
-                  ),
-                ],
-              ),
-            ),
+          return TrainingPlanWorkoutList(
+            planId: widget.planId,
+            plan: plan,
+            workouts: workoutItems,
+            isSavingOrder: _orderDraft.isSaving,
+            onReorder: (oldIndex, newIndex) =>
+                _orderDraft.reorder(workoutItems, oldIndex, newIndex),
           );
         },
       ),
@@ -87,6 +123,34 @@ class TrainingPlanDetailScreen extends ConsumerWidget {
   }
 
   Widget _loading() => const Center(child: CircularProgressIndicator());
+
+  Future<void> _confirmWorkoutOrder() async {
+    try {
+      await _orderDraft.save(
+        (originalWorkouts, reordered) => ref
+            .read(trainingMutationRepositoryProvider)
+            .reorderWorkouts(
+              planId: widget.planId,
+              currentWorkouts: originalWorkouts,
+              reorderedWorkouts: reordered,
+            ),
+      );
+      if (!mounted) return;
+      ref.invalidate(planWorkoutsProvider(widget.planId));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Kolejność zapisana')));
+    } on Object catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Nie udało się zapisać kolejności: $error')),
+      );
+    }
+  }
+
+  void _onOrderDraftChanged() {
+    if (mounted) setState(() {});
+  }
 
   Future<void> _deletePlan(BuildContext context, WidgetRef ref) async {
     final confirmed = await confirmDelete(
@@ -99,10 +163,12 @@ class TrainingPlanDetailScreen extends ConsumerWidget {
     if (!confirmed || !context.mounted) return;
 
     try {
-      await ref.read(trainingMutationRepositoryProvider).deletePlan(planId);
+      await ref
+          .read(trainingMutationRepositoryProvider)
+          .deletePlan(widget.planId);
       if (!context.mounted) return;
       ref.invalidate(trainingPlansProvider);
-      ref.invalidate(planWorkoutsProvider(planId));
+      ref.invalidate(planWorkoutsProvider(widget.planId));
       context.pop();
     } on Object catch (error) {
       if (!context.mounted) return;
@@ -110,66 +176,5 @@ class TrainingPlanDetailScreen extends ConsumerWidget {
         SnackBar(content: Text('Nie udało się usunąć planu: $error')),
       );
     }
-  }
-}
-
-class _WorkoutDetails extends ConsumerWidget {
-  const _WorkoutDetails({
-    required this.planId,
-    required this.workout,
-    required this.exercisesById,
-  });
-
-  final int planId;
-  final TrainingWorkoutModel workout;
-  final Map<int, ExerciseCatalogModel> exercisesById;
-
-  static const _tileShape = RoundedRectangleBorder(
-    borderRadius: BorderRadius.all(Radius.circular(16)),
-    side: BorderSide.none,
-  );
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final entries = ref.watch(workoutExercisesProvider(planId, workout.id));
-    return Card(
-      margin: const EdgeInsets.only(bottom: 10),
-      clipBehavior: Clip.antiAlias,
-      child: ExpansionTile(
-        shape: _tileShape,
-        collapsedShape: _tileShape,
-        iconColor: AppColors.textPrimary,
-        collapsedIconColor: AppColors.textPrimary,
-        title: Text('Trening ${workout.dayOrder}: ${workout.name}'),
-        subtitle: entries.when(
-          data: (items) => Text('${items.length} ćwiczeń'),
-          loading: () => const Text('Ładowanie ćwiczeń…'),
-          error: (error, _) => const Text('Nie udało się pobrać ćwiczeń'),
-        ),
-        children: entries.when(
-          data: (items) => items.map((item) {
-            final name =
-                exercisesById[item.exerciseId]?.name ??
-                'Ćwiczenie ${item.exerciseId}';
-            return ListTile(
-              title: Text(name),
-              subtitle: Text(
-                '${item.targetSets} serie · ${item.repMin}–${item.repMax} powt. · '
-                'RIR ${item.targetRir} · ${item.restSeconds} s przerwy',
-              ),
-            );
-          }).toList(),
-          loading: () => const [
-            Padding(
-              padding: EdgeInsets.all(16),
-              child: CircularProgressIndicator(),
-            ),
-          ],
-          error: (error, _) => const [
-            ListTile(title: Text('Nie udało się załadować ćwiczeń')),
-          ],
-        ),
-      ),
-    );
   }
 }
