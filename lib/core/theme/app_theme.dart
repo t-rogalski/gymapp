@@ -54,7 +54,6 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.sage,
           foregroundColor: AppColors.warmWhite,
           elevation: 0,
           shape: RoundedRectangleBorder(
@@ -62,6 +61,25 @@ class AppTheme {
           ),
           minimumSize: const Size(double.infinity, 52),
           textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+        ).copyWith(
+          backgroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) return AppColors.sage;
+            return AppColors.sageDark;
+          }),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: ButtonStyle(
+          backgroundColor: WidgetStateProperty.resolveWith((states) {
+            if (states.contains(WidgetState.disabled)) return AppColors.sage;
+            return AppColors.sageDark;
+          }),
+          foregroundColor: const WidgetStatePropertyAll(AppColors.warmWhite),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.sageDark,
         ),
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(

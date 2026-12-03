@@ -1,18 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../../../core/theme/app_colors.dart';
-import '../../domain/workout_plan_model.dart';
-import '../../domain/exercise_model.dart';
 import '../providers/workout_provider.dart';
+import '../widgets/plan_day_tile.dart';
 
 class PlanDetailScreen extends ConsumerWidget {
-  final String planId;
   const PlanDetailScreen({super.key, required this.planId});
+
+  final String planId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final plans = ref.watch(workoutPlansNotifierProvider);
-    final plan = plans.where((p) => p.id == planId).firstOrNull;
+    final plan = plans.where((item) => item.id == planId).firstOrNull;
 
     if (plan == null) {
       return Scaffold(
@@ -27,11 +28,9 @@ class PlanDetailScreen extends ConsumerWidget {
         actions: [
           if (!plan.isActive)
             TextButton(
-              onPressed: () {
-                ref
-                    .read(workoutPlansNotifierProvider.notifier)
-                    .setActive(plan.id);
-              },
+              onPressed: () => ref
+                  .read(workoutPlansNotifierProvider.notifier)
+                  .setActive(plan.id),
               child: const Text(
                 'Ustaw aktywny',
                 style: TextStyle(color: AppColors.sageDark),
@@ -44,7 +43,6 @@ class PlanDetailScreen extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header
             Row(
               children: [
                 Text(plan.emoji, style: const TextStyle(fontSize: 48)),
@@ -75,7 +73,6 @@ class PlanDetailScreen extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 8),
-            // Info chips
             Row(
               children: [
                 _InfoChip(
@@ -97,17 +94,15 @@ class PlanDetailScreen extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 24),
-
-            // Days
-            ...plan.days.map((day) => _DayExpansionTile(day: day)),
+            ...plan.days.map((day) => PlanDayTile(day: day)),
           ],
         ),
       ),
     );
   }
 
-  String _difficultyLabel(String d) {
-    switch (d) {
+  String _difficultyLabel(String difficulty) {
+    switch (difficulty) {
       case 'beginner':
         return 'Początkujący';
       case 'advanced':
@@ -117,8 +112,8 @@ class PlanDetailScreen extends ConsumerWidget {
     }
   }
 
-  Color _difficultyColor(String d) {
-    switch (d) {
+  Color _difficultyColor(String difficulty) {
+    switch (difficulty) {
       case 'beginner':
         return AppColors.sage;
       case 'advanced':
@@ -130,9 +125,10 @@ class PlanDetailScreen extends ConsumerWidget {
 }
 
 class _InfoChip extends StatelessWidget {
+  const _InfoChip({required this.label, required this.color});
+
   final String label;
   final Color color;
-  const _InfoChip({required this.label, required this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -149,154 +145,6 @@ class _InfoChip extends StatelessWidget {
           fontWeight: FontWeight.w500,
           color: color,
         ),
-      ),
-    );
-  }
-}
-
-class _DayExpansionTile extends StatelessWidget {
-  final WorkoutDay day;
-  const _DayExpansionTile({required this.day});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      decoration: BoxDecoration(
-        color: AppColors.warmWhite,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.creamDark),
-      ),
-      child: ExpansionTile(
-        tilePadding: const EdgeInsets.symmetric(horizontal: 16),
-        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-        leading: day.isCompleted
-            ? const Icon(Icons.check_circle, color: AppColors.sageMid, size: 20)
-            : Text(
-                '${day.dayNumber}',
-                style: const TextStyle(
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textMuted,
-                ),
-              ),
-        title: Text(
-          day.label,
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        subtitle: Text(
-          '${day.exercises.length} ćwiczeń',
-          style: const TextStyle(fontSize: 12, color: AppColors.textMuted),
-        ),
-        children: day.exercises
-            .map((pe) => _ExerciseTile(planned: pe))
-            .toList(),
-      ),
-    );
-  }
-}
-
-class _ExerciseTile extends StatelessWidget {
-  final PlannedExercise planned;
-  const _ExerciseTile({required this.planned});
-
-  String _patternLabel(MovementPattern p) {
-    switch (p) {
-      case MovementPattern.horizontalPush:
-        return 'H. Push';
-      case MovementPattern.horizontalPull:
-        return 'H. Pull';
-      case MovementPattern.verticalPush:
-        return 'V. Push';
-      case MovementPattern.verticalPull:
-        return 'V. Pull';
-      case MovementPattern.squat:
-        return 'Squat';
-      case MovementPattern.hinge:
-        return 'Hinge';
-      case MovementPattern.carry:
-        return 'Carry';
-      case MovementPattern.isolation:
-        return 'Isolation';
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final ex = planned.exercise;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
-        children: [
-          Text(ex.emojiIcon, style: const TextStyle(fontSize: 18)),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  ex.name,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.textPrimary,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Row(
-                  children: [
-                    Text(
-                      '${planned.sets}×${planned.reps}',
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                    if (planned.rir > 0) ...[
-                      const Text(
-                        ' • ',
-                        style: TextStyle(color: AppColors.textMuted),
-                      ),
-                      Text(
-                        'RIR ${planned.rir}',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: AppColors.textMuted,
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ],
-            ),
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: BoxDecoration(
-              color: AppColors.creamDark,
-              borderRadius: BorderRadius.circular(4),
-            ),
-            child: Text(
-              _patternLabel(ex.movementPattern),
-              style: const TextStyle(fontSize: 9, color: AppColors.textMuted),
-            ),
-          ),
-          const SizedBox(width: 4),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: BoxDecoration(
-              color: AppColors.sage.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(4),
-            ),
-            child: Text(
-              ex.primaryMuscles.first,
-              style: const TextStyle(fontSize: 9, color: AppColors.sageDark),
-            ),
-          ),
-        ],
       ),
     );
   }

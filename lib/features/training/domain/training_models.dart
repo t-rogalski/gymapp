@@ -1,0 +1,95 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'training_models.freezed.dart';
+part 'training_models.g.dart';
+
+@freezed
+class TrainingPlanModel with _$TrainingPlanModel {
+  const factory TrainingPlanModel({
+    required int id,
+    required String name,
+    @JsonKey(name: 'created_at') DateTime? createdAt,
+    @JsonKey(name: 'days_per_week') required int daysPerWeek,
+    @JsonKey(name: 'mesocycle_weeks') required int mesocycleWeeks,
+  }) = _TrainingPlanModel;
+
+  factory TrainingPlanModel.fromJson(Map<String, dynamic> json) =>
+      _$TrainingPlanModelFromJson(json);
+}
+
+@freezed
+class TrainingWorkoutModel with _$TrainingWorkoutModel {
+  const factory TrainingWorkoutModel({
+    required int id,
+    required String name,
+    @JsonKey(name: 'day_order') required int dayOrder,
+  }) = _TrainingWorkoutModel;
+
+  factory TrainingWorkoutModel.fromJson(Map<String, dynamic> json) =>
+      _$TrainingWorkoutModelFromJson(json);
+}
+
+@freezed
+class ExerciseCatalogModel with _$ExerciseCatalogModel {
+  const factory ExerciseCatalogModel({
+    required int id,
+    required String name,
+    @Default('') String equipment,
+    @JsonKey(name: 'primary_muscles')
+    @Default([])
+    List<String> primaryMuscles,
+    @JsonKey(name: 'secondary_muscles')
+    @Default([])
+    List<String> secondaryMuscles,
+  }) = _ExerciseCatalogModel;
+
+  factory ExerciseCatalogModel.fromJson(Map<String, dynamic> json) =>
+      _$ExerciseCatalogModelFromJson(json);
+}
+
+@freezed
+class WorkoutExerciseModel with _$WorkoutExerciseModel {
+  const factory WorkoutExerciseModel({
+    required int id,
+    @JsonKey(name: 'exercise_id') required int exerciseId,
+    required int position,
+    @JsonKey(name: 'target_sets') required int targetSets,
+    @JsonKey(name: 'rep_min') required int repMin,
+    @JsonKey(name: 'rep_max') required int repMax,
+    @JsonKey(name: 'target_rir') required int targetRir,
+    @JsonKey(name: 'rest_seconds') required int restSeconds,
+  }) = _WorkoutExerciseModel;
+
+  factory WorkoutExerciseModel.fromJson(Map<String, dynamic> json) =>
+      _$WorkoutExerciseModelFromJson(json);
+}
+
+@freezed
+class WorkoutExerciseDraft with _$WorkoutExerciseDraft {
+  const factory WorkoutExerciseDraft({
+    int? id,
+    required int exerciseId,
+    required int targetSets,
+    required int repMin,
+    required int repMax,
+    required int targetRir,
+    required int restSeconds,
+  }) = _WorkoutExerciseDraft;
+}
+
+@freezed
+class WorkoutDraft with _$WorkoutDraft {
+  const factory WorkoutDraft({
+    int? id,
+    required String name,
+    @Default([]) List<WorkoutExerciseDraft> exercises,
+  }) = _WorkoutDraft;
+}
+
+@freezed
+class TrainingPlanDraft with _$TrainingPlanDraft {
+  const factory TrainingPlanDraft({
+    required String name,
+    required List<WorkoutDraft> workouts,
+  }) = _TrainingPlanDraft;
+}

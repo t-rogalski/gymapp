@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../features/training/presentation/screens/create_plan_screen.dart';
+import '../../features/training/presentation/screens/edit_training_plan_screen.dart';
+import '../../features/training/presentation/screens/training_plan_detail_screen.dart';
 import '../../features/auth/presentation/providers/auth_provider.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
@@ -41,13 +44,17 @@ GoRouter appRouter(AppRouterRef ref) {
 
   return GoRouter(
     navigatorKey: _rootNavigatorKey,
-    initialLocation: '/home',
+    initialLocation: '/startup',
     refreshListenable: authNotifier,
     redirect: (context, state) {
+      final authState = ref.read(authNotifierProvider);
+      if (authState.isLoading) return null;
+
       final isAuth = ref.read(isAuthenticatedProvider);
       final location = state.matchedLocation;
       final isLoginOrRegister = location == '/login' || location == '/register';
 
+      if (location == '/startup') return isAuth ? '/home' : '/login';
       if (!isAuth && !isLoginOrRegister) return '/login';
       if (isAuth && isLoginOrRegister) return '/home';
       return null;
@@ -61,6 +68,10 @@ GoRouter appRouter(AppRouterRef ref) {
             path: '/home',
             pageBuilder: (context, state) =>
                 const NoTransitionPage(child: HomeScreen()),
+          ),
+          GoRoute(
+            path: '/plans/create',
+            builder: (context, state) => const CreatePlanScreen(),
           ),
           GoRoute(
             path: '/generate',
@@ -79,6 +90,10 @@ GoRouter appRouter(AppRouterRef ref) {
           ),
         ],
       ),
+      GoRoute(
+        path: '/startup',
+        builder: (context, state) => const _StartupScreen(),
+      ),
       GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       GoRoute(
         path: '/register',
@@ -89,6 +104,26 @@ GoRouter appRouter(AppRouterRef ref) {
         builder: (context, state) =>
             PlanDetailScreen(planId: state.pathParameters['id']!),
       ),
+      GoRoute(
+        path: '/training-plans/:id',
+        builder: (context, state) => TrainingPlanDetailScreen(
+          planId: int.parse(state.pathParameters['id']!),
+        ),
+      ),
+      GoRoute(
+        path: '/training-plans/:id/edit',
+        builder: (context, state) => EditTrainingPlanScreen(
+          planId: int.parse(state.pathParameters['id']!),
+        ),
+      ),
     ],
   );
+}
+
+class _StartupScreen extends StatelessWidget {
+  const _StartupScreen();
+
+  @override
+  Widget build(BuildContext context) =>
+      const Scaffold(body: Center(child: CircularProgressIndicator()));
 }

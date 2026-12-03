@@ -1,14 +1,13 @@
 import 'package:collection/collection.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../domain/workout_plan_model.dart';
-import '../../data/workout_repository.dart';
 
 part 'workout_provider.g.dart';
 
 @riverpod
 class WorkoutPlansNotifier extends _$WorkoutPlansNotifier {
   @override
-  List<WorkoutPlanModel> build() => WorkoutRepository.mockPlans;
+  List<WorkoutPlanModel> build() => [];
 
   void setActive(String planId) {
     state = state.map((plan) {
@@ -17,10 +16,6 @@ class WorkoutPlansNotifier extends _$WorkoutPlansNotifier {
       }
       return plan.copyWith(isActive: false);
     }).toList();
-  }
-
-  void addGeneratedPlan(WorkoutPlanModel plan) {
-    state = [plan, ...state];
   }
 }
 

@@ -24,7 +24,7 @@ final activePlanProvider = AutoDisposeProvider<WorkoutPlanModel?>.internal(
 // ignore: unused_element
 typedef ActivePlanRef = AutoDisposeProviderRef<WorkoutPlanModel?>;
 String _$workoutPlansNotifierHash() =>
-    r'bfcf63f415d297ec8e3d57a128f8b59b5a42a4fb';
+    r'395348c0ae3495000a79f604ed06ff9bbddd725b';
 
 /// See also [WorkoutPlansNotifier].
 @ProviderFor(WorkoutPlansNotifier)
