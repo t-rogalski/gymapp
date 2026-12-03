@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/exercise_label_mapper.dart';
 import '../../domain/exercise_model.dart';
 import '../../domain/workout_plan_model.dart';
 
@@ -60,7 +61,7 @@ class PlanExerciseTile extends StatelessWidget {
     final exercise = planned.exercise;
     final primaryMuscle = exercise.primaryMuscles.isEmpty
         ? '—'
-        : exercise.primaryMuscles.first;
+        : ExerciseLabelMapper.muscleLabel(exercise.primaryMuscles.first);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(

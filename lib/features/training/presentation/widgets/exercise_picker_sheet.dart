@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/exercise_label_mapper.dart';
 import '../../domain/training_models.dart';
 import '../providers/training_provider.dart';
 
@@ -96,8 +97,9 @@ class _ExercisePickerSheetState extends ConsumerState<ExercisePickerSheet> {
 
   String _subtitle(ExerciseCatalogModel exercise) {
     final details = <String>[
-      if (exercise.equipment.isNotEmpty) exercise.equipment,
-      ...exercise.primaryMuscles,
+      if (exercise.equipment.isNotEmpty)
+        ExerciseLabelMapper.equipmentLabel(exercise.equipment),
+      ...exercise.primaryMuscles.map(ExerciseLabelMapper.muscleLabel),
     ];
     return details.isEmpty ? 'Ćwiczenie' : details.join(' · ');
   }
