@@ -77,6 +77,10 @@ _$WorkoutExerciseModelImpl _$$WorkoutExerciseModelImplFromJson(
 ) => _$WorkoutExerciseModelImpl(
   id: (json['id'] as num).toInt(),
   exerciseId: (json['exercise_id'] as num).toInt(),
+  loadingScheme: $enumDecode(
+    _$ExerciseLoadingSchemeEnumMap,
+    json['loading_scheme'],
+  ),
   position: (json['position'] as num).toInt(),
   targetSets: (json['target_sets'] as num).toInt(),
   repMin: (json['rep_min'] as num).toInt(),
@@ -90,10 +94,18 @@ Map<String, dynamic> _$$WorkoutExerciseModelImplToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'exercise_id': instance.exerciseId,
+  'loading_scheme': _$ExerciseLoadingSchemeEnumMap[instance.loadingScheme]!,
   'position': instance.position,
   'target_sets': instance.targetSets,
   'rep_min': instance.repMin,
   'rep_max': instance.repMax,
   'target_rir': instance.targetRir,
   'rest_seconds': instance.restSeconds,
+};
+
+const _$ExerciseLoadingSchemeEnumMap = {
+  ExerciseLoadingScheme.weight: 'weight',
+  ExerciseLoadingScheme.reps: 'reps',
+  ExerciseLoadingScheme.time: 'time',
+  ExerciseLoadingScheme.bandTension: 'band_tension',
 };

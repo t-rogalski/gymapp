@@ -773,6 +773,8 @@ mixin _$WorkoutExerciseModel {
   int get id => throw _privateConstructorUsedError;
   @JsonKey(name: 'exercise_id')
   int get exerciseId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'loading_scheme')
+  ExerciseLoadingScheme get loadingScheme => throw _privateConstructorUsedError;
   int get position => throw _privateConstructorUsedError;
   @JsonKey(name: 'target_sets')
   int get targetSets => throw _privateConstructorUsedError;
@@ -805,6 +807,7 @@ abstract class $WorkoutExerciseModelCopyWith<$Res> {
   $Res call({
     int id,
     @JsonKey(name: 'exercise_id') int exerciseId,
+    @JsonKey(name: 'loading_scheme') ExerciseLoadingScheme loadingScheme,
     int position,
     @JsonKey(name: 'target_sets') int targetSets,
     @JsonKey(name: 'rep_min') int repMin,
@@ -834,6 +837,7 @@ class _$WorkoutExerciseModelCopyWithImpl<
   $Res call({
     Object? id = null,
     Object? exerciseId = null,
+    Object? loadingScheme = null,
     Object? position = null,
     Object? targetSets = null,
     Object? repMin = null,
@@ -851,6 +855,10 @@ class _$WorkoutExerciseModelCopyWithImpl<
                 ? _value.exerciseId
                 : exerciseId // ignore: cast_nullable_to_non_nullable
                       as int,
+            loadingScheme: null == loadingScheme
+                ? _value.loadingScheme
+                : loadingScheme // ignore: cast_nullable_to_non_nullable
+                      as ExerciseLoadingScheme,
             position: null == position
                 ? _value.position
                 : position // ignore: cast_nullable_to_non_nullable
@@ -893,6 +901,7 @@ abstract class _$$WorkoutExerciseModelImplCopyWith<$Res>
   $Res call({
     int id,
     @JsonKey(name: 'exercise_id') int exerciseId,
+    @JsonKey(name: 'loading_scheme') ExerciseLoadingScheme loadingScheme,
     int position,
     @JsonKey(name: 'target_sets') int targetSets,
     @JsonKey(name: 'rep_min') int repMin,
@@ -918,6 +927,7 @@ class __$$WorkoutExerciseModelImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? exerciseId = null,
+    Object? loadingScheme = null,
     Object? position = null,
     Object? targetSets = null,
     Object? repMin = null,
@@ -935,6 +945,10 @@ class __$$WorkoutExerciseModelImplCopyWithImpl<$Res>
             ? _value.exerciseId
             : exerciseId // ignore: cast_nullable_to_non_nullable
                   as int,
+        loadingScheme: null == loadingScheme
+            ? _value.loadingScheme
+            : loadingScheme // ignore: cast_nullable_to_non_nullable
+                  as ExerciseLoadingScheme,
         position: null == position
             ? _value.position
             : position // ignore: cast_nullable_to_non_nullable
@@ -970,6 +984,7 @@ class _$WorkoutExerciseModelImpl implements _WorkoutExerciseModel {
   const _$WorkoutExerciseModelImpl({
     required this.id,
     @JsonKey(name: 'exercise_id') required this.exerciseId,
+    @JsonKey(name: 'loading_scheme') required this.loadingScheme,
     required this.position,
     @JsonKey(name: 'target_sets') required this.targetSets,
     @JsonKey(name: 'rep_min') required this.repMin,
@@ -986,6 +1001,9 @@ class _$WorkoutExerciseModelImpl implements _WorkoutExerciseModel {
   @override
   @JsonKey(name: 'exercise_id')
   final int exerciseId;
+  @override
+  @JsonKey(name: 'loading_scheme')
+  final ExerciseLoadingScheme loadingScheme;
   @override
   final int position;
   @override
@@ -1006,7 +1024,7 @@ class _$WorkoutExerciseModelImpl implements _WorkoutExerciseModel {
 
   @override
   String toString() {
-    return 'WorkoutExerciseModel(id: $id, exerciseId: $exerciseId, position: $position, targetSets: $targetSets, repMin: $repMin, repMax: $repMax, targetRir: $targetRir, restSeconds: $restSeconds)';
+    return 'WorkoutExerciseModel(id: $id, exerciseId: $exerciseId, loadingScheme: $loadingScheme, position: $position, targetSets: $targetSets, repMin: $repMin, repMax: $repMax, targetRir: $targetRir, restSeconds: $restSeconds)';
   }
 
   @override
@@ -1017,6 +1035,8 @@ class _$WorkoutExerciseModelImpl implements _WorkoutExerciseModel {
             (identical(other.id, id) || other.id == id) &&
             (identical(other.exerciseId, exerciseId) ||
                 other.exerciseId == exerciseId) &&
+            (identical(other.loadingScheme, loadingScheme) ||
+                other.loadingScheme == loadingScheme) &&
             (identical(other.position, position) ||
                 other.position == position) &&
             (identical(other.targetSets, targetSets) ||
@@ -1035,6 +1055,7 @@ class _$WorkoutExerciseModelImpl implements _WorkoutExerciseModel {
     runtimeType,
     id,
     exerciseId,
+    loadingScheme,
     position,
     targetSets,
     repMin,
@@ -1065,6 +1086,8 @@ abstract class _WorkoutExerciseModel implements WorkoutExerciseModel {
   const factory _WorkoutExerciseModel({
     required final int id,
     @JsonKey(name: 'exercise_id') required final int exerciseId,
+    @JsonKey(name: 'loading_scheme')
+    required final ExerciseLoadingScheme loadingScheme,
     required final int position,
     @JsonKey(name: 'target_sets') required final int targetSets,
     @JsonKey(name: 'rep_min') required final int repMin,
@@ -1081,6 +1104,9 @@ abstract class _WorkoutExerciseModel implements WorkoutExerciseModel {
   @override
   @JsonKey(name: 'exercise_id')
   int get exerciseId;
+  @override
+  @JsonKey(name: 'loading_scheme')
+  ExerciseLoadingScheme get loadingScheme;
   @override
   int get position;
   @override

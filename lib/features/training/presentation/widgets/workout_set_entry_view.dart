@@ -9,7 +9,7 @@ class WorkoutSetEntryView extends StatelessWidget {
     required this.exerciseName,
     required this.setNumber,
     required this.prescription,
-    required this.weightController,
+    required this.valueController,
     required this.repsController,
     required this.exerciseNames,
     required this.results,
@@ -23,7 +23,7 @@ class WorkoutSetEntryView extends StatelessWidget {
   final String exerciseName;
   final int setNumber;
   final WorkoutExerciseModel prescription;
-  final TextEditingController weightController;
+  final TextEditingController valueController;
   final TextEditingController repsController;
   final List<String> exerciseNames;
   final List<List<String>> results;
@@ -57,7 +57,7 @@ class WorkoutSetEntryView extends StatelessWidget {
                 const SizedBox(height: 10),
                 Text(
                   '${prescription.targetSets} serie · '
-                  '${prescription.repMin}–${prescription.repMax} powtórzeń',
+                  '${prescription.loadingScheme == ExerciseLoadingScheme.time ? 'czas trwania' : '${prescription.repMin}–${prescription.repMax} powtórzeń'}',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 6),
@@ -79,40 +79,14 @@ class WorkoutSetEntryView extends StatelessWidget {
           Align(
             alignment: Alignment.centerRight,
             child: TextButton.icon(
+              style: TextButton.styleFrom(foregroundColor: AppColors.sageDark),
               onPressed: onUndo,
               icon: const Icon(Icons.undo_rounded),
               label: const Text('Cofnij ostatnią serię'),
             ),
           ),
         const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: TextField(
-                controller: weightController,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: const InputDecoration(
-                  labelText: 'Ciężar',
-                  suffixText: 'kg',
-                  border: OutlineInputBorder(),
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: TextField(
-                controller: repsController,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: 'Powtórzenia',
-                  border: OutlineInputBorder(),
-                ),
-              ),
-            ),
-          ],
-        ),
+        _inputFields(),
         const SizedBox(height: 24),
         SizedBox(
           height: 54,
@@ -131,4 +105,49 @@ class WorkoutSetEntryView extends StatelessWidget {
       ],
     );
   }
+
+  Widget _inputFields() => switch (prescription.loadingScheme) {
+    ExerciseLoadingScheme.weight || ExerciseLoadingScheme.bandTension => Row(
+      children: [
+        Expanded(
+          child: _numberField(
+            controller: valueController,
+            label: 'Ciężar',
+            suffix: 'kg',
+            decimal: true,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: _numberField(controller: repsController, label: 'Powtórzenia'),
+        ),
+      ],
+    ),
+    ExerciseLoadingScheme.reps => _numberField(
+      controller: valueController,
+      label: 'Powtórzenia',
+    ),
+    ExerciseLoadingScheme.time => _numberField(
+      controller: valueController,
+      label: 'Czas',
+      suffix: 's',
+    ),
+  };
+
+  Widget _numberField({
+    required TextEditingController controller,
+    required String label,
+    String? suffix,
+    bool decimal = false,
+  }) => TextField(
+    controller: controller,
+    keyboardType: decimal
+        ? const TextInputType.numberWithOptions(decimal: true)
+        : TextInputType.number,
+    decoration: InputDecoration(
+      labelText: label,
+      suffixText: suffix,
+      border: const OutlineInputBorder(),
+    ),
+  );
 }

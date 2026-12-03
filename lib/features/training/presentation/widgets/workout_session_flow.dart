@@ -3,29 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../domain/training_models.dart';
+import '../../domain/workout_set_submission.dart';
 import 'workout_complete_view.dart';
 import 'workout_rest_view.dart';
 import 'workout_set_entry_view.dart';
 
 enum _SessionPhase { set, rest, complete }
-
-class _SetSubmission {
-  const _SetSubmission({
-    required this.exerciseIndex,
-    required this.setNumber,
-    required this.weight,
-    required this.reps,
-  });
-
-  final int exerciseIndex;
-  final int setNumber;
-  final String weight;
-  final String reps;
-
-  String get summary =>
-      '${weight.isEmpty ? '—' : weight} kg × '
-      '${reps.isEmpty ? '—' : reps} powt.';
-}
 
 class WorkoutSessionFlow extends StatefulWidget {
   const WorkoutSessionFlow({
@@ -44,9 +27,9 @@ class WorkoutSessionFlow extends StatefulWidget {
 }
 
 class _WorkoutSessionFlowState extends State<WorkoutSessionFlow> {
-  final _weightController = TextEditingController();
+  final _valueController = TextEditingController();
   final _repsController = TextEditingController();
-  final _submissionHistory = <_SetSubmission>[];
+  final _submissionHistory = <WorkoutSetSubmission>[];
   late final List<List<String>> _exerciseResults;
   late final List<String> _exerciseNames;
   var _exerciseIndex = 0;
@@ -77,7 +60,7 @@ class _WorkoutSessionFlowState extends State<WorkoutSessionFlow> {
   @override
   void dispose() {
     _timer?.cancel();
-    _weightController.dispose();
+    _valueController.dispose();
     _repsController.dispose();
     super.dispose();
   }
@@ -89,7 +72,7 @@ class _WorkoutSessionFlowState extends State<WorkoutSessionFlow> {
         exerciseName: _exerciseNames[_exerciseIndex],
         setNumber: _setNumber,
         prescription: _exercise,
-        weightController: _weightController,
+        valueController: _valueController,
         repsController: _repsController,
         exerciseNames: _exerciseNames,
         results: _exerciseResults,
@@ -118,10 +101,11 @@ class _WorkoutSessionFlowState extends State<WorkoutSessionFlow> {
   }
 
   void _submitSet() {
-    final submission = _SetSubmission(
+    final submission = WorkoutSetSubmission(
       exerciseIndex: _exerciseIndex,
       setNumber: _setNumber,
-      weight: _weightController.text.trim(),
+      loadingScheme: _exercise.loadingScheme,
+      value: _valueController.text.trim(),
       reps: _repsController.text.trim(),
     );
     _submissionHistory.add(submission);
@@ -175,7 +159,7 @@ class _WorkoutSessionFlowState extends State<WorkoutSessionFlow> {
     } else {
       setState(() => _phase = _SessionPhase.complete);
     }
-    _weightController.clear();
+    _valueController.clear();
     _repsController.clear();
   }
 
@@ -184,7 +168,7 @@ class _WorkoutSessionFlowState extends State<WorkoutSessionFlow> {
     _timer?.cancel();
     final previous = _submissionHistory.removeLast();
     _exerciseResults[previous.exerciseIndex].removeLast();
-    _weightController.text = previous.weight;
+    _valueController.text = previous.value;
     _repsController.text = previous.reps;
     setState(() {
       _exerciseIndex = previous.exerciseIndex;

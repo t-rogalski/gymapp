@@ -164,22 +164,34 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
             .savePlan(widget.initialPlan!.id, draft);
       }
       if (mounted) {
-        ref.invalidate(trainingPlansProvider);
         if (widget.initialPlan != null) {
-          ref.invalidate(editablePlanWorkoutsProvider(widget.initialPlan!.id));
-          ref.invalidate(planWorkoutsProvider(widget.initialPlan!.id));
+          _invalidateEditedPlanData(widget.initialPlan!.id);
+        } else {
+          ref.invalidate(trainingPlansProvider);
         }
       }
       if (mounted) context.pop(true);
     } on Object catch (error) {
       if (mounted && widget.initialPlan != null) {
-        ref.invalidate(trainingPlansProvider);
-        ref.invalidate(editablePlanWorkoutsProvider(widget.initialPlan!.id));
-        ref.invalidate(planWorkoutsProvider(widget.initialPlan!.id));
+        _invalidateEditedPlanData(widget.initialPlan!.id);
       }
       if (mounted) _showError('Nie udało się zapisać planu: $error');
     } finally {
       if (mounted) setState(() => _isSaving = false);
+    }
+  }
+
+  void _invalidateEditedPlanData(int planId) {
+    ref.invalidate(trainingPlansProvider);
+    ref.invalidate(editablePlanWorkoutsProvider(planId));
+    ref.invalidate(planWorkoutsProvider(planId));
+
+    final workoutIds = <int>{
+      ...widget.initialWorkouts.map((workout) => workout.id).whereType<int>(),
+      ..._workouts.map((workout) => workout.id).whereType<int>(),
+    };
+    for (final workoutId in workoutIds) {
+      ref.invalidate(workoutExercisesProvider(planId, workoutId));
     }
   }
 

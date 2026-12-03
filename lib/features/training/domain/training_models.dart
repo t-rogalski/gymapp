@@ -3,6 +3,9 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'training_models.freezed.dart';
 part 'training_models.g.dart';
 
+@JsonEnum(fieldRename: FieldRename.snake)
+enum ExerciseLoadingScheme { weight, reps, time, bandTension }
+
 @freezed
 class TrainingPlanModel with _$TrainingPlanModel {
   const factory TrainingPlanModel({
@@ -52,6 +55,8 @@ class WorkoutExerciseModel with _$WorkoutExerciseModel {
   const factory WorkoutExerciseModel({
     required int id,
     @JsonKey(name: 'exercise_id') required int exerciseId,
+    @JsonKey(name: 'loading_scheme')
+    required ExerciseLoadingScheme loadingScheme,
     required int position,
     @JsonKey(name: 'target_sets') required int targetSets,
     @JsonKey(name: 'rep_min') required int repMin,
