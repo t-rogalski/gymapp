@@ -155,7 +155,6 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                     ),
                     child: const Text('Wyloguj się'),
                   ),
-                  const SizedBox(height: 40),
                 ],
               ),
             ),

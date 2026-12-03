@@ -111,52 +111,6 @@ class StatsScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 12),
               SizedBox(height: 160, child: _WeeklyChart(data: weekly)),
-              const SizedBox(height: 28),
-
-              // Achievements
-              const Text(
-                'Osiągnięcia',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-              const SizedBox(height: 12),
-              SizedBox(
-                height: 80,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  children: const [
-                    _AchievementBadge(
-                      emoji: '🏆',
-                      label: 'Pierwszy trening',
-                      unlocked: true,
-                    ),
-                    _AchievementBadge(
-                      emoji: '🔥',
-                      label: '7-dniowa passa',
-                      unlocked: true,
-                    ),
-                    _AchievementBadge(
-                      emoji: '💪',
-                      label: '50 sesji',
-                      unlocked: false,
-                    ),
-                    _AchievementBadge(
-                      emoji: '⚡',
-                      label: '10 rekordów',
-                      unlocked: false,
-                    ),
-                    _AchievementBadge(
-                      emoji: '🎯',
-                      label: 'Cel wagowy',
-                      unlocked: false,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 40),
             ],
           ),
         ),
@@ -357,12 +311,35 @@ class _WeeklyChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final maxValue = data.fold<int>(
+      0,
+      (currentMax, value) => value > currentMax ? value : currentMax,
+    );
     return BarChart(
       BarChartData(
-        gridData: const FlGridData(show: false),
+        minY: 0,
+        maxY: (maxValue + 1).toDouble(),
+        gridData: FlGridData(
+          show: true,
+          drawVerticalLine: false,
+          horizontalInterval: 1,
+          getDrawingHorizontalLine: (_) =>
+              FlLine(color: AppColors.creamDark, strokeWidth: 1),
+        ),
         titlesData: FlTitlesData(
-          leftTitles: const AxisTitles(
-            sideTitles: SideTitles(showTitles: false),
+          leftTitles: AxisTitles(
+            sideTitles: SideTitles(
+              showTitles: true,
+              interval: 1,
+              reservedSize: 24,
+              getTitlesWidget: (value, meta) => Text(
+                value.toInt().toString(),
+                style: const TextStyle(
+                  fontSize: 10,
+                  color: AppColors.textMuted,
+                ),
+              ),
+            ),
           ),
           topTitles: const AxisTitles(
             sideTitles: SideTitles(showTitles: false),
@@ -385,7 +362,10 @@ class _WeeklyChart extends StatelessWidget {
             ),
           ),
         ),
-        borderData: FlBorderData(show: false),
+        borderData: FlBorderData(
+          show: true,
+          border: Border.all(color: AppColors.creamDark),
+        ),
         barGroups: data.asMap().entries.map((e) {
           final isLast = e.key == data.length - 1;
           return BarChartGroupData(
@@ -402,55 +382,6 @@ class _WeeklyChart extends StatelessWidget {
             ],
           );
         }).toList(),
-      ),
-    );
-  }
-}
-
-class _AchievementBadge extends StatelessWidget {
-  final String emoji;
-  final String label;
-  final bool unlocked;
-  const _AchievementBadge({
-    required this.emoji,
-    required this.label,
-    required this.unlocked,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 80,
-      margin: const EdgeInsets.only(right: 12),
-      padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: unlocked ? AppColors.warmWhite : AppColors.creamDark,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: unlocked ? AppColors.sage : AppColors.creamDark,
-        ),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            emoji,
-            style: TextStyle(
-              fontSize: 24,
-              color: unlocked ? null : AppColors.textMuted,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 9,
-              color: unlocked ? AppColors.textPrimary : AppColors.textMuted,
-            ),
-            textAlign: TextAlign.center,
-            maxLines: 2,
-          ),
-        ],
       ),
     );
   }
