@@ -75,6 +75,7 @@ class WorkoutRestView extends StatelessWidget {
             onPressed: onSkip,
             icon: const Icon(Icons.skip_next_rounded),
             label: const Text('Pomiń przerwę'),
+            style: TextButton.styleFrom(foregroundColor: AppColors.sageDark),
           ),
         ),
         const SizedBox(height: 28),
