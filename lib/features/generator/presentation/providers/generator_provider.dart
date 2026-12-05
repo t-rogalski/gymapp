@@ -1,4 +1,5 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../domain/generator_config.dart';
 
 part 'generator_provider.g.dart';
@@ -6,7 +7,28 @@ part 'generator_provider.g.dart';
 @riverpod
 class GeneratorNotifier extends _$GeneratorNotifier {
   @override
-  GeneratorConfig build() => const GeneratorConfig();
+  GeneratorConfig build() {
+    final user = ref.watch(authNotifierProvider).valueOrNull;
+    final goals = switch (user?.goal) {
+      'hypertrophy' => <String>['hypertrophy'],
+      'strength' => <String>['strength'],
+      _ => <String>[],
+    };
+    const supportedEquipment = {
+      'barbell',
+      'dumbbell',
+      'machine',
+      'cable',
+      'kettlebell',
+      'pull_up_bar',
+    };
+    final equipment = user?.availableEquipment
+            .where(supportedEquipment.contains)
+            .toSet()
+            .toList() ??
+        <String>[];
+    return GeneratorConfig(goals: goals, availableEquipment: equipment);
+  }
 
   void updateGoals(List<String> goals) {
     state = state.copyWith(goals: goals);

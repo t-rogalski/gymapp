@@ -40,6 +40,25 @@ class AuthNotifier extends _$AuthNotifier {
         ));
   }
 
+  Future<void> updateProfile({
+    required int birthYear,
+    required int heightCm,
+    required double weightKg,
+    required String experienceLevel,
+    required String goal,
+    required List<String> availableEquipment,
+  }) async {
+    final user = await ref.read(authRepositoryProvider).updateProfile(
+          birthYear: birthYear,
+          heightCm: heightCm,
+          weightKg: weightKg,
+          experienceLevel: experienceLevel,
+          goal: goal,
+          availableEquipment: availableEquipment,
+        );
+    state = AsyncData(user);
+  }
+
   Future<void> logout() async {
     await ref.read(authRepositoryProvider).logout();
     state = const AsyncData(null);

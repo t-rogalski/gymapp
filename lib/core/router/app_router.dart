@@ -15,6 +15,7 @@ import '../../features/home/presentation/screens/plan_detail_screen.dart';
 import '../../features/generator/presentation/screens/generator_screen.dart';
 import '../../features/stats/presentation/screens/stats_screen.dart';
 import '../../features/account/presentation/screens/account_screen.dart';
+import '../../features/account/presentation/screens/edit_profile_screen.dart';
 import '../widgets/app_scaffold.dart';
 
 part 'app_router.g.dart';
@@ -88,6 +89,10 @@ GoRouter appRouter(AppRouterRef ref) {
             path: '/account',
             pageBuilder: (context, state) =>
                 const NoTransitionPage(child: AccountScreen()),
+          ),
+          GoRoute(
+            path: '/account/edit',
+            builder: (context, state) => const EditProfileScreen(),
           ),
         ],
       ),

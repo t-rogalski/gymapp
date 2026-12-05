@@ -77,6 +77,34 @@ class AuthRepository {
     }
   }
 
+  Future<UserModel> updateProfile({
+    required int birthYear,
+    required int heightCm,
+    required double weightKg,
+    required String experienceLevel,
+    required String goal,
+    required List<String> availableEquipment,
+  }) async {
+    try {
+      final response = await _dio.patch<Map<String, dynamic>>(
+        '/api/auth/profile/',
+        data: {
+          'birth_year': birthYear,
+          'height_cm': heightCm,
+          'weight_kg': weightKg.toStringAsFixed(2),
+          'experience_level': experienceLevel,
+          'goal': goal,
+          'available_equipment': availableEquipment,
+        },
+      );
+      final user = response.data!;
+      await _storage.saveUser(user);
+      return UserModel.fromJson(user);
+    } on DioException catch (e) {
+      throw ApiException.fromDio(e);
+    }
+  }
+
   /// Wywoływane przy starcie aplikacji.
   Future<UserModel?> restoreSession() async {
     try {

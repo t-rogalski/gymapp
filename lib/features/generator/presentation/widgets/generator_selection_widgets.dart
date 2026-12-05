@@ -59,7 +59,7 @@ class GeneratorEquipmentGrid extends StatelessWidget {
     'machine': 'Maszyny',
     'cable': 'Wyciąg',
     'kettlebell': 'Kettlebell',
-    'pullUpBar': 'Drążek',
+    'pull_up_bar': 'Drążek',
   };
 
   @override

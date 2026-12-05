@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
+import '../widgets/account_widgets.dart';
 
 class AccountScreen extends ConsumerStatefulWidget {
   const AccountScreen({super.key});
@@ -44,7 +46,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                     radius: 40,
                     backgroundColor: AppColors.sageMid,
                     child: Text(
-                      'U',
+                      user?.initials ?? 'U',
                       style: const TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.w700,
@@ -63,7 +65,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                   ),
                   const SizedBox(height: 12),
                   OutlinedButton(
-                    onPressed: () {},
+                    onPressed: () => context.push('/account/edit'),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.sageDark,
                       side: const BorderSide(color: AppColors.sage),
@@ -76,18 +78,23 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                   const SizedBox(height: 24),
 
                   // Stats pills
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  Wrap(
+                    alignment: WrapAlignment.spaceEvenly,
+                    spacing: 8,
+                    runSpacing: 8,
                     children: [
-                      _StatPill(
+                      AccountStatPill(
                         label: 'Waga',
-                        value: '${user?.weightKg ?? 79.5} kg',
+                        value: user == null ? '—' : '${user.weightKg} kg',
                       ),
-                      _StatPill(
+                      AccountStatPill(
                         label: 'Wzrost',
-                        value: '${user?.heightCm ?? 180} cm',
+                        value: user == null ? '—' : '${user.heightCm} cm',
                       ),
-                      const _StatPill(label: 'Cel', value: 'Budowa masy'),
+                      AccountStatPill(
+                        label: 'Cel',
+                        value: _goalLabel(user?.goal),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 32),
@@ -108,16 +115,19 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                       ),
                     ),
                   ),
-                  _SettingsTile(
+                  const AccountSettingsTile(
                     icon: Icons.notifications_outlined,
                     title: 'Powiadomienia treningowe',
                   ),
-                  _SettingsTile(icon: Icons.flag_outlined, title: 'Moje cele'),
-                  _SettingsTile(
+                  const AccountSettingsTile(
+                    icon: Icons.flag_outlined,
+                    title: 'Moje cele',
+                  ),
+                  const AccountSettingsTile(
                     icon: Icons.straighten_outlined,
                     title: 'Jednostki (kg/cm)',
                   ),
-                  _SettingsTileSwitch(
+                  const AccountSettingsTileSwitch(
                     icon: Icons.dark_mode_outlined,
                     title: 'Tryb ciemny',
                   ),
@@ -137,11 +147,11 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                       ),
                     ),
                   ),
-                  _SettingsTile(
+                  const AccountSettingsTile(
                     icon: Icons.help_outline,
                     title: 'Pomoc i wsparcie',
                   ),
-                  _SettingsTile(
+                  const AccountSettingsTile(
                     icon: Icons.description_outlined,
                     title: 'Warunki użytkowania',
                   ),
@@ -170,99 +180,8 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
   }
 }
 
-class _StatPill extends StatelessWidget {
-  final String label;
-  final String value;
-  const _StatPill({required this.label, required this.value});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: AppColors.creamDark,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Column(
-        children: [
-          Text(
-            label,
-            style: const TextStyle(fontSize: 11, color: AppColors.textMuted),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            value,
-            style: const TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: AppColors.textPrimary,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SettingsTile extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  const _SettingsTile({required this.icon, required this.title});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      leading: Container(
-        width: 36,
-        height: 36,
-        decoration: BoxDecoration(
-          color: AppColors.sage.withValues(alpha: 0.15),
-          shape: BoxShape.circle,
-        ),
-        child: Icon(icon, size: 18, color: AppColors.sageDark),
-      ),
-      title: Text(
-        title,
-        style: const TextStyle(fontSize: 15, color: AppColors.textPrimary),
-      ),
-      trailing: const Icon(
-        Icons.chevron_right,
-        color: AppColors.textMuted,
-        size: 20,
-      ),
-      onTap: () {},
-      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-    );
-  }
-}
-
-class _SettingsTileSwitch extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  const _SettingsTileSwitch({required this.icon, required this.title});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      leading: Container(
-        width: 36,
-        height: 36,
-        decoration: BoxDecoration(
-          color: AppColors.sage.withValues(alpha: 0.15),
-          shape: BoxShape.circle,
-        ),
-        child: Icon(icon, size: 18, color: AppColors.sageDark),
-      ),
-      title: Text(
-        title,
-        style: const TextStyle(fontSize: 15, color: AppColors.textPrimary),
-      ),
-      trailing: Switch(
-        value: false,
-        onChanged: (_) {},
-        activeTrackColor: AppColors.sageMid,
-      ),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
-    );
-  }
-}
+String _goalLabel(String? goal) => switch (goal) {
+  'hypertrophy' => 'Hipertrofia',
+  'strength' => 'Siła',
+  _ => 'Nie ustawiono',
+};
