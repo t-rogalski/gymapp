@@ -10,7 +10,6 @@ class GeneratorConfig with _$GeneratorConfig {
     @Default('intermediate') String level,
     @Default(4) int daysPerWeek,
     @Default([]) List<String> availableEquipment,
-    @Default(60) int sessionMinutes,
     @Default([]) List<String> injuredJoints,
   }) = _GeneratorConfig;
 

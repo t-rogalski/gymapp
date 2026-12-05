@@ -19,7 +19,6 @@ _$GeneratorConfigImpl _$$GeneratorConfigImplFromJson(
           ?.map((e) => e as String)
           .toList() ??
       const [],
-  sessionMinutes: (json['session_minutes'] as num?)?.toInt() ?? 60,
   injuredJoints:
       (json['injured_joints'] as List<dynamic>?)
           ?.map((e) => e as String)
@@ -34,6 +33,5 @@ Map<String, dynamic> _$$GeneratorConfigImplToJson(
   'level': instance.level,
   'days_per_week': instance.daysPerWeek,
   'available_equipment': instance.availableEquipment,
-  'session_minutes': instance.sessionMinutes,
   'injured_joints': instance.injuredJoints,
 };

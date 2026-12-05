@@ -25,7 +25,6 @@ mixin _$GeneratorConfig {
   String get level => throw _privateConstructorUsedError;
   int get daysPerWeek => throw _privateConstructorUsedError;
   List<String> get availableEquipment => throw _privateConstructorUsedError;
-  int get sessionMinutes => throw _privateConstructorUsedError;
   List<String> get injuredJoints => throw _privateConstructorUsedError;
 
   /// Serializes this GeneratorConfig to a JSON map.
@@ -50,7 +49,6 @@ abstract class $GeneratorConfigCopyWith<$Res> {
     String level,
     int daysPerWeek,
     List<String> availableEquipment,
-    int sessionMinutes,
     List<String> injuredJoints,
   });
 }
@@ -74,7 +72,6 @@ class _$GeneratorConfigCopyWithImpl<$Res, $Val extends GeneratorConfig>
     Object? level = null,
     Object? daysPerWeek = null,
     Object? availableEquipment = null,
-    Object? sessionMinutes = null,
     Object? injuredJoints = null,
   }) {
     return _then(
@@ -95,10 +92,6 @@ class _$GeneratorConfigCopyWithImpl<$Res, $Val extends GeneratorConfig>
                 ? _value.availableEquipment
                 : availableEquipment // ignore: cast_nullable_to_non_nullable
                       as List<String>,
-            sessionMinutes: null == sessionMinutes
-                ? _value.sessionMinutes
-                : sessionMinutes // ignore: cast_nullable_to_non_nullable
-                      as int,
             injuredJoints: null == injuredJoints
                 ? _value.injuredJoints
                 : injuredJoints // ignore: cast_nullable_to_non_nullable
@@ -123,7 +116,6 @@ abstract class _$$GeneratorConfigImplCopyWith<$Res>
     String level,
     int daysPerWeek,
     List<String> availableEquipment,
-    int sessionMinutes,
     List<String> injuredJoints,
   });
 }
@@ -146,7 +138,6 @@ class __$$GeneratorConfigImplCopyWithImpl<$Res>
     Object? level = null,
     Object? daysPerWeek = null,
     Object? availableEquipment = null,
-    Object? sessionMinutes = null,
     Object? injuredJoints = null,
   }) {
     return _then(
@@ -167,10 +158,6 @@ class __$$GeneratorConfigImplCopyWithImpl<$Res>
             ? _value._availableEquipment
             : availableEquipment // ignore: cast_nullable_to_non_nullable
                   as List<String>,
-        sessionMinutes: null == sessionMinutes
-            ? _value.sessionMinutes
-            : sessionMinutes // ignore: cast_nullable_to_non_nullable
-                  as int,
         injuredJoints: null == injuredJoints
             ? _value._injuredJoints
             : injuredJoints // ignore: cast_nullable_to_non_nullable
@@ -188,7 +175,6 @@ class _$GeneratorConfigImpl implements _GeneratorConfig {
     this.level = 'intermediate',
     this.daysPerWeek = 4,
     final List<String> availableEquipment = const [],
-    this.sessionMinutes = 60,
     final List<String> injuredJoints = const [],
   }) : _goals = goals,
        _availableEquipment = availableEquipment,
@@ -222,9 +208,6 @@ class _$GeneratorConfigImpl implements _GeneratorConfig {
     return EqualUnmodifiableListView(_availableEquipment);
   }
 
-  @override
-  @JsonKey()
-  final int sessionMinutes;
   final List<String> _injuredJoints;
   @override
   @JsonKey()
@@ -236,7 +219,7 @@ class _$GeneratorConfigImpl implements _GeneratorConfig {
 
   @override
   String toString() {
-    return 'GeneratorConfig(goals: $goals, level: $level, daysPerWeek: $daysPerWeek, availableEquipment: $availableEquipment, sessionMinutes: $sessionMinutes, injuredJoints: $injuredJoints)';
+    return 'GeneratorConfig(goals: $goals, level: $level, daysPerWeek: $daysPerWeek, availableEquipment: $availableEquipment, injuredJoints: $injuredJoints)';
   }
 
   @override
@@ -252,8 +235,6 @@ class _$GeneratorConfigImpl implements _GeneratorConfig {
               other._availableEquipment,
               _availableEquipment,
             ) &&
-            (identical(other.sessionMinutes, sessionMinutes) ||
-                other.sessionMinutes == sessionMinutes) &&
             const DeepCollectionEquality().equals(
               other._injuredJoints,
               _injuredJoints,
@@ -268,7 +249,6 @@ class _$GeneratorConfigImpl implements _GeneratorConfig {
     level,
     daysPerWeek,
     const DeepCollectionEquality().hash(_availableEquipment),
-    sessionMinutes,
     const DeepCollectionEquality().hash(_injuredJoints),
   );
 
@@ -295,7 +275,6 @@ abstract class _GeneratorConfig implements GeneratorConfig {
     final String level,
     final int daysPerWeek,
     final List<String> availableEquipment,
-    final int sessionMinutes,
     final List<String> injuredJoints,
   }) = _$GeneratorConfigImpl;
 
@@ -310,8 +289,6 @@ abstract class _GeneratorConfig implements GeneratorConfig {
   int get daysPerWeek;
   @override
   List<String> get availableEquipment;
-  @override
-  int get sessionMinutes;
   @override
   List<String> get injuredJoints;
 

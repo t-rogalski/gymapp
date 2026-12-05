@@ -24,10 +24,6 @@ class GeneratorNotifier extends _$GeneratorNotifier {
     state = state.copyWith(availableEquipment: equipment);
   }
 
-  void updateSessionMinutes(int minutes) {
-    state = state.copyWith(sessionMinutes: minutes);
-  }
-
   void updateInjuredJoints(List<String> joints) {
     state = state.copyWith(injuredJoints: joints);
   }
