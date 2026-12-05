@@ -15,6 +15,7 @@ class TrainingPlanModel with _$TrainingPlanModel {
     @JsonKey(name: 'days_per_week') required int daysPerWeek,
     @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
     @JsonKey(name: 'is_generated') @Default(false) bool isGenerated,
+    @JsonKey(name: 'is_active') @Default(false) bool isActive,
   }) = _TrainingPlanModel;
 
   factory TrainingPlanModel.fromJson(Map<String, dynamic> json) =>
@@ -31,6 +32,33 @@ class TrainingWorkoutModel with _$TrainingWorkoutModel {
 
   factory TrainingWorkoutModel.fromJson(Map<String, dynamic> json) =>
       _$TrainingWorkoutModelFromJson(json);
+}
+
+@freezed
+class ActivePlanProgressModel with _$ActivePlanProgressModel {
+  const factory ActivePlanProgressModel({
+    @JsonKey(name: 'plan_id') required int planId,
+    @JsonKey(name: 'plan_name') required String planName,
+    @JsonKey(name: 'current_week') required int currentWeek,
+    @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
+    @JsonKey(name: 'is_complete') required bool isComplete,
+    @JsonKey(name: 'next_workout_id') int? nextWorkoutId,
+    @JsonKey(name: 'next_workout_name') String? nextWorkoutName,
+  }) = _ActivePlanProgressModel;
+
+  factory ActivePlanProgressModel.fromJson(Map<String, dynamic> json) =>
+      _$ActivePlanProgressModelFromJson(json);
+}
+
+@freezed
+class StartedWorkoutSessionModel with _$StartedWorkoutSessionModel {
+  const factory StartedWorkoutSessionModel({
+    @JsonKey(name: 'session_id') required int sessionId,
+    @JsonKey(name: 'week_number') required int weekNumber,
+  }) = _StartedWorkoutSessionModel;
+
+  factory StartedWorkoutSessionModel.fromJson(Map<String, dynamic> json) =>
+      _$StartedWorkoutSessionModelFromJson(json);
 }
 
 @freezed

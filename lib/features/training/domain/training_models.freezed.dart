@@ -31,6 +31,8 @@ mixin _$TrainingPlanModel {
   int? get mesocycleWeeks => throw _privateConstructorUsedError;
   @JsonKey(name: 'is_generated')
   bool get isGenerated => throw _privateConstructorUsedError;
+  @JsonKey(name: 'is_active')
+  bool get isActive => throw _privateConstructorUsedError;
 
   /// Serializes this TrainingPlanModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -56,6 +58,7 @@ abstract class $TrainingPlanModelCopyWith<$Res> {
     @JsonKey(name: 'days_per_week') int daysPerWeek,
     @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
     @JsonKey(name: 'is_generated') bool isGenerated,
+    @JsonKey(name: 'is_active') bool isActive,
   });
 }
 
@@ -80,6 +83,7 @@ class _$TrainingPlanModelCopyWithImpl<$Res, $Val extends TrainingPlanModel>
     Object? daysPerWeek = null,
     Object? mesocycleWeeks = freezed,
     Object? isGenerated = null,
+    Object? isActive = null,
   }) {
     return _then(
       _value.copyWith(
@@ -107,6 +111,10 @@ class _$TrainingPlanModelCopyWithImpl<$Res, $Val extends TrainingPlanModel>
                 ? _value.isGenerated
                 : isGenerated // ignore: cast_nullable_to_non_nullable
                       as bool,
+            isActive: null == isActive
+                ? _value.isActive
+                : isActive // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -129,6 +137,7 @@ abstract class _$$TrainingPlanModelImplCopyWith<$Res>
     @JsonKey(name: 'days_per_week') int daysPerWeek,
     @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
     @JsonKey(name: 'is_generated') bool isGenerated,
+    @JsonKey(name: 'is_active') bool isActive,
   });
 }
 
@@ -152,6 +161,7 @@ class __$$TrainingPlanModelImplCopyWithImpl<$Res>
     Object? daysPerWeek = null,
     Object? mesocycleWeeks = freezed,
     Object? isGenerated = null,
+    Object? isActive = null,
   }) {
     return _then(
       _$TrainingPlanModelImpl(
@@ -179,6 +189,10 @@ class __$$TrainingPlanModelImplCopyWithImpl<$Res>
             ? _value.isGenerated
             : isGenerated // ignore: cast_nullable_to_non_nullable
                   as bool,
+        isActive: null == isActive
+            ? _value.isActive
+            : isActive // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -194,6 +208,7 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
     @JsonKey(name: 'days_per_week') required this.daysPerWeek,
     @JsonKey(name: 'mesocycle_weeks') this.mesocycleWeeks,
     @JsonKey(name: 'is_generated') this.isGenerated = false,
+    @JsonKey(name: 'is_active') this.isActive = false,
   });
 
   factory _$TrainingPlanModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -215,10 +230,13 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
   @override
   @JsonKey(name: 'is_generated')
   final bool isGenerated;
+  @override
+  @JsonKey(name: 'is_active')
+  final bool isActive;
 
   @override
   String toString() {
-    return 'TrainingPlanModel(id: $id, name: $name, createdAt: $createdAt, daysPerWeek: $daysPerWeek, mesocycleWeeks: $mesocycleWeeks, isGenerated: $isGenerated)';
+    return 'TrainingPlanModel(id: $id, name: $name, createdAt: $createdAt, daysPerWeek: $daysPerWeek, mesocycleWeeks: $mesocycleWeeks, isGenerated: $isGenerated, isActive: $isActive)';
   }
 
   @override
@@ -235,7 +253,9 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
             (identical(other.mesocycleWeeks, mesocycleWeeks) ||
                 other.mesocycleWeeks == mesocycleWeeks) &&
             (identical(other.isGenerated, isGenerated) ||
-                other.isGenerated == isGenerated));
+                other.isGenerated == isGenerated) &&
+            (identical(other.isActive, isActive) ||
+                other.isActive == isActive));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -248,6 +268,7 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
     daysPerWeek,
     mesocycleWeeks,
     isGenerated,
+    isActive,
   );
 
   /// Create a copy of TrainingPlanModel
@@ -275,6 +296,7 @@ abstract class _TrainingPlanModel implements TrainingPlanModel {
     @JsonKey(name: 'days_per_week') required final int daysPerWeek,
     @JsonKey(name: 'mesocycle_weeks') final int? mesocycleWeeks,
     @JsonKey(name: 'is_generated') final bool isGenerated,
+    @JsonKey(name: 'is_active') final bool isActive,
   }) = _$TrainingPlanModelImpl;
 
   factory _TrainingPlanModel.fromJson(Map<String, dynamic> json) =
@@ -296,6 +318,9 @@ abstract class _TrainingPlanModel implements TrainingPlanModel {
   @override
   @JsonKey(name: 'is_generated')
   bool get isGenerated;
+  @override
+  @JsonKey(name: 'is_active')
+  bool get isActive;
 
   /// Create a copy of TrainingPlanModel
   /// with the given fields replaced by the non-null parameter values.
@@ -500,6 +525,540 @@ abstract class _TrainingWorkoutModel implements TrainingWorkoutModel {
   @override
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$TrainingWorkoutModelImplCopyWith<_$TrainingWorkoutModelImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+ActivePlanProgressModel _$ActivePlanProgressModelFromJson(
+  Map<String, dynamic> json,
+) {
+  return _ActivePlanProgressModel.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ActivePlanProgressModel {
+  @JsonKey(name: 'plan_id')
+  int get planId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'plan_name')
+  String get planName => throw _privateConstructorUsedError;
+  @JsonKey(name: 'current_week')
+  int get currentWeek => throw _privateConstructorUsedError;
+  @JsonKey(name: 'mesocycle_weeks')
+  int? get mesocycleWeeks => throw _privateConstructorUsedError;
+  @JsonKey(name: 'is_complete')
+  bool get isComplete => throw _privateConstructorUsedError;
+  @JsonKey(name: 'next_workout_id')
+  int? get nextWorkoutId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'next_workout_name')
+  String? get nextWorkoutName => throw _privateConstructorUsedError;
+
+  /// Serializes this ActivePlanProgressModel to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of ActivePlanProgressModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $ActivePlanProgressModelCopyWith<ActivePlanProgressModel> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ActivePlanProgressModelCopyWith<$Res> {
+  factory $ActivePlanProgressModelCopyWith(
+    ActivePlanProgressModel value,
+    $Res Function(ActivePlanProgressModel) then,
+  ) = _$ActivePlanProgressModelCopyWithImpl<$Res, ActivePlanProgressModel>;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'plan_id') int planId,
+    @JsonKey(name: 'plan_name') String planName,
+    @JsonKey(name: 'current_week') int currentWeek,
+    @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
+    @JsonKey(name: 'is_complete') bool isComplete,
+    @JsonKey(name: 'next_workout_id') int? nextWorkoutId,
+    @JsonKey(name: 'next_workout_name') String? nextWorkoutName,
+  });
+}
+
+/// @nodoc
+class _$ActivePlanProgressModelCopyWithImpl<
+  $Res,
+  $Val extends ActivePlanProgressModel
+>
+    implements $ActivePlanProgressModelCopyWith<$Res> {
+  _$ActivePlanProgressModelCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of ActivePlanProgressModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? planId = null,
+    Object? planName = null,
+    Object? currentWeek = null,
+    Object? mesocycleWeeks = freezed,
+    Object? isComplete = null,
+    Object? nextWorkoutId = freezed,
+    Object? nextWorkoutName = freezed,
+  }) {
+    return _then(
+      _value.copyWith(
+            planId: null == planId
+                ? _value.planId
+                : planId // ignore: cast_nullable_to_non_nullable
+                      as int,
+            planName: null == planName
+                ? _value.planName
+                : planName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            currentWeek: null == currentWeek
+                ? _value.currentWeek
+                : currentWeek // ignore: cast_nullable_to_non_nullable
+                      as int,
+            mesocycleWeeks: freezed == mesocycleWeeks
+                ? _value.mesocycleWeeks
+                : mesocycleWeeks // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            isComplete: null == isComplete
+                ? _value.isComplete
+                : isComplete // ignore: cast_nullable_to_non_nullable
+                      as bool,
+            nextWorkoutId: freezed == nextWorkoutId
+                ? _value.nextWorkoutId
+                : nextWorkoutId // ignore: cast_nullable_to_non_nullable
+                      as int?,
+            nextWorkoutName: freezed == nextWorkoutName
+                ? _value.nextWorkoutName
+                : nextWorkoutName // ignore: cast_nullable_to_non_nullable
+                      as String?,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$ActivePlanProgressModelImplCopyWith<$Res>
+    implements $ActivePlanProgressModelCopyWith<$Res> {
+  factory _$$ActivePlanProgressModelImplCopyWith(
+    _$ActivePlanProgressModelImpl value,
+    $Res Function(_$ActivePlanProgressModelImpl) then,
+  ) = __$$ActivePlanProgressModelImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'plan_id') int planId,
+    @JsonKey(name: 'plan_name') String planName,
+    @JsonKey(name: 'current_week') int currentWeek,
+    @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
+    @JsonKey(name: 'is_complete') bool isComplete,
+    @JsonKey(name: 'next_workout_id') int? nextWorkoutId,
+    @JsonKey(name: 'next_workout_name') String? nextWorkoutName,
+  });
+}
+
+/// @nodoc
+class __$$ActivePlanProgressModelImplCopyWithImpl<$Res>
+    extends
+        _$ActivePlanProgressModelCopyWithImpl<
+          $Res,
+          _$ActivePlanProgressModelImpl
+        >
+    implements _$$ActivePlanProgressModelImplCopyWith<$Res> {
+  __$$ActivePlanProgressModelImplCopyWithImpl(
+    _$ActivePlanProgressModelImpl _value,
+    $Res Function(_$ActivePlanProgressModelImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of ActivePlanProgressModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? planId = null,
+    Object? planName = null,
+    Object? currentWeek = null,
+    Object? mesocycleWeeks = freezed,
+    Object? isComplete = null,
+    Object? nextWorkoutId = freezed,
+    Object? nextWorkoutName = freezed,
+  }) {
+    return _then(
+      _$ActivePlanProgressModelImpl(
+        planId: null == planId
+            ? _value.planId
+            : planId // ignore: cast_nullable_to_non_nullable
+                  as int,
+        planName: null == planName
+            ? _value.planName
+            : planName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        currentWeek: null == currentWeek
+            ? _value.currentWeek
+            : currentWeek // ignore: cast_nullable_to_non_nullable
+                  as int,
+        mesocycleWeeks: freezed == mesocycleWeeks
+            ? _value.mesocycleWeeks
+            : mesocycleWeeks // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        isComplete: null == isComplete
+            ? _value.isComplete
+            : isComplete // ignore: cast_nullable_to_non_nullable
+                  as bool,
+        nextWorkoutId: freezed == nextWorkoutId
+            ? _value.nextWorkoutId
+            : nextWorkoutId // ignore: cast_nullable_to_non_nullable
+                  as int?,
+        nextWorkoutName: freezed == nextWorkoutName
+            ? _value.nextWorkoutName
+            : nextWorkoutName // ignore: cast_nullable_to_non_nullable
+                  as String?,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$ActivePlanProgressModelImpl implements _ActivePlanProgressModel {
+  const _$ActivePlanProgressModelImpl({
+    @JsonKey(name: 'plan_id') required this.planId,
+    @JsonKey(name: 'plan_name') required this.planName,
+    @JsonKey(name: 'current_week') required this.currentWeek,
+    @JsonKey(name: 'mesocycle_weeks') this.mesocycleWeeks,
+    @JsonKey(name: 'is_complete') required this.isComplete,
+    @JsonKey(name: 'next_workout_id') this.nextWorkoutId,
+    @JsonKey(name: 'next_workout_name') this.nextWorkoutName,
+  });
+
+  factory _$ActivePlanProgressModelImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ActivePlanProgressModelImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'plan_id')
+  final int planId;
+  @override
+  @JsonKey(name: 'plan_name')
+  final String planName;
+  @override
+  @JsonKey(name: 'current_week')
+  final int currentWeek;
+  @override
+  @JsonKey(name: 'mesocycle_weeks')
+  final int? mesocycleWeeks;
+  @override
+  @JsonKey(name: 'is_complete')
+  final bool isComplete;
+  @override
+  @JsonKey(name: 'next_workout_id')
+  final int? nextWorkoutId;
+  @override
+  @JsonKey(name: 'next_workout_name')
+  final String? nextWorkoutName;
+
+  @override
+  String toString() {
+    return 'ActivePlanProgressModel(planId: $planId, planName: $planName, currentWeek: $currentWeek, mesocycleWeeks: $mesocycleWeeks, isComplete: $isComplete, nextWorkoutId: $nextWorkoutId, nextWorkoutName: $nextWorkoutName)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ActivePlanProgressModelImpl &&
+            (identical(other.planId, planId) || other.planId == planId) &&
+            (identical(other.planName, planName) ||
+                other.planName == planName) &&
+            (identical(other.currentWeek, currentWeek) ||
+                other.currentWeek == currentWeek) &&
+            (identical(other.mesocycleWeeks, mesocycleWeeks) ||
+                other.mesocycleWeeks == mesocycleWeeks) &&
+            (identical(other.isComplete, isComplete) ||
+                other.isComplete == isComplete) &&
+            (identical(other.nextWorkoutId, nextWorkoutId) ||
+                other.nextWorkoutId == nextWorkoutId) &&
+            (identical(other.nextWorkoutName, nextWorkoutName) ||
+                other.nextWorkoutName == nextWorkoutName));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    planId,
+    planName,
+    currentWeek,
+    mesocycleWeeks,
+    isComplete,
+    nextWorkoutId,
+    nextWorkoutName,
+  );
+
+  /// Create a copy of ActivePlanProgressModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ActivePlanProgressModelImplCopyWith<_$ActivePlanProgressModelImpl>
+  get copyWith =>
+      __$$ActivePlanProgressModelImplCopyWithImpl<
+        _$ActivePlanProgressModelImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ActivePlanProgressModelImplToJson(this);
+  }
+}
+
+abstract class _ActivePlanProgressModel implements ActivePlanProgressModel {
+  const factory _ActivePlanProgressModel({
+    @JsonKey(name: 'plan_id') required final int planId,
+    @JsonKey(name: 'plan_name') required final String planName,
+    @JsonKey(name: 'current_week') required final int currentWeek,
+    @JsonKey(name: 'mesocycle_weeks') final int? mesocycleWeeks,
+    @JsonKey(name: 'is_complete') required final bool isComplete,
+    @JsonKey(name: 'next_workout_id') final int? nextWorkoutId,
+    @JsonKey(name: 'next_workout_name') final String? nextWorkoutName,
+  }) = _$ActivePlanProgressModelImpl;
+
+  factory _ActivePlanProgressModel.fromJson(Map<String, dynamic> json) =
+      _$ActivePlanProgressModelImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'plan_id')
+  int get planId;
+  @override
+  @JsonKey(name: 'plan_name')
+  String get planName;
+  @override
+  @JsonKey(name: 'current_week')
+  int get currentWeek;
+  @override
+  @JsonKey(name: 'mesocycle_weeks')
+  int? get mesocycleWeeks;
+  @override
+  @JsonKey(name: 'is_complete')
+  bool get isComplete;
+  @override
+  @JsonKey(name: 'next_workout_id')
+  int? get nextWorkoutId;
+  @override
+  @JsonKey(name: 'next_workout_name')
+  String? get nextWorkoutName;
+
+  /// Create a copy of ActivePlanProgressModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$ActivePlanProgressModelImplCopyWith<_$ActivePlanProgressModelImpl>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+StartedWorkoutSessionModel _$StartedWorkoutSessionModelFromJson(
+  Map<String, dynamic> json,
+) {
+  return _StartedWorkoutSessionModel.fromJson(json);
+}
+
+/// @nodoc
+mixin _$StartedWorkoutSessionModel {
+  @JsonKey(name: 'session_id')
+  int get sessionId => throw _privateConstructorUsedError;
+  @JsonKey(name: 'week_number')
+  int get weekNumber => throw _privateConstructorUsedError;
+
+  /// Serializes this StartedWorkoutSessionModel to a JSON map.
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+
+  /// Create a copy of StartedWorkoutSessionModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  $StartedWorkoutSessionModelCopyWith<StartedWorkoutSessionModel>
+  get copyWith => throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $StartedWorkoutSessionModelCopyWith<$Res> {
+  factory $StartedWorkoutSessionModelCopyWith(
+    StartedWorkoutSessionModel value,
+    $Res Function(StartedWorkoutSessionModel) then,
+  ) =
+      _$StartedWorkoutSessionModelCopyWithImpl<
+        $Res,
+        StartedWorkoutSessionModel
+      >;
+  @useResult
+  $Res call({
+    @JsonKey(name: 'session_id') int sessionId,
+    @JsonKey(name: 'week_number') int weekNumber,
+  });
+}
+
+/// @nodoc
+class _$StartedWorkoutSessionModelCopyWithImpl<
+  $Res,
+  $Val extends StartedWorkoutSessionModel
+>
+    implements $StartedWorkoutSessionModelCopyWith<$Res> {
+  _$StartedWorkoutSessionModelCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  /// Create a copy of StartedWorkoutSessionModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? sessionId = null, Object? weekNumber = null}) {
+    return _then(
+      _value.copyWith(
+            sessionId: null == sessionId
+                ? _value.sessionId
+                : sessionId // ignore: cast_nullable_to_non_nullable
+                      as int,
+            weekNumber: null == weekNumber
+                ? _value.weekNumber
+                : weekNumber // ignore: cast_nullable_to_non_nullable
+                      as int,
+          )
+          as $Val,
+    );
+  }
+}
+
+/// @nodoc
+abstract class _$$StartedWorkoutSessionModelImplCopyWith<$Res>
+    implements $StartedWorkoutSessionModelCopyWith<$Res> {
+  factory _$$StartedWorkoutSessionModelImplCopyWith(
+    _$StartedWorkoutSessionModelImpl value,
+    $Res Function(_$StartedWorkoutSessionModelImpl) then,
+  ) = __$$StartedWorkoutSessionModelImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({
+    @JsonKey(name: 'session_id') int sessionId,
+    @JsonKey(name: 'week_number') int weekNumber,
+  });
+}
+
+/// @nodoc
+class __$$StartedWorkoutSessionModelImplCopyWithImpl<$Res>
+    extends
+        _$StartedWorkoutSessionModelCopyWithImpl<
+          $Res,
+          _$StartedWorkoutSessionModelImpl
+        >
+    implements _$$StartedWorkoutSessionModelImplCopyWith<$Res> {
+  __$$StartedWorkoutSessionModelImplCopyWithImpl(
+    _$StartedWorkoutSessionModelImpl _value,
+    $Res Function(_$StartedWorkoutSessionModelImpl) _then,
+  ) : super(_value, _then);
+
+  /// Create a copy of StartedWorkoutSessionModel
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({Object? sessionId = null, Object? weekNumber = null}) {
+    return _then(
+      _$StartedWorkoutSessionModelImpl(
+        sessionId: null == sessionId
+            ? _value.sessionId
+            : sessionId // ignore: cast_nullable_to_non_nullable
+                  as int,
+        weekNumber: null == weekNumber
+            ? _value.weekNumber
+            : weekNumber // ignore: cast_nullable_to_non_nullable
+                  as int,
+      ),
+    );
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$StartedWorkoutSessionModelImpl implements _StartedWorkoutSessionModel {
+  const _$StartedWorkoutSessionModelImpl({
+    @JsonKey(name: 'session_id') required this.sessionId,
+    @JsonKey(name: 'week_number') required this.weekNumber,
+  });
+
+  factory _$StartedWorkoutSessionModelImpl.fromJson(
+    Map<String, dynamic> json,
+  ) => _$$StartedWorkoutSessionModelImplFromJson(json);
+
+  @override
+  @JsonKey(name: 'session_id')
+  final int sessionId;
+  @override
+  @JsonKey(name: 'week_number')
+  final int weekNumber;
+
+  @override
+  String toString() {
+    return 'StartedWorkoutSessionModel(sessionId: $sessionId, weekNumber: $weekNumber)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$StartedWorkoutSessionModelImpl &&
+            (identical(other.sessionId, sessionId) ||
+                other.sessionId == sessionId) &&
+            (identical(other.weekNumber, weekNumber) ||
+                other.weekNumber == weekNumber));
+  }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, sessionId, weekNumber);
+
+  /// Create a copy of StartedWorkoutSessionModel
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$StartedWorkoutSessionModelImplCopyWith<_$StartedWorkoutSessionModelImpl>
+  get copyWith =>
+      __$$StartedWorkoutSessionModelImplCopyWithImpl<
+        _$StartedWorkoutSessionModelImpl
+      >(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$StartedWorkoutSessionModelImplToJson(this);
+  }
+}
+
+abstract class _StartedWorkoutSessionModel
+    implements StartedWorkoutSessionModel {
+  const factory _StartedWorkoutSessionModel({
+    @JsonKey(name: 'session_id') required final int sessionId,
+    @JsonKey(name: 'week_number') required final int weekNumber,
+  }) = _$StartedWorkoutSessionModelImpl;
+
+  factory _StartedWorkoutSessionModel.fromJson(Map<String, dynamic> json) =
+      _$StartedWorkoutSessionModelImpl.fromJson;
+
+  @override
+  @JsonKey(name: 'session_id')
+  int get sessionId;
+  @override
+  @JsonKey(name: 'week_number')
+  int get weekNumber;
+
+  /// Create a copy of StartedWorkoutSessionModel
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$StartedWorkoutSessionModelImplCopyWith<_$StartedWorkoutSessionModelImpl>
   get copyWith => throw _privateConstructorUsedError;
 }
 

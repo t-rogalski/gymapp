@@ -15,7 +15,12 @@ class HomeScreen extends ConsumerWidget {
       body: SafeArea(
         child: RefreshIndicator(
           color: AppColors.sageMid,
-          onRefresh: () => ref.refresh(trainingPlansProvider.future),
+          onRefresh: () async {
+            await Future.wait([
+              ref.refresh(trainingPlansProvider.future),
+              ref.refresh(activePlanProgressProvider.future),
+            ]);
+          },
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [

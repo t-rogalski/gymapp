@@ -15,6 +15,14 @@ class TrainingRepository {
   Future<List<TrainingPlanModel>> fetchPlans() =>
       _getList('/api/plans/', TrainingPlanModel.fromJson);
 
+  Future<ActivePlanProgressModel?> fetchActivePlanProgress() => _run(() async {
+    final response = await _dio.get<Map<String, dynamic>?>(
+      '/api/plans/active/',
+    );
+    final data = response.data;
+    return data == null ? null : ActivePlanProgressModel.fromJson(data);
+  });
+
   Future<List<ExerciseCatalogModel>> fetchExercises() =>
       _getList('/api/exercises/', ExerciseCatalogModel.fromJson);
 
@@ -23,11 +31,41 @@ class TrainingRepository {
 
   Future<List<WorkoutExerciseModel>> fetchWorkoutExercises(
     int planId,
-    int workoutId,
-  ) => _getList(
+    int workoutId, {
+    int? weekNumber,
+  }) => _getList(
     '/api/plans/$planId/workouts/$workoutId/exercises/',
     WorkoutExerciseModel.fromJson,
+    queryParameters: weekNumber == null ? null : {'week': weekNumber},
   );
+
+  Future<void> activatePlan(int planId) async {
+    await _run(() => _dio.post<void>('/api/plans/$planId/activate/'));
+  }
+
+  Future<StartedWorkoutSessionModel> startWorkoutSession({
+    required int planId,
+    required int workoutId,
+  }) async {
+    final response = await _run(
+      () => _dio.post<Map<String, dynamic>>(
+        '/api/plans/$planId/workouts/$workoutId/sessions/',
+      ),
+    );
+    return StartedWorkoutSessionModel.fromJson(response.data!);
+  }
+
+  Future<void> finishWorkoutSession({
+    required int planId,
+    required int workoutId,
+    required int sessionId,
+  }) async {
+    await _run(
+      () => _dio.post<Map<String, dynamic>>(
+        '/api/plans/$planId/workouts/$workoutId/sessions/$sessionId/finish/',
+      ),
+    );
+  }
 
   Future<TrainingPlanModel> createPlan(TrainingPlanDraft draft) async {
     TrainingPlanModel? createdPlan;
@@ -101,9 +139,13 @@ class TrainingRepository {
 
   Future<List<T>> _getList<T>(
     String path,
-    T Function(Map<String, dynamic>) fromJson,
-  ) => _run(() async {
-    final response = await _dio.get<List<dynamic>>(path);
+    T Function(Map<String, dynamic>) fromJson, {
+    Map<String, dynamic>? queryParameters,
+  }) => _run(() async {
+    final response = await _dio.get<List<dynamic>>(
+      path,
+      queryParameters: queryParameters,
+    );
     return (response.data ?? const [])
         .map((item) => fromJson(Map<String, dynamic>.from(item as Map)))
         .toList();

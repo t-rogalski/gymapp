@@ -11,6 +11,20 @@ Future<List<TrainingPlanModel>> trainingPlans(TrainingPlansRef ref) =>
     ref.watch(trainingRepositoryProvider).fetchPlans();
 
 @riverpod
+Future<ActivePlanProgressModel?> activePlanProgress(
+  ActivePlanProgressRef ref,
+) => ref.watch(trainingRepositoryProvider).fetchActivePlanProgress();
+
+@riverpod
+Future<StartedWorkoutSessionModel> startedWorkoutSession(
+  StartedWorkoutSessionRef ref,
+  int planId,
+  int workoutId,
+) => ref
+    .watch(trainingRepositoryProvider)
+    .startWorkoutSession(planId: planId, workoutId: workoutId);
+
+@riverpod
 Future<List<ExerciseCatalogModel>> exerciseCatalog(ExerciseCatalogRef ref) =>
     ref.watch(trainingRepositoryProvider).fetchExercises();
 
@@ -34,3 +48,13 @@ Future<List<WorkoutExerciseModel>> workoutExercises(
 ) => ref
     .watch(trainingRepositoryProvider)
     .fetchWorkoutExercises(planId, workoutId);
+
+@riverpod
+Future<List<WorkoutExerciseModel>> prescribedWorkoutExercises(
+  PrescribedWorkoutExercisesRef ref,
+  int planId,
+  int workoutId,
+  int weekNumber,
+) => ref
+    .watch(trainingRepositoryProvider)
+    .fetchWorkoutExercises(planId, workoutId, weekNumber: weekNumber);

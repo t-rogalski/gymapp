@@ -13,14 +13,18 @@ enum _SessionPhase { set, rest, complete }
 class WorkoutSessionFlow extends StatefulWidget {
   const WorkoutSessionFlow({
     required this.workout,
+    required this.weekNumber,
     required this.exercises,
     required this.exerciseNames,
+    required this.onFinish,
     super.key,
   });
 
   final TrainingWorkoutModel workout;
+  final int weekNumber;
   final List<WorkoutExerciseModel> exercises;
   final Map<int, String> exerciseNames;
+  final Future<void> Function() onFinish;
 
   @override
   State<WorkoutSessionFlow> createState() => _WorkoutSessionFlowState();
@@ -37,6 +41,7 @@ class _WorkoutSessionFlowState extends State<WorkoutSessionFlow> {
   var _remainingSeconds = 0;
   var _restDuration = 0;
   var _phase = _SessionPhase.set;
+  var _isFinishing = false;
   Timer? _timer;
 
   WorkoutExerciseModel get _exercise => widget.exercises[_exerciseIndex];
@@ -92,10 +97,13 @@ class _WorkoutSessionFlowState extends State<WorkoutSessionFlow> {
       ),
       _SessionPhase.complete => WorkoutCompleteView(
         workoutName: widget.workout.name,
+        weekNumber: widget.weekNumber,
         exerciseNames: _exerciseNames,
         results: _exerciseResults,
         canUndo: _submissionHistory.isNotEmpty,
+        isFinishing: _isFinishing,
         onUndo: _undoLastSet,
+        onFinish: _finishSession,
       ),
     };
   }
@@ -176,5 +184,22 @@ class _WorkoutSessionFlowState extends State<WorkoutSessionFlow> {
       _remainingSeconds = 0;
       _phase = _SessionPhase.set;
     });
+  }
+
+  Future<void> _finishSession() async {
+    if (_isFinishing) return;
+    setState(() => _isFinishing = true);
+    try {
+      await widget.onFinish();
+      if (mounted) Navigator.of(context).pop();
+    } on Object catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Nie udało się zapisać treningu: $error')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isFinishing = false);
+    }
   }
 }

@@ -6,18 +6,24 @@ import 'workout_exercise_progress_list.dart';
 class WorkoutCompleteView extends StatelessWidget {
   const WorkoutCompleteView({
     required this.workoutName,
+    required this.weekNumber,
     required this.exerciseNames,
     required this.results,
     required this.canUndo,
+    required this.isFinishing,
     required this.onUndo,
+    required this.onFinish,
     super.key,
   });
 
   final String workoutName;
+  final int weekNumber;
   final List<String> exerciseNames;
   final List<List<String>> results;
   final bool canUndo;
+  final bool isFinishing;
   final VoidCallback onUndo;
+  final VoidCallback onFinish;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +48,7 @@ class WorkoutCompleteView extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         Text(
-          '$workoutName · $completedSetCount '
+          'Tydzień $weekNumber · $workoutName · $completedSetCount '
           '${completedSetCount == 1 ? 'seria' : 'serii'}',
           style: Theme.of(context).textTheme.bodyMedium,
           textAlign: TextAlign.center,
@@ -64,8 +70,14 @@ class WorkoutCompleteView extends StatelessWidget {
         SizedBox(
           height: 52,
           child: FilledButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Zakończ'),
+            onPressed: isFinishing ? null : onFinish,
+            child: isFinishing
+                ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Text('Zakończ'),
           ),
         ),
       ],

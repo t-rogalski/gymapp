@@ -17,6 +17,7 @@ _$TrainingPlanModelImpl _$$TrainingPlanModelImplFromJson(
   daysPerWeek: (json['days_per_week'] as num).toInt(),
   mesocycleWeeks: (json['mesocycle_weeks'] as num?)?.toInt(),
   isGenerated: json['is_generated'] as bool? ?? false,
+  isActive: json['is_active'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$$TrainingPlanModelImplToJson(
@@ -28,6 +29,7 @@ Map<String, dynamic> _$$TrainingPlanModelImplToJson(
   'days_per_week': instance.daysPerWeek,
   'mesocycle_weeks': instance.mesocycleWeeks,
   'is_generated': instance.isGenerated,
+  'is_active': instance.isActive,
 };
 
 _$TrainingWorkoutModelImpl _$$TrainingWorkoutModelImplFromJson(
@@ -44,6 +46,44 @@ Map<String, dynamic> _$$TrainingWorkoutModelImplToJson(
   'id': instance.id,
   'name': instance.name,
   'day_order': instance.dayOrder,
+};
+
+_$ActivePlanProgressModelImpl _$$ActivePlanProgressModelImplFromJson(
+  Map<String, dynamic> json,
+) => _$ActivePlanProgressModelImpl(
+  planId: (json['plan_id'] as num).toInt(),
+  planName: json['plan_name'] as String,
+  currentWeek: (json['current_week'] as num).toInt(),
+  mesocycleWeeks: (json['mesocycle_weeks'] as num?)?.toInt(),
+  isComplete: json['is_complete'] as bool,
+  nextWorkoutId: (json['next_workout_id'] as num?)?.toInt(),
+  nextWorkoutName: json['next_workout_name'] as String?,
+);
+
+Map<String, dynamic> _$$ActivePlanProgressModelImplToJson(
+  _$ActivePlanProgressModelImpl instance,
+) => <String, dynamic>{
+  'plan_id': instance.planId,
+  'plan_name': instance.planName,
+  'current_week': instance.currentWeek,
+  'mesocycle_weeks': instance.mesocycleWeeks,
+  'is_complete': instance.isComplete,
+  'next_workout_id': instance.nextWorkoutId,
+  'next_workout_name': instance.nextWorkoutName,
+};
+
+_$StartedWorkoutSessionModelImpl _$$StartedWorkoutSessionModelImplFromJson(
+  Map<String, dynamic> json,
+) => _$StartedWorkoutSessionModelImpl(
+  sessionId: (json['session_id'] as num).toInt(),
+  weekNumber: (json['week_number'] as num).toInt(),
+);
+
+Map<String, dynamic> _$$StartedWorkoutSessionModelImplToJson(
+  _$StartedWorkoutSessionModelImpl instance,
+) => <String, dynamic>{
+  'session_id': instance.sessionId,
+  'week_number': instance.weekNumber,
 };
 
 _$ExerciseCatalogModelImpl _$$ExerciseCatalogModelImplFromJson(
