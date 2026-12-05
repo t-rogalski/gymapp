@@ -38,7 +38,6 @@ class TrainingRepository {
           data: {
             'name': draft.name.trim(),
             'days_per_week': draft.workouts.length,
-            'mesocycle_weeks': 8,
           },
         ),
       );
@@ -56,9 +55,11 @@ class TrainingRepository {
           workoutResponse.data!,
         ).id;
 
-        for (var exerciseIndex = 0;
-            exerciseIndex < workout.exercises.length;
-            exerciseIndex++) {
+        for (
+          var exerciseIndex = 0;
+          exerciseIndex < workout.exercises.length;
+          exerciseIndex++
+        ) {
           final exercise = workout.exercises[exerciseIndex];
           await _run(
             () => _dio.post<void>(
@@ -81,9 +82,7 @@ class TrainingRepository {
     } on Object catch (error) {
       if (createdPlan != null) {
         try {
-          await _run(
-            () => _dio.delete<void>('/api/plans/${createdPlan!.id}/'),
-          );
+          await _run(() => _dio.delete<void>('/api/plans/${createdPlan!.id}/'));
         } on Object catch (cleanupError) {
           final detail = cleanupError is ApiException
               ? cleanupError.message

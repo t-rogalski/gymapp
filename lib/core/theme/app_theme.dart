@@ -9,7 +9,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: const ColorScheme.light(
-        primary: AppColors.sage,
+        primary: AppColors.sageDark,
         secondary: AppColors.blush,
         tertiary: AppColors.lavender,
         surface: AppColors.warmWhite,
@@ -53,20 +53,25 @@ class AppTheme {
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          foregroundColor: AppColors.warmWhite,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-          minimumSize: const Size(double.infinity, 52),
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-        ).copyWith(
-          backgroundColor: WidgetStateProperty.resolveWith((states) {
-            if (states.contains(WidgetState.disabled)) return AppColors.sage;
-            return AppColors.sageDark;
-          }),
-        ),
+        style:
+            ElevatedButton.styleFrom(
+              foregroundColor: AppColors.warmWhite,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+              minimumSize: const Size(double.infinity, 52),
+              textStyle: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ).copyWith(
+              backgroundColor: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.disabled))
+                  return AppColors.sage;
+                return AppColors.sageDark;
+              }),
+            ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: ButtonStyle(
@@ -78,9 +83,7 @@ class AppTheme {
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.sageDark,
-        ),
+        style: OutlinedButton.styleFrom(foregroundColor: AppColors.sageDark),
       ),
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         backgroundColor: AppColors.sageMid,

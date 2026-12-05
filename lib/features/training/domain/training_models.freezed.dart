@@ -28,7 +28,9 @@ mixin _$TrainingPlanModel {
   @JsonKey(name: 'days_per_week')
   int get daysPerWeek => throw _privateConstructorUsedError;
   @JsonKey(name: 'mesocycle_weeks')
-  int get mesocycleWeeks => throw _privateConstructorUsedError;
+  int? get mesocycleWeeks => throw _privateConstructorUsedError;
+  @JsonKey(name: 'is_generated')
+  bool get isGenerated => throw _privateConstructorUsedError;
 
   /// Serializes this TrainingPlanModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -52,7 +54,8 @@ abstract class $TrainingPlanModelCopyWith<$Res> {
     String name,
     @JsonKey(name: 'created_at') DateTime? createdAt,
     @JsonKey(name: 'days_per_week') int daysPerWeek,
-    @JsonKey(name: 'mesocycle_weeks') int mesocycleWeeks,
+    @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
+    @JsonKey(name: 'is_generated') bool isGenerated,
   });
 }
 
@@ -75,7 +78,8 @@ class _$TrainingPlanModelCopyWithImpl<$Res, $Val extends TrainingPlanModel>
     Object? name = null,
     Object? createdAt = freezed,
     Object? daysPerWeek = null,
-    Object? mesocycleWeeks = null,
+    Object? mesocycleWeeks = freezed,
+    Object? isGenerated = null,
   }) {
     return _then(
       _value.copyWith(
@@ -95,10 +99,14 @@ class _$TrainingPlanModelCopyWithImpl<$Res, $Val extends TrainingPlanModel>
                 ? _value.daysPerWeek
                 : daysPerWeek // ignore: cast_nullable_to_non_nullable
                       as int,
-            mesocycleWeeks: null == mesocycleWeeks
+            mesocycleWeeks: freezed == mesocycleWeeks
                 ? _value.mesocycleWeeks
                 : mesocycleWeeks // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as int?,
+            isGenerated: null == isGenerated
+                ? _value.isGenerated
+                : isGenerated // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -119,7 +127,8 @@ abstract class _$$TrainingPlanModelImplCopyWith<$Res>
     String name,
     @JsonKey(name: 'created_at') DateTime? createdAt,
     @JsonKey(name: 'days_per_week') int daysPerWeek,
-    @JsonKey(name: 'mesocycle_weeks') int mesocycleWeeks,
+    @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
+    @JsonKey(name: 'is_generated') bool isGenerated,
   });
 }
 
@@ -141,7 +150,8 @@ class __$$TrainingPlanModelImplCopyWithImpl<$Res>
     Object? name = null,
     Object? createdAt = freezed,
     Object? daysPerWeek = null,
-    Object? mesocycleWeeks = null,
+    Object? mesocycleWeeks = freezed,
+    Object? isGenerated = null,
   }) {
     return _then(
       _$TrainingPlanModelImpl(
@@ -161,10 +171,14 @@ class __$$TrainingPlanModelImplCopyWithImpl<$Res>
             ? _value.daysPerWeek
             : daysPerWeek // ignore: cast_nullable_to_non_nullable
                   as int,
-        mesocycleWeeks: null == mesocycleWeeks
+        mesocycleWeeks: freezed == mesocycleWeeks
             ? _value.mesocycleWeeks
             : mesocycleWeeks // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as int?,
+        isGenerated: null == isGenerated
+            ? _value.isGenerated
+            : isGenerated // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -178,7 +192,8 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
     required this.name,
     @JsonKey(name: 'created_at') this.createdAt,
     @JsonKey(name: 'days_per_week') required this.daysPerWeek,
-    @JsonKey(name: 'mesocycle_weeks') required this.mesocycleWeeks,
+    @JsonKey(name: 'mesocycle_weeks') this.mesocycleWeeks,
+    @JsonKey(name: 'is_generated') this.isGenerated = false,
   });
 
   factory _$TrainingPlanModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -196,11 +211,14 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
   final int daysPerWeek;
   @override
   @JsonKey(name: 'mesocycle_weeks')
-  final int mesocycleWeeks;
+  final int? mesocycleWeeks;
+  @override
+  @JsonKey(name: 'is_generated')
+  final bool isGenerated;
 
   @override
   String toString() {
-    return 'TrainingPlanModel(id: $id, name: $name, createdAt: $createdAt, daysPerWeek: $daysPerWeek, mesocycleWeeks: $mesocycleWeeks)';
+    return 'TrainingPlanModel(id: $id, name: $name, createdAt: $createdAt, daysPerWeek: $daysPerWeek, mesocycleWeeks: $mesocycleWeeks, isGenerated: $isGenerated)';
   }
 
   @override
@@ -215,7 +233,9 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
             (identical(other.daysPerWeek, daysPerWeek) ||
                 other.daysPerWeek == daysPerWeek) &&
             (identical(other.mesocycleWeeks, mesocycleWeeks) ||
-                other.mesocycleWeeks == mesocycleWeeks));
+                other.mesocycleWeeks == mesocycleWeeks) &&
+            (identical(other.isGenerated, isGenerated) ||
+                other.isGenerated == isGenerated));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -227,6 +247,7 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
     createdAt,
     daysPerWeek,
     mesocycleWeeks,
+    isGenerated,
   );
 
   /// Create a copy of TrainingPlanModel
@@ -252,7 +273,8 @@ abstract class _TrainingPlanModel implements TrainingPlanModel {
     required final String name,
     @JsonKey(name: 'created_at') final DateTime? createdAt,
     @JsonKey(name: 'days_per_week') required final int daysPerWeek,
-    @JsonKey(name: 'mesocycle_weeks') required final int mesocycleWeeks,
+    @JsonKey(name: 'mesocycle_weeks') final int? mesocycleWeeks,
+    @JsonKey(name: 'is_generated') final bool isGenerated,
   }) = _$TrainingPlanModelImpl;
 
   factory _TrainingPlanModel.fromJson(Map<String, dynamic> json) =
@@ -270,7 +292,10 @@ abstract class _TrainingPlanModel implements TrainingPlanModel {
   int get daysPerWeek;
   @override
   @JsonKey(name: 'mesocycle_weeks')
-  int get mesocycleWeeks;
+  int? get mesocycleWeeks;
+  @override
+  @JsonKey(name: 'is_generated')
+  bool get isGenerated;
 
   /// Create a copy of TrainingPlanModel
   /// with the given fields replaced by the non-null parameter values.

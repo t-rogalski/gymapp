@@ -15,7 +15,8 @@ _$TrainingPlanModelImpl _$$TrainingPlanModelImplFromJson(
       ? null
       : DateTime.parse(json['created_at'] as String),
   daysPerWeek: (json['days_per_week'] as num).toInt(),
-  mesocycleWeeks: (json['mesocycle_weeks'] as num).toInt(),
+  mesocycleWeeks: (json['mesocycle_weeks'] as num?)?.toInt(),
+  isGenerated: json['is_generated'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$$TrainingPlanModelImplToJson(
@@ -26,6 +27,7 @@ Map<String, dynamic> _$$TrainingPlanModelImplToJson(
   'created_at': instance.createdAt?.toIso8601String(),
   'days_per_week': instance.daysPerWeek,
   'mesocycle_weeks': instance.mesocycleWeeks,
+  'is_generated': instance.isGenerated,
 };
 
 _$TrainingWorkoutModelImpl _$$TrainingWorkoutModelImplFromJson(

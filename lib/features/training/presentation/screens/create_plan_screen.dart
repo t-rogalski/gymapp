@@ -70,17 +70,6 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
                   ? 'Podaj nazwę planu'
                   : null,
             ),
-            const SizedBox(height: 8),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.calendar_month_outlined),
-              title: Text(
-                'Mezocykl: ${widget.initialPlan?.mesocycleWeeks ?? 8} tygodni',
-              ),
-              subtitle: Text(
-                isEditing ? 'Czas trwania planu' : 'Stała długość planu',
-              ),
-            ),
             if (isEditing) ...[
               const SizedBox(height: 8),
               Text(

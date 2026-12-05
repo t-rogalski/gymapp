@@ -28,9 +28,10 @@ class TrainingPlansSection extends ConsumerWidget {
             'Nie udało się pobrać planów: $error',
             style: const TextStyle(color: AppColors.textSecondary),
           ),
-          TextButton(
+          TextButton.icon(
             onPressed: () => ref.invalidate(trainingPlansProvider),
-            child: const Text('Spróbuj ponownie'),
+            icon: const Icon(Icons.refresh),
+            label: const Text('Spróbuj ponownie'),
           ),
         ],
       ),
@@ -56,9 +57,7 @@ class TrainingPlansSection extends ConsumerWidget {
         return Column(
           children: [
             ...plans.map((plan) => TrainingPlanCard(plan: plan)),
-            ...generatedPlans.map(
-              (plan) => GeneratedPlanCard(plan: plan),
-            ),
+            ...generatedPlans.map((plan) => GeneratedPlanCard(plan: plan)),
           ],
         );
       },

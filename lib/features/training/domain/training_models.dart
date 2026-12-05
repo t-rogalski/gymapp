@@ -13,7 +13,8 @@ class TrainingPlanModel with _$TrainingPlanModel {
     required String name,
     @JsonKey(name: 'created_at') DateTime? createdAt,
     @JsonKey(name: 'days_per_week') required int daysPerWeek,
-    @JsonKey(name: 'mesocycle_weeks') required int mesocycleWeeks,
+    @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
+    @JsonKey(name: 'is_generated') @Default(false) bool isGenerated,
   }) = _TrainingPlanModel;
 
   factory TrainingPlanModel.fromJson(Map<String, dynamic> json) =>
@@ -38,9 +39,7 @@ class ExerciseCatalogModel with _$ExerciseCatalogModel {
     required int id,
     required String name,
     @Default('') String equipment,
-    @JsonKey(name: 'primary_muscles')
-    @Default([])
-    List<String> primaryMuscles,
+    @JsonKey(name: 'primary_muscles') @Default([]) List<String> primaryMuscles,
     @JsonKey(name: 'secondary_muscles')
     @Default([])
     List<String> secondaryMuscles,

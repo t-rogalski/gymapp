@@ -20,10 +20,7 @@ class TrainingPlanCard extends StatelessWidget {
           child: Icon(Icons.fitness_center, color: AppColors.sageDark),
         ),
         title: Text(plan.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-        subtitle: Text(
-          '${plan.daysPerWeek} treningów w tygodniu · '
-          '${plan.mesocycleWeeks} tygodni',
-        ),
+        subtitle: Text('${plan.daysPerWeek} treningów w tygodniu'),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push('/training-plans/${plan.id}'),
       ),
@@ -43,7 +40,10 @@ class GeneratedPlanCard extends StatelessWidget {
       child: ListTile(
         leading: const CircleAvatar(
           backgroundColor: AppColors.sky,
-          child: Icon(Icons.auto_awesome_outlined, color: AppColors.textPrimary),
+          child: Icon(
+            Icons.auto_awesome_outlined,
+            color: AppColors.textPrimary,
+          ),
         ),
         title: Text(plan.name, maxLines: 1, overflow: TextOverflow.ellipsis),
         subtitle: Text('${plan.daysPerWeek} treningów w tygodniu · generator'),

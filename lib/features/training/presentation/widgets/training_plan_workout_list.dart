@@ -45,8 +45,7 @@ class TrainingPlanWorkoutList extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '${plan.daysPerWeek} dni w tygodniu · '
-                '${plan.mesocycleWeeks} tygodni',
+                '${plan.daysPerWeek} dni w tygodniu',
                 style: const TextStyle(color: AppColors.textSecondary),
               ),
               const SizedBox(height: 16),
