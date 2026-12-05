@@ -10,12 +10,14 @@ import 'exercise_prescription_tile.dart';
 class WorkoutEditor extends ConsumerStatefulWidget {
   const WorkoutEditor({
     required this.workout,
+    required this.showRir,
     required this.onChanged,
     required this.onRemove,
     super.key,
   });
 
   final WorkoutDraft workout;
+  final bool showRir;
   final ValueChanged<WorkoutDraft> onChanged;
   final VoidCallback onRemove;
 
@@ -71,6 +73,7 @@ class _WorkoutEditorState extends ConsumerState<WorkoutEditor> {
                     exercisesById[prescription.exerciseId]?.name ??
                     'Ćwiczenie ${prescription.exerciseId}',
                 prescription: prescription,
+                showRir: widget.showRir,
                 onChanged: (updated) => _updateExercise(index, updated),
                 onReplace: () => _replaceExercise(index),
                 onRemove: () => _removeExercise(index),
@@ -121,7 +124,7 @@ class _WorkoutEditorState extends ConsumerState<WorkoutEditor> {
             targetSets: 3,
             repMin: 8,
             repMax: 12,
-            targetRir: 2,
+            targetRir: widget.showRir ? 2 : null,
             restSeconds: 90,
           ),
         ],

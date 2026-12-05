@@ -15,6 +15,7 @@ _$TrainingPlanModelImpl _$$TrainingPlanModelImplFromJson(
       ? null
       : DateTime.parse(json['created_at'] as String),
   daysPerWeek: (json['days_per_week'] as num).toInt(),
+  experienceLevel: json['experience_level'] as String? ?? 'intermediate',
   mesocycleWeeks: (json['mesocycle_weeks'] as num?)?.toInt(),
   isGenerated: json['is_generated'] as bool? ?? false,
   isActive: json['is_active'] as bool? ?? false,
@@ -27,6 +28,7 @@ Map<String, dynamic> _$$TrainingPlanModelImplToJson(
   'name': instance.name,
   'created_at': instance.createdAt?.toIso8601String(),
   'days_per_week': instance.daysPerWeek,
+  'experience_level': instance.experienceLevel,
   'mesocycle_weeks': instance.mesocycleWeeks,
   'is_generated': instance.isGenerated,
   'is_active': instance.isActive,
@@ -127,7 +129,7 @@ _$WorkoutExerciseModelImpl _$$WorkoutExerciseModelImplFromJson(
   targetSets: (json['target_sets'] as num).toInt(),
   repMin: (json['rep_min'] as num).toInt(),
   repMax: (json['rep_max'] as num).toInt(),
-  targetRir: (json['target_rir'] as num).toInt(),
+  targetRir: (json['target_rir'] as num?)?.toInt(),
   restSeconds: (json['rest_seconds'] as num).toInt(),
 );
 

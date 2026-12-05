@@ -62,8 +62,11 @@ class WorkoutSetEntryView extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'RIR ${prescription.targetRir} · '
-                  '${prescription.restSeconds} s przerwy między seriami',
+                  [
+                    if (prescription.targetRir != null)
+                      'RIR ${prescription.targetRir}',
+                    '${prescription.restSeconds} s przerwy między seriami',
+                  ].join(' · '),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ],

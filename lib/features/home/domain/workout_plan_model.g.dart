@@ -64,7 +64,7 @@ _$PlannedExerciseImpl _$$PlannedExerciseImplFromJson(
   exercise: ExerciseModel.fromJson(json['exercise'] as Map<String, dynamic>),
   sets: (json['sets'] as num).toInt(),
   reps: (json['reps'] as num).toInt(),
-  rir: (json['rir'] as num?)?.toInt() ?? 2,
+  rir: (json['rir'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$$PlannedExerciseImplToJson(

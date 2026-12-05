@@ -47,8 +47,12 @@ class WorkoutDetailCard extends ConsumerWidget {
             return ListTile(
               title: Text(name),
               subtitle: Text(
-                '${item.targetSets} serie · ${item.repMin}–${item.repMax} powt. · '
-                'RIR ${item.targetRir} · ${item.restSeconds} s przerwy',
+                [
+                  '${item.targetSets} serie · '
+                      '${item.repMin}–${item.repMax} powt.',
+                  if (item.targetRir != null) 'RIR ${item.targetRir}',
+                  '${item.restSeconds} s przerwy',
+                ].join(' · '),
               ),
             );
           }).toList(),

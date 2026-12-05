@@ -7,6 +7,7 @@ class ExercisePrescriptionTile extends StatelessWidget {
   const ExercisePrescriptionTile({
     required this.exerciseName,
     required this.prescription,
+    required this.showRir,
     required this.onChanged,
     required this.onReplace,
     required this.onRemove,
@@ -15,6 +16,7 @@ class ExercisePrescriptionTile extends StatelessWidget {
 
   final String exerciseName;
   final WorkoutExerciseDraft prescription;
+  final bool showRir;
   final ValueChanged<WorkoutExerciseDraft> onChanged;
   final VoidCallback onReplace;
   final VoidCallback onRemove;
@@ -74,14 +76,7 @@ class ExercisePrescriptionTile extends StatelessWidget {
                 onChanged: (value) =>
                     onChanged(prescription.copyWith(repMax: value)),
               ),
-              _numberField(
-                label: 'RIR',
-                value: prescription.targetRir,
-                minimum: 0,
-                maximum: 4,
-                onChanged: (value) =>
-                    onChanged(prescription.copyWith(targetRir: value)),
-              ),
+              if (showRir) _rirField(),
               _numberField(
                 label: 'Przerwa (s)',
                 value: prescription.restSeconds,
@@ -97,6 +92,24 @@ class ExercisePrescriptionTile extends StatelessWidget {
       ),
     );
   }
+
+  Widget _rirField() => SizedBox(
+    width: 82,
+    child: TextFormField(
+      initialValue: prescription.targetRir?.toString() ?? '',
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      decoration: const InputDecoration(labelText: 'RIR'),
+      validator: (raw) {
+        if (raw == null || raw.isEmpty) return null;
+        final value = int.tryParse(raw);
+        if (value == null || value > 4) return 'Maks. 4';
+        return null;
+      },
+      onChanged: (raw) =>
+          onChanged(prescription.copyWith(targetRir: int.tryParse(raw))),
+    ),
+  );
 
   Widget _numberField({
     required String label,

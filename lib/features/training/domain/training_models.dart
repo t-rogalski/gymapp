@@ -13,6 +13,9 @@ class TrainingPlanModel with _$TrainingPlanModel {
     required String name,
     @JsonKey(name: 'created_at') DateTime? createdAt,
     @JsonKey(name: 'days_per_week') required int daysPerWeek,
+    @JsonKey(name: 'experience_level')
+    @Default('intermediate')
+    String experienceLevel,
     @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
     @JsonKey(name: 'is_generated') @Default(false) bool isGenerated,
     @JsonKey(name: 'is_active') @Default(false) bool isActive,
@@ -88,7 +91,7 @@ class WorkoutExerciseModel with _$WorkoutExerciseModel {
     @JsonKey(name: 'target_sets') required int targetSets,
     @JsonKey(name: 'rep_min') required int repMin,
     @JsonKey(name: 'rep_max') required int repMax,
-    @JsonKey(name: 'target_rir') required int targetRir,
+    @JsonKey(name: 'target_rir') int? targetRir,
     @JsonKey(name: 'rest_seconds') required int restSeconds,
   }) = _WorkoutExerciseModel;
 
@@ -104,7 +107,7 @@ class WorkoutExerciseDraft with _$WorkoutExerciseDraft {
     required int targetSets,
     required int repMin,
     required int repMax,
-    required int targetRir,
+    int? targetRir,
     required int restSeconds,
   }) = _WorkoutExerciseDraft;
 }
@@ -123,5 +126,6 @@ class TrainingPlanDraft with _$TrainingPlanDraft {
   const factory TrainingPlanDraft({
     required String name,
     required List<WorkoutDraft> workouts,
+    String? experienceLevel,
   }) = _TrainingPlanDraft;
 }

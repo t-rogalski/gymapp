@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../data/training_plan_editor_repository.dart';
 import '../../data/training_repository.dart';
 import '../../domain/training_models.dart';
@@ -46,6 +47,10 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
   @override
   Widget build(BuildContext context) {
     final isEditing = widget.initialPlan != null;
+    final level =
+        widget.initialPlan?.experienceLevel ??
+        ref.watch(authNotifierProvider).valueOrNull?.experienceLevel ??
+        'beginner';
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -83,6 +88,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
               (index) => WorkoutEditor(
                 key: _workoutKeys[index],
                 workout: _workouts[index],
+                showRir: level != 'beginner',
                 onChanged: (workout) =>
                     setState(() => _workouts[index] = workout),
                 onRemove: () => _removeWorkout(index),

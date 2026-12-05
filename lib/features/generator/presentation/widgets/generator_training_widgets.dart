@@ -15,7 +15,6 @@ class GeneratorLevelSelector extends StatelessWidget {
   static const _levels = [
     ('beginner', 'Początkujący', '🌱'),
     ('intermediate', 'Średnio-\nzaawansowany', '💪'),
-    ('advanced', 'Zaawansowany', '🔥'),
   ];
 
   @override

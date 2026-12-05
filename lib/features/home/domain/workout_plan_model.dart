@@ -42,7 +42,7 @@ class PlannedExercise with _$PlannedExercise {
     required ExerciseModel exercise,
     required int sets,
     required int reps,
-    @Default(2) int rir,
+    int? rir,
   }) = _PlannedExercise;
 
   factory PlannedExercise.fromJson(Map<String, dynamic> json) =>

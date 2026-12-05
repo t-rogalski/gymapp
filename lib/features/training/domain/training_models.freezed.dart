@@ -27,6 +27,8 @@ mixin _$TrainingPlanModel {
   DateTime? get createdAt => throw _privateConstructorUsedError;
   @JsonKey(name: 'days_per_week')
   int get daysPerWeek => throw _privateConstructorUsedError;
+  @JsonKey(name: 'experience_level')
+  String get experienceLevel => throw _privateConstructorUsedError;
   @JsonKey(name: 'mesocycle_weeks')
   int? get mesocycleWeeks => throw _privateConstructorUsedError;
   @JsonKey(name: 'is_generated')
@@ -56,6 +58,7 @@ abstract class $TrainingPlanModelCopyWith<$Res> {
     String name,
     @JsonKey(name: 'created_at') DateTime? createdAt,
     @JsonKey(name: 'days_per_week') int daysPerWeek,
+    @JsonKey(name: 'experience_level') String experienceLevel,
     @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
     @JsonKey(name: 'is_generated') bool isGenerated,
     @JsonKey(name: 'is_active') bool isActive,
@@ -81,6 +84,7 @@ class _$TrainingPlanModelCopyWithImpl<$Res, $Val extends TrainingPlanModel>
     Object? name = null,
     Object? createdAt = freezed,
     Object? daysPerWeek = null,
+    Object? experienceLevel = null,
     Object? mesocycleWeeks = freezed,
     Object? isGenerated = null,
     Object? isActive = null,
@@ -103,6 +107,10 @@ class _$TrainingPlanModelCopyWithImpl<$Res, $Val extends TrainingPlanModel>
                 ? _value.daysPerWeek
                 : daysPerWeek // ignore: cast_nullable_to_non_nullable
                       as int,
+            experienceLevel: null == experienceLevel
+                ? _value.experienceLevel
+                : experienceLevel // ignore: cast_nullable_to_non_nullable
+                      as String,
             mesocycleWeeks: freezed == mesocycleWeeks
                 ? _value.mesocycleWeeks
                 : mesocycleWeeks // ignore: cast_nullable_to_non_nullable
@@ -135,6 +143,7 @@ abstract class _$$TrainingPlanModelImplCopyWith<$Res>
     String name,
     @JsonKey(name: 'created_at') DateTime? createdAt,
     @JsonKey(name: 'days_per_week') int daysPerWeek,
+    @JsonKey(name: 'experience_level') String experienceLevel,
     @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
     @JsonKey(name: 'is_generated') bool isGenerated,
     @JsonKey(name: 'is_active') bool isActive,
@@ -159,6 +168,7 @@ class __$$TrainingPlanModelImplCopyWithImpl<$Res>
     Object? name = null,
     Object? createdAt = freezed,
     Object? daysPerWeek = null,
+    Object? experienceLevel = null,
     Object? mesocycleWeeks = freezed,
     Object? isGenerated = null,
     Object? isActive = null,
@@ -181,6 +191,10 @@ class __$$TrainingPlanModelImplCopyWithImpl<$Res>
             ? _value.daysPerWeek
             : daysPerWeek // ignore: cast_nullable_to_non_nullable
                   as int,
+        experienceLevel: null == experienceLevel
+            ? _value.experienceLevel
+            : experienceLevel // ignore: cast_nullable_to_non_nullable
+                  as String,
         mesocycleWeeks: freezed == mesocycleWeeks
             ? _value.mesocycleWeeks
             : mesocycleWeeks // ignore: cast_nullable_to_non_nullable
@@ -206,6 +220,7 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
     required this.name,
     @JsonKey(name: 'created_at') this.createdAt,
     @JsonKey(name: 'days_per_week') required this.daysPerWeek,
+    @JsonKey(name: 'experience_level') this.experienceLevel = 'intermediate',
     @JsonKey(name: 'mesocycle_weeks') this.mesocycleWeeks,
     @JsonKey(name: 'is_generated') this.isGenerated = false,
     @JsonKey(name: 'is_active') this.isActive = false,
@@ -225,6 +240,9 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
   @JsonKey(name: 'days_per_week')
   final int daysPerWeek;
   @override
+  @JsonKey(name: 'experience_level')
+  final String experienceLevel;
+  @override
   @JsonKey(name: 'mesocycle_weeks')
   final int? mesocycleWeeks;
   @override
@@ -236,7 +254,7 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
 
   @override
   String toString() {
-    return 'TrainingPlanModel(id: $id, name: $name, createdAt: $createdAt, daysPerWeek: $daysPerWeek, mesocycleWeeks: $mesocycleWeeks, isGenerated: $isGenerated, isActive: $isActive)';
+    return 'TrainingPlanModel(id: $id, name: $name, createdAt: $createdAt, daysPerWeek: $daysPerWeek, experienceLevel: $experienceLevel, mesocycleWeeks: $mesocycleWeeks, isGenerated: $isGenerated, isActive: $isActive)';
   }
 
   @override
@@ -250,6 +268,8 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
                 other.createdAt == createdAt) &&
             (identical(other.daysPerWeek, daysPerWeek) ||
                 other.daysPerWeek == daysPerWeek) &&
+            (identical(other.experienceLevel, experienceLevel) ||
+                other.experienceLevel == experienceLevel) &&
             (identical(other.mesocycleWeeks, mesocycleWeeks) ||
                 other.mesocycleWeeks == mesocycleWeeks) &&
             (identical(other.isGenerated, isGenerated) ||
@@ -266,6 +286,7 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
     name,
     createdAt,
     daysPerWeek,
+    experienceLevel,
     mesocycleWeeks,
     isGenerated,
     isActive,
@@ -294,6 +315,7 @@ abstract class _TrainingPlanModel implements TrainingPlanModel {
     required final String name,
     @JsonKey(name: 'created_at') final DateTime? createdAt,
     @JsonKey(name: 'days_per_week') required final int daysPerWeek,
+    @JsonKey(name: 'experience_level') final String experienceLevel,
     @JsonKey(name: 'mesocycle_weeks') final int? mesocycleWeeks,
     @JsonKey(name: 'is_generated') final bool isGenerated,
     @JsonKey(name: 'is_active') final bool isActive,
@@ -312,6 +334,9 @@ abstract class _TrainingPlanModel implements TrainingPlanModel {
   @override
   @JsonKey(name: 'days_per_week')
   int get daysPerWeek;
+  @override
+  @JsonKey(name: 'experience_level')
+  String get experienceLevel;
   @override
   @JsonKey(name: 'mesocycle_weeks')
   int? get mesocycleWeeks;
@@ -1367,7 +1392,7 @@ mixin _$WorkoutExerciseModel {
   @JsonKey(name: 'rep_max')
   int get repMax => throw _privateConstructorUsedError;
   @JsonKey(name: 'target_rir')
-  int get targetRir => throw _privateConstructorUsedError;
+  int? get targetRir => throw _privateConstructorUsedError;
   @JsonKey(name: 'rest_seconds')
   int get restSeconds => throw _privateConstructorUsedError;
 
@@ -1396,7 +1421,7 @@ abstract class $WorkoutExerciseModelCopyWith<$Res> {
     @JsonKey(name: 'target_sets') int targetSets,
     @JsonKey(name: 'rep_min') int repMin,
     @JsonKey(name: 'rep_max') int repMax,
-    @JsonKey(name: 'target_rir') int targetRir,
+    @JsonKey(name: 'target_rir') int? targetRir,
     @JsonKey(name: 'rest_seconds') int restSeconds,
   });
 }
@@ -1426,7 +1451,7 @@ class _$WorkoutExerciseModelCopyWithImpl<
     Object? targetSets = null,
     Object? repMin = null,
     Object? repMax = null,
-    Object? targetRir = null,
+    Object? targetRir = freezed,
     Object? restSeconds = null,
   }) {
     return _then(
@@ -1459,10 +1484,10 @@ class _$WorkoutExerciseModelCopyWithImpl<
                 ? _value.repMax
                 : repMax // ignore: cast_nullable_to_non_nullable
                       as int,
-            targetRir: null == targetRir
+            targetRir: freezed == targetRir
                 ? _value.targetRir
                 : targetRir // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as int?,
             restSeconds: null == restSeconds
                 ? _value.restSeconds
                 : restSeconds // ignore: cast_nullable_to_non_nullable
@@ -1490,7 +1515,7 @@ abstract class _$$WorkoutExerciseModelImplCopyWith<$Res>
     @JsonKey(name: 'target_sets') int targetSets,
     @JsonKey(name: 'rep_min') int repMin,
     @JsonKey(name: 'rep_max') int repMax,
-    @JsonKey(name: 'target_rir') int targetRir,
+    @JsonKey(name: 'target_rir') int? targetRir,
     @JsonKey(name: 'rest_seconds') int restSeconds,
   });
 }
@@ -1516,7 +1541,7 @@ class __$$WorkoutExerciseModelImplCopyWithImpl<$Res>
     Object? targetSets = null,
     Object? repMin = null,
     Object? repMax = null,
-    Object? targetRir = null,
+    Object? targetRir = freezed,
     Object? restSeconds = null,
   }) {
     return _then(
@@ -1549,10 +1574,10 @@ class __$$WorkoutExerciseModelImplCopyWithImpl<$Res>
             ? _value.repMax
             : repMax // ignore: cast_nullable_to_non_nullable
                   as int,
-        targetRir: null == targetRir
+        targetRir: freezed == targetRir
             ? _value.targetRir
             : targetRir // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as int?,
         restSeconds: null == restSeconds
             ? _value.restSeconds
             : restSeconds // ignore: cast_nullable_to_non_nullable
@@ -1573,7 +1598,7 @@ class _$WorkoutExerciseModelImpl implements _WorkoutExerciseModel {
     @JsonKey(name: 'target_sets') required this.targetSets,
     @JsonKey(name: 'rep_min') required this.repMin,
     @JsonKey(name: 'rep_max') required this.repMax,
-    @JsonKey(name: 'target_rir') required this.targetRir,
+    @JsonKey(name: 'target_rir') this.targetRir,
     @JsonKey(name: 'rest_seconds') required this.restSeconds,
   });
 
@@ -1601,7 +1626,7 @@ class _$WorkoutExerciseModelImpl implements _WorkoutExerciseModel {
   final int repMax;
   @override
   @JsonKey(name: 'target_rir')
-  final int targetRir;
+  final int? targetRir;
   @override
   @JsonKey(name: 'rest_seconds')
   final int restSeconds;
@@ -1676,7 +1701,7 @@ abstract class _WorkoutExerciseModel implements WorkoutExerciseModel {
     @JsonKey(name: 'target_sets') required final int targetSets,
     @JsonKey(name: 'rep_min') required final int repMin,
     @JsonKey(name: 'rep_max') required final int repMax,
-    @JsonKey(name: 'target_rir') required final int targetRir,
+    @JsonKey(name: 'target_rir') final int? targetRir,
     @JsonKey(name: 'rest_seconds') required final int restSeconds,
   }) = _$WorkoutExerciseModelImpl;
 
@@ -1704,7 +1729,7 @@ abstract class _WorkoutExerciseModel implements WorkoutExerciseModel {
   int get repMax;
   @override
   @JsonKey(name: 'target_rir')
-  int get targetRir;
+  int? get targetRir;
   @override
   @JsonKey(name: 'rest_seconds')
   int get restSeconds;
@@ -1724,7 +1749,7 @@ mixin _$WorkoutExerciseDraft {
   int get targetSets => throw _privateConstructorUsedError;
   int get repMin => throw _privateConstructorUsedError;
   int get repMax => throw _privateConstructorUsedError;
-  int get targetRir => throw _privateConstructorUsedError;
+  int? get targetRir => throw _privateConstructorUsedError;
   int get restSeconds => throw _privateConstructorUsedError;
 
   /// Create a copy of WorkoutExerciseDraft
@@ -1747,7 +1772,7 @@ abstract class $WorkoutExerciseDraftCopyWith<$Res> {
     int targetSets,
     int repMin,
     int repMax,
-    int targetRir,
+    int? targetRir,
     int restSeconds,
   });
 }
@@ -1775,7 +1800,7 @@ class _$WorkoutExerciseDraftCopyWithImpl<
     Object? targetSets = null,
     Object? repMin = null,
     Object? repMax = null,
-    Object? targetRir = null,
+    Object? targetRir = freezed,
     Object? restSeconds = null,
   }) {
     return _then(
@@ -1800,10 +1825,10 @@ class _$WorkoutExerciseDraftCopyWithImpl<
                 ? _value.repMax
                 : repMax // ignore: cast_nullable_to_non_nullable
                       as int,
-            targetRir: null == targetRir
+            targetRir: freezed == targetRir
                 ? _value.targetRir
                 : targetRir // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as int?,
             restSeconds: null == restSeconds
                 ? _value.restSeconds
                 : restSeconds // ignore: cast_nullable_to_non_nullable
@@ -1829,7 +1854,7 @@ abstract class _$$WorkoutExerciseDraftImplCopyWith<$Res>
     int targetSets,
     int repMin,
     int repMax,
-    int targetRir,
+    int? targetRir,
     int restSeconds,
   });
 }
@@ -1853,7 +1878,7 @@ class __$$WorkoutExerciseDraftImplCopyWithImpl<$Res>
     Object? targetSets = null,
     Object? repMin = null,
     Object? repMax = null,
-    Object? targetRir = null,
+    Object? targetRir = freezed,
     Object? restSeconds = null,
   }) {
     return _then(
@@ -1878,10 +1903,10 @@ class __$$WorkoutExerciseDraftImplCopyWithImpl<$Res>
             ? _value.repMax
             : repMax // ignore: cast_nullable_to_non_nullable
                   as int,
-        targetRir: null == targetRir
+        targetRir: freezed == targetRir
             ? _value.targetRir
             : targetRir // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as int?,
         restSeconds: null == restSeconds
             ? _value.restSeconds
             : restSeconds // ignore: cast_nullable_to_non_nullable
@@ -1900,7 +1925,7 @@ class _$WorkoutExerciseDraftImpl implements _WorkoutExerciseDraft {
     required this.targetSets,
     required this.repMin,
     required this.repMax,
-    required this.targetRir,
+    this.targetRir,
     required this.restSeconds,
   });
 
@@ -1915,7 +1940,7 @@ class _$WorkoutExerciseDraftImpl implements _WorkoutExerciseDraft {
   @override
   final int repMax;
   @override
-  final int targetRir;
+  final int? targetRir;
   @override
   final int restSeconds;
 
@@ -1974,7 +1999,7 @@ abstract class _WorkoutExerciseDraft implements WorkoutExerciseDraft {
     required final int targetSets,
     required final int repMin,
     required final int repMax,
-    required final int targetRir,
+    final int? targetRir,
     required final int restSeconds,
   }) = _$WorkoutExerciseDraftImpl;
 
@@ -1989,7 +2014,7 @@ abstract class _WorkoutExerciseDraft implements WorkoutExerciseDraft {
   @override
   int get repMax;
   @override
-  int get targetRir;
+  int? get targetRir;
   @override
   int get restSeconds;
 
@@ -2196,6 +2221,7 @@ abstract class _WorkoutDraft implements WorkoutDraft {
 mixin _$TrainingPlanDraft {
   String get name => throw _privateConstructorUsedError;
   List<WorkoutDraft> get workouts => throw _privateConstructorUsedError;
+  String? get experienceLevel => throw _privateConstructorUsedError;
 
   /// Create a copy of TrainingPlanDraft
   /// with the given fields replaced by the non-null parameter values.
@@ -2211,7 +2237,11 @@ abstract class $TrainingPlanDraftCopyWith<$Res> {
     $Res Function(TrainingPlanDraft) then,
   ) = _$TrainingPlanDraftCopyWithImpl<$Res, TrainingPlanDraft>;
   @useResult
-  $Res call({String name, List<WorkoutDraft> workouts});
+  $Res call({
+    String name,
+    List<WorkoutDraft> workouts,
+    String? experienceLevel,
+  });
 }
 
 /// @nodoc
@@ -2228,7 +2258,11 @@ class _$TrainingPlanDraftCopyWithImpl<$Res, $Val extends TrainingPlanDraft>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? name = null, Object? workouts = null}) {
+  $Res call({
+    Object? name = null,
+    Object? workouts = null,
+    Object? experienceLevel = freezed,
+  }) {
     return _then(
       _value.copyWith(
             name: null == name
@@ -2239,6 +2273,10 @@ class _$TrainingPlanDraftCopyWithImpl<$Res, $Val extends TrainingPlanDraft>
                 ? _value.workouts
                 : workouts // ignore: cast_nullable_to_non_nullable
                       as List<WorkoutDraft>,
+            experienceLevel: freezed == experienceLevel
+                ? _value.experienceLevel
+                : experienceLevel // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -2254,7 +2292,11 @@ abstract class _$$TrainingPlanDraftImplCopyWith<$Res>
   ) = __$$TrainingPlanDraftImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({String name, List<WorkoutDraft> workouts});
+  $Res call({
+    String name,
+    List<WorkoutDraft> workouts,
+    String? experienceLevel,
+  });
 }
 
 /// @nodoc
@@ -2270,7 +2312,11 @@ class __$$TrainingPlanDraftImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? name = null, Object? workouts = null}) {
+  $Res call({
+    Object? name = null,
+    Object? workouts = null,
+    Object? experienceLevel = freezed,
+  }) {
     return _then(
       _$TrainingPlanDraftImpl(
         name: null == name
@@ -2281,6 +2327,10 @@ class __$$TrainingPlanDraftImplCopyWithImpl<$Res>
             ? _value._workouts
             : workouts // ignore: cast_nullable_to_non_nullable
                   as List<WorkoutDraft>,
+        experienceLevel: freezed == experienceLevel
+            ? _value.experienceLevel
+            : experienceLevel // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -2292,6 +2342,7 @@ class _$TrainingPlanDraftImpl implements _TrainingPlanDraft {
   const _$TrainingPlanDraftImpl({
     required this.name,
     required final List<WorkoutDraft> workouts,
+    this.experienceLevel,
   }) : _workouts = workouts;
 
   @override
@@ -2305,8 +2356,11 @@ class _$TrainingPlanDraftImpl implements _TrainingPlanDraft {
   }
 
   @override
+  final String? experienceLevel;
+
+  @override
   String toString() {
-    return 'TrainingPlanDraft(name: $name, workouts: $workouts)';
+    return 'TrainingPlanDraft(name: $name, workouts: $workouts, experienceLevel: $experienceLevel)';
   }
 
   @override
@@ -2315,7 +2369,9 @@ class _$TrainingPlanDraftImpl implements _TrainingPlanDraft {
         (other.runtimeType == runtimeType &&
             other is _$TrainingPlanDraftImpl &&
             (identical(other.name, name) || other.name == name) &&
-            const DeepCollectionEquality().equals(other._workouts, _workouts));
+            const DeepCollectionEquality().equals(other._workouts, _workouts) &&
+            (identical(other.experienceLevel, experienceLevel) ||
+                other.experienceLevel == experienceLevel));
   }
 
   @override
@@ -2323,6 +2379,7 @@ class _$TrainingPlanDraftImpl implements _TrainingPlanDraft {
     runtimeType,
     name,
     const DeepCollectionEquality().hash(_workouts),
+    experienceLevel,
   );
 
   /// Create a copy of TrainingPlanDraft
@@ -2341,12 +2398,15 @@ abstract class _TrainingPlanDraft implements TrainingPlanDraft {
   const factory _TrainingPlanDraft({
     required final String name,
     required final List<WorkoutDraft> workouts,
+    final String? experienceLevel,
   }) = _$TrainingPlanDraftImpl;
 
   @override
   String get name;
   @override
   List<WorkoutDraft> get workouts;
+  @override
+  String? get experienceLevel;
 
   /// Create a copy of TrainingPlanDraft
   /// with the given fields replaced by the non-null parameter values.

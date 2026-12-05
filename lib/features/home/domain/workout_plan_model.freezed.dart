@@ -638,7 +638,7 @@ mixin _$PlannedExercise {
   ExerciseModel get exercise => throw _privateConstructorUsedError;
   int get sets => throw _privateConstructorUsedError;
   int get reps => throw _privateConstructorUsedError;
-  int get rir => throw _privateConstructorUsedError;
+  int? get rir => throw _privateConstructorUsedError;
 
   /// Serializes this PlannedExercise to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -657,7 +657,7 @@ abstract class $PlannedExerciseCopyWith<$Res> {
     $Res Function(PlannedExercise) then,
   ) = _$PlannedExerciseCopyWithImpl<$Res, PlannedExercise>;
   @useResult
-  $Res call({ExerciseModel exercise, int sets, int reps, int rir});
+  $Res call({ExerciseModel exercise, int sets, int reps, int? rir});
 
   $ExerciseModelCopyWith<$Res> get exercise;
 }
@@ -680,7 +680,7 @@ class _$PlannedExerciseCopyWithImpl<$Res, $Val extends PlannedExercise>
     Object? exercise = null,
     Object? sets = null,
     Object? reps = null,
-    Object? rir = null,
+    Object? rir = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -696,10 +696,10 @@ class _$PlannedExerciseCopyWithImpl<$Res, $Val extends PlannedExercise>
                 ? _value.reps
                 : reps // ignore: cast_nullable_to_non_nullable
                       as int,
-            rir: null == rir
+            rir: freezed == rir
                 ? _value.rir
                 : rir // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as int?,
           )
           as $Val,
     );
@@ -725,7 +725,7 @@ abstract class _$$PlannedExerciseImplCopyWith<$Res>
   ) = __$$PlannedExerciseImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({ExerciseModel exercise, int sets, int reps, int rir});
+  $Res call({ExerciseModel exercise, int sets, int reps, int? rir});
 
   @override
   $ExerciseModelCopyWith<$Res> get exercise;
@@ -748,7 +748,7 @@ class __$$PlannedExerciseImplCopyWithImpl<$Res>
     Object? exercise = null,
     Object? sets = null,
     Object? reps = null,
-    Object? rir = null,
+    Object? rir = freezed,
   }) {
     return _then(
       _$PlannedExerciseImpl(
@@ -764,10 +764,10 @@ class __$$PlannedExerciseImplCopyWithImpl<$Res>
             ? _value.reps
             : reps // ignore: cast_nullable_to_non_nullable
                   as int,
-        rir: null == rir
+        rir: freezed == rir
             ? _value.rir
             : rir // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as int?,
       ),
     );
   }
@@ -780,7 +780,7 @@ class _$PlannedExerciseImpl implements _PlannedExercise {
     required this.exercise,
     required this.sets,
     required this.reps,
-    this.rir = 2,
+    this.rir,
   });
 
   factory _$PlannedExerciseImpl.fromJson(Map<String, dynamic> json) =>
@@ -793,8 +793,7 @@ class _$PlannedExerciseImpl implements _PlannedExercise {
   @override
   final int reps;
   @override
-  @JsonKey()
-  final int rir;
+  final int? rir;
 
   @override
   String toString() {
@@ -839,7 +838,7 @@ abstract class _PlannedExercise implements PlannedExercise {
     required final ExerciseModel exercise,
     required final int sets,
     required final int reps,
-    final int rir,
+    final int? rir,
   }) = _$PlannedExerciseImpl;
 
   factory _PlannedExercise.fromJson(Map<String, dynamic> json) =
@@ -852,7 +851,7 @@ abstract class _PlannedExercise implements PlannedExercise {
   @override
   int get reps;
   @override
-  int get rir;
+  int? get rir;
 
   /// Create a copy of PlannedExercise
   /// with the given fields replaced by the non-null parameter values.

@@ -90,7 +90,7 @@ class PlanExerciseTile extends StatelessWidget {
                         color: AppColors.textSecondary,
                       ),
                     ),
-                    if (planned.rir > 0) ...[
+                    if (planned.rir != null) ...[
                       const Text(
                         ' • ',
                         style: TextStyle(color: AppColors.textMuted),

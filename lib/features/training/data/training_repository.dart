@@ -76,6 +76,8 @@ class TrainingRepository {
           data: {
             'name': draft.name.trim(),
             'days_per_week': draft.workouts.length,
+            if (draft.experienceLevel != null)
+              'experience_level': draft.experienceLevel,
           },
         ),
       );
