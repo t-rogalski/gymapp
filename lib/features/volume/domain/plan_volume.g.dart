@@ -18,7 +18,7 @@ Map<String, dynamic> _$$VolumeSessionImplToJson(_$VolumeSessionImpl instance) =>
 _$SessionVolumeImpl _$$SessionVolumeImplFromJson(Map<String, dynamic> json) =>
     _$SessionVolumeImpl(
       sessionId: (json['session_id'] as num).toInt(),
-      reps: (json['reps'] as num).toDouble(),
+      sets: (json['sets'] as num).toDouble(),
       status:
           $enumDecodeNullable(
             _$VolumeStatusEnumMap,
@@ -33,7 +33,7 @@ _$SessionVolumeImpl _$$SessionVolumeImplFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$$SessionVolumeImplToJson(_$SessionVolumeImpl instance) =>
     <String, dynamic>{
       'session_id': instance.sessionId,
-      'reps': instance.reps,
+      'sets': instance.sets,
       'status': _$VolumeStatusEnumMap[instance.status]!,
       'intensity': instance.intensity,
       'trained': instance.trained,
@@ -48,6 +48,9 @@ const _$VolumeStatusEnumMap = {
 
 _$MuscleTargetImpl _$$MuscleTargetImplFromJson(Map<String, dynamic> json) =>
     _$MuscleTargetImpl(
+      weeklyMin: (json['weekly_min'] as num).toDouble(),
+      weeklyIdeal: (json['weekly_ideal'] as num).toDouble(),
+      weeklyMax: (json['weekly_max'] as num).toDouble(),
       sessionMin: (json['session_min'] as num).toDouble(),
       sessionIdeal: (json['session_ideal'] as num).toDouble(),
       sessionMax: (json['session_max'] as num).toDouble(),
@@ -57,6 +60,9 @@ _$MuscleTargetImpl _$$MuscleTargetImplFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$$MuscleTargetImplToJson(_$MuscleTargetImpl instance) =>
     <String, dynamic>{
+      'weekly_min': instance.weeklyMin,
+      'weekly_ideal': instance.weeklyIdeal,
+      'weekly_max': instance.weeklyMax,
       'session_min': instance.sessionMin,
       'session_ideal': instance.sessionIdeal,
       'session_max': instance.sessionMax,
@@ -69,7 +75,8 @@ _$MuscleContributionImpl _$$MuscleContributionImplFromJson(
 ) => _$MuscleContributionImpl(
   exerciseId: (json['exercise_id'] as num).toInt(),
   name: json['name'] as String,
-  reps: (json['reps'] as num).toDouble(),
+  sets: (json['sets'] as num).toDouble(),
+  direct: json['direct'] as bool? ?? true,
 );
 
 Map<String, dynamic> _$$MuscleContributionImplToJson(
@@ -77,13 +84,16 @@ Map<String, dynamic> _$$MuscleContributionImplToJson(
 ) => <String, dynamic>{
   'exercise_id': instance.exerciseId,
   'name': instance.name,
-  'reps': instance.reps,
+  'sets': instance.sets,
+  'direct': instance.direct,
 };
 
 _$MuscleVolumeImpl _$$MuscleVolumeImplFromJson(Map<String, dynamic> json) =>
     _$MuscleVolumeImpl(
       group: json['group'] as String,
-      weeklyReps: (json['weekly_reps'] as num).toDouble(),
+      weeklySets: (json['weekly_sets'] as num).toDouble(),
+      directSets: (json['direct_sets'] as num?)?.toDouble() ?? 0,
+      indirectSets: (json['indirect_sets'] as num?)?.toDouble() ?? 0,
       frequency: (json['frequency'] as num).toInt(),
       status:
           $enumDecodeNullable(
@@ -110,7 +120,9 @@ _$MuscleVolumeImpl _$$MuscleVolumeImplFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$$MuscleVolumeImplToJson(_$MuscleVolumeImpl instance) =>
     <String, dynamic>{
       'group': instance.group,
-      'weekly_reps': instance.weeklyReps,
+      'weekly_sets': instance.weeklySets,
+      'direct_sets': instance.directSets,
+      'indirect_sets': instance.indirectSets,
       'frequency': instance.frequency,
       'status': _$VolumeStatusEnumMap[instance.status]!,
       'per_session': instance.perSession,

@@ -19,7 +19,7 @@ Future<void> showMuscleDetailSheet(
       MuscleDetailSheet(muscle: muscle, volume: volume, sessions: sessions),
 );
 
-/// Target, per-session results with range bars and exercise contributions.
+/// Weekly sets vs target, per-session sets and exercise contributions.
 class MuscleDetailSheet extends StatelessWidget {
   const MuscleDetailSheet({
     required this.muscle,
@@ -38,7 +38,6 @@ class MuscleDetailSheet extends StatelessWidget {
     final target = volume.target;
     final statusColor = VolumeColors.of(context).statusColor(volume.status);
     final bySession = {for (final e in volume.perSession) e.sessionId: e};
-    String reps(double value) => formatReps(value);
     return DraggableScrollableSheet(
       expand: false,
       initialChildSize: 0.6,
@@ -64,12 +63,19 @@ class MuscleDetailSheet extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Cel: ${reps(target.sessionMin)}–${reps(target.sessionMax)} powt. '
-            'na sesję (idealnie ${reps(target.sessionIdeal)}), '
+            'Cel: ${formatSets(target.weeklyMin)}–${formatSets(target.weeklyMax)} '
+            'serii w tygodniu, maks. ${formatSets(target.sessionMax)} na sesję, '
             '${target.freqMin}–${target.freqMax} sesje w tygodniu.\n'
-            'Tydzień: ${reps(volume.weeklyReps)} powt. w '
-            '${volume.frequency} sesjach.',
+            'Tydzień: ${setsLabel(volume.weeklySets)} w ${volume.frequency} '
+            'sesjach (bezpośrednie: ${formatSets(volume.directSets)}, '
+            'pośrednie: ${formatSets(volume.indirectSets)} × 0,5).',
             style: theme.textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 10),
+          TargetRangeBar.weekly(
+            value: volume.weeklySets,
+            target: target,
+            status: volume.status,
           ),
           const SizedBox(height: 20),
           Text('SESJE', style: theme.textTheme.labelSmall),
@@ -85,8 +91,8 @@ class MuscleDetailSheet extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 6),
-            TargetRangeBar(
-              value: bySession[session.id]?.reps ?? 0,
+            TargetRangeBar.session(
+              value: bySession[session.id]?.sets ?? 0,
               target: target,
               status: bySession[session.id]?.status ?? VolumeStatus.unknown,
             ),
@@ -106,8 +112,11 @@ class MuscleDetailSheet extends StatelessWidget {
                 contentPadding: EdgeInsets.zero,
                 dense: true,
                 title: Text(contribution.name),
+                subtitle: Text(
+                  contribution.direct ? 'bezpośrednio' : 'pośrednio (× 0,5)',
+                ),
                 trailing: Text(
-                  '${reps(contribution.reps)} powt.',
+                  setsLabel(contribution.sets),
                   style: theme.textTheme.titleMedium,
                 ),
               ),
@@ -117,8 +126,8 @@ class MuscleDetailSheet extends StatelessWidget {
   }
 
   static String _sessionLabel(SessionVolume? entry) {
-    if (entry == null || entry.reps == 0) return 'nie trenowany';
-    final reps = '${formatReps(entry.reps)} powt.';
-    return entry.trained ? reps : '$reps · poniżej progu';
+    if (entry == null || entry.sets == 0) return 'nie trenowany';
+    final sets = setsLabel(entry.sets);
+    return entry.trained ? sets : '$sets · poniżej progu';
   }
 }

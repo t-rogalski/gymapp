@@ -41,7 +41,19 @@ String volumeStatusLabel(VolumeStatus status) => switch (status) {
   VolumeStatus.unknown => '—',
 };
 
-/// Formats a reps value without a trailing ".0".
-String formatReps(double reps) => reps == reps.roundToDouble()
-    ? reps.toInt().toString()
-    : reps.toStringAsFixed(1);
+/// Formats a sets value without a trailing ".0" (half sets stay visible).
+String formatSets(double sets) => sets == sets.roundToDouble()
+    ? sets.toInt().toString()
+    : sets.toStringAsFixed(1);
+
+/// "1 seria", "3 serie", "5 serii", "2.5 serii".
+String setsLabel(double sets) {
+  final text = formatSets(sets);
+  if (sets != sets.roundToDouble()) return '$text serii';
+  final value = sets.toInt();
+  if (value == 1) return '$text seria';
+  final lastTwo = value % 100;
+  final few =
+      value % 10 >= 2 && value % 10 <= 4 && (lastTwo < 12 || lastTwo > 14);
+  return few ? '$text serie' : '$text serii';
+}

@@ -140,8 +140,6 @@ class PlanExerciseTile extends StatelessWidget {
         return 'Hinge';
       case MovementPattern.core:
         return 'Core';
-      case MovementPattern.carry:
-        return 'Carry';
       case MovementPattern.isolation:
         return 'Isolation';
     }

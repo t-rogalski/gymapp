@@ -43,6 +43,10 @@ class ExerciseSlot with _$ExerciseSlot {
     @JsonKey(name: 'selected_exercise') ScoredExercise? selectedExercise,
     @Default([]) List<ScoredExercise> alternatives,
     required ExercisePrescription prescription,
+
+    /// Core slots only: backend variants for rep-based and timed exercises.
+    @JsonKey(name: 'rep_prescription') ExercisePrescription? repPrescription,
+    @JsonKey(name: 'time_prescription') ExercisePrescription? timePrescription,
   }) = _ExerciseSlot;
 
   factory ExerciseSlot.fromJson(Map<String, dynamic> json) =>
@@ -58,19 +62,13 @@ class ExerciseSlot with _$ExerciseSlot {
           previous.exercise.id != recommendation.exercise.id)
         previous,
     ];
-    final isTimedCore =
-        movementPattern == 'core' &&
+    final isTimed =
         recommendation.exercise.loadingScheme == ExerciseLoadingScheme.time;
+    final variant = isTimed ? timePrescription : repPrescription;
     return copyWith(
       selectedExercise: recommendation,
       alternatives: updatedAlternatives.take(2).toList(),
-      prescription: movementPattern == 'core'
-          ? prescription.copyWith(
-              repsMin: isTimedCore ? 30 : 8,
-              repsMax: isTimedCore ? 30 : 10,
-              restSeconds: 120,
-            )
-          : prescription,
+      prescription: variant ?? prescription,
     );
   }
 }

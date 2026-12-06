@@ -477,6 +477,14 @@ mixin _$ExerciseSlot {
   List<ScoredExercise> get alternatives => throw _privateConstructorUsedError;
   ExercisePrescription get prescription => throw _privateConstructorUsedError;
 
+  /// Core slots only: backend variants for rep-based and timed exercises.
+  @JsonKey(name: 'rep_prescription')
+  ExercisePrescription? get repPrescription =>
+      throw _privateConstructorUsedError;
+  @JsonKey(name: 'time_prescription')
+  ExercisePrescription? get timePrescription =>
+      throw _privateConstructorUsedError;
+
   /// Serializes this ExerciseSlot to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
 
@@ -500,10 +508,14 @@ abstract class $ExerciseSlotCopyWith<$Res> {
     @JsonKey(name: 'selected_exercise') ScoredExercise? selectedExercise,
     List<ScoredExercise> alternatives,
     ExercisePrescription prescription,
+    @JsonKey(name: 'rep_prescription') ExercisePrescription? repPrescription,
+    @JsonKey(name: 'time_prescription') ExercisePrescription? timePrescription,
   });
 
   $ScoredExerciseCopyWith<$Res>? get selectedExercise;
   $ExercisePrescriptionCopyWith<$Res> get prescription;
+  $ExercisePrescriptionCopyWith<$Res>? get repPrescription;
+  $ExercisePrescriptionCopyWith<$Res>? get timePrescription;
 }
 
 /// @nodoc
@@ -526,6 +538,8 @@ class _$ExerciseSlotCopyWithImpl<$Res, $Val extends ExerciseSlot>
     Object? selectedExercise = freezed,
     Object? alternatives = null,
     Object? prescription = null,
+    Object? repPrescription = freezed,
+    Object? timePrescription = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -549,6 +563,14 @@ class _$ExerciseSlotCopyWithImpl<$Res, $Val extends ExerciseSlot>
                 ? _value.prescription
                 : prescription // ignore: cast_nullable_to_non_nullable
                       as ExercisePrescription,
+            repPrescription: freezed == repPrescription
+                ? _value.repPrescription
+                : repPrescription // ignore: cast_nullable_to_non_nullable
+                      as ExercisePrescription?,
+            timePrescription: freezed == timePrescription
+                ? _value.timePrescription
+                : timePrescription // ignore: cast_nullable_to_non_nullable
+                      as ExercisePrescription?,
           )
           as $Val,
     );
@@ -577,6 +599,38 @@ class _$ExerciseSlotCopyWithImpl<$Res, $Val extends ExerciseSlot>
       return _then(_value.copyWith(prescription: value) as $Val);
     });
   }
+
+  /// Create a copy of ExerciseSlot
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ExercisePrescriptionCopyWith<$Res>? get repPrescription {
+    if (_value.repPrescription == null) {
+      return null;
+    }
+
+    return $ExercisePrescriptionCopyWith<$Res>(_value.repPrescription!, (
+      value,
+    ) {
+      return _then(_value.copyWith(repPrescription: value) as $Val);
+    });
+  }
+
+  /// Create a copy of ExerciseSlot
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $ExercisePrescriptionCopyWith<$Res>? get timePrescription {
+    if (_value.timePrescription == null) {
+      return null;
+    }
+
+    return $ExercisePrescriptionCopyWith<$Res>(_value.timePrescription!, (
+      value,
+    ) {
+      return _then(_value.copyWith(timePrescription: value) as $Val);
+    });
+  }
 }
 
 /// @nodoc
@@ -594,12 +648,18 @@ abstract class _$$ExerciseSlotImplCopyWith<$Res>
     @JsonKey(name: 'selected_exercise') ScoredExercise? selectedExercise,
     List<ScoredExercise> alternatives,
     ExercisePrescription prescription,
+    @JsonKey(name: 'rep_prescription') ExercisePrescription? repPrescription,
+    @JsonKey(name: 'time_prescription') ExercisePrescription? timePrescription,
   });
 
   @override
   $ScoredExerciseCopyWith<$Res>? get selectedExercise;
   @override
   $ExercisePrescriptionCopyWith<$Res> get prescription;
+  @override
+  $ExercisePrescriptionCopyWith<$Res>? get repPrescription;
+  @override
+  $ExercisePrescriptionCopyWith<$Res>? get timePrescription;
 }
 
 /// @nodoc
@@ -621,6 +681,8 @@ class __$$ExerciseSlotImplCopyWithImpl<$Res>
     Object? selectedExercise = freezed,
     Object? alternatives = null,
     Object? prescription = null,
+    Object? repPrescription = freezed,
+    Object? timePrescription = freezed,
   }) {
     return _then(
       _$ExerciseSlotImpl(
@@ -644,6 +706,14 @@ class __$$ExerciseSlotImplCopyWithImpl<$Res>
             ? _value.prescription
             : prescription // ignore: cast_nullable_to_non_nullable
                   as ExercisePrescription,
+        repPrescription: freezed == repPrescription
+            ? _value.repPrescription
+            : repPrescription // ignore: cast_nullable_to_non_nullable
+                  as ExercisePrescription?,
+        timePrescription: freezed == timePrescription
+            ? _value.timePrescription
+            : timePrescription // ignore: cast_nullable_to_non_nullable
+                  as ExercisePrescription?,
       ),
     );
   }
@@ -658,6 +728,8 @@ class _$ExerciseSlotImpl extends _ExerciseSlot {
     @JsonKey(name: 'selected_exercise') this.selectedExercise,
     final List<ScoredExercise> alternatives = const [],
     required this.prescription,
+    @JsonKey(name: 'rep_prescription') this.repPrescription,
+    @JsonKey(name: 'time_prescription') this.timePrescription,
   }) : _alternatives = alternatives,
        super._();
 
@@ -685,9 +757,17 @@ class _$ExerciseSlotImpl extends _ExerciseSlot {
   @override
   final ExercisePrescription prescription;
 
+  /// Core slots only: backend variants for rep-based and timed exercises.
+  @override
+  @JsonKey(name: 'rep_prescription')
+  final ExercisePrescription? repPrescription;
+  @override
+  @JsonKey(name: 'time_prescription')
+  final ExercisePrescription? timePrescription;
+
   @override
   String toString() {
-    return 'ExerciseSlot(order: $order, movementPattern: $movementPattern, selectedExercise: $selectedExercise, alternatives: $alternatives, prescription: $prescription)';
+    return 'ExerciseSlot(order: $order, movementPattern: $movementPattern, selectedExercise: $selectedExercise, alternatives: $alternatives, prescription: $prescription, repPrescription: $repPrescription, timePrescription: $timePrescription)';
   }
 
   @override
@@ -705,7 +785,11 @@ class _$ExerciseSlotImpl extends _ExerciseSlot {
               _alternatives,
             ) &&
             (identical(other.prescription, prescription) ||
-                other.prescription == prescription));
+                other.prescription == prescription) &&
+            (identical(other.repPrescription, repPrescription) ||
+                other.repPrescription == repPrescription) &&
+            (identical(other.timePrescription, timePrescription) ||
+                other.timePrescription == timePrescription));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -717,6 +801,8 @@ class _$ExerciseSlotImpl extends _ExerciseSlot {
     selectedExercise,
     const DeepCollectionEquality().hash(_alternatives),
     prescription,
+    repPrescription,
+    timePrescription,
   );
 
   /// Create a copy of ExerciseSlot
@@ -740,6 +826,10 @@ abstract class _ExerciseSlot extends ExerciseSlot {
     @JsonKey(name: 'selected_exercise') final ScoredExercise? selectedExercise,
     final List<ScoredExercise> alternatives,
     required final ExercisePrescription prescription,
+    @JsonKey(name: 'rep_prescription')
+    final ExercisePrescription? repPrescription,
+    @JsonKey(name: 'time_prescription')
+    final ExercisePrescription? timePrescription,
   }) = _$ExerciseSlotImpl;
   const _ExerciseSlot._() : super._();
 
@@ -758,6 +848,14 @@ abstract class _ExerciseSlot extends ExerciseSlot {
   List<ScoredExercise> get alternatives;
   @override
   ExercisePrescription get prescription;
+
+  /// Core slots only: backend variants for rep-based and timed exercises.
+  @override
+  @JsonKey(name: 'rep_prescription')
+  ExercisePrescription? get repPrescription;
+  @override
+  @JsonKey(name: 'time_prescription')
+  ExercisePrescription? get timePrescription;
 
   /// Create a copy of ExerciseSlot
   /// with the given fields replaced by the non-null parameter values.

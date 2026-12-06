@@ -21,7 +21,9 @@ class VolumeSession with _$VolumeSession {
 class SessionVolume with _$SessionVolume {
   const factory SessionVolume({
     @JsonKey(name: 'session_id') required int sessionId,
-    required double reps,
+
+    /// Effective sets: direct sets count 1, indirect sets 0.5.
+    required double sets,
     @JsonKey(unknownEnumValue: VolumeStatus.unknown)
     @Default(VolumeStatus.unknown)
     VolumeStatus status,
@@ -36,6 +38,9 @@ class SessionVolume with _$SessionVolume {
 @freezed
 class MuscleTarget with _$MuscleTarget {
   const factory MuscleTarget({
+    @JsonKey(name: 'weekly_min') required double weeklyMin,
+    @JsonKey(name: 'weekly_ideal') required double weeklyIdeal,
+    @JsonKey(name: 'weekly_max') required double weeklyMax,
     @JsonKey(name: 'session_min') required double sessionMin,
     @JsonKey(name: 'session_ideal') required double sessionIdeal,
     @JsonKey(name: 'session_max') required double sessionMax,
@@ -52,7 +57,8 @@ class MuscleContribution with _$MuscleContribution {
   const factory MuscleContribution({
     @JsonKey(name: 'exercise_id') required int exerciseId,
     required String name,
-    required double reps,
+    required double sets,
+    @Default(true) bool direct,
   }) = _MuscleContribution;
 
   factory MuscleContribution.fromJson(Map<String, dynamic> json) =>
@@ -63,7 +69,9 @@ class MuscleContribution with _$MuscleContribution {
 class MuscleVolume with _$MuscleVolume {
   const factory MuscleVolume({
     required String group,
-    @JsonKey(name: 'weekly_reps') required double weeklyReps,
+    @JsonKey(name: 'weekly_sets') required double weeklySets,
+    @JsonKey(name: 'direct_sets') @Default(0) double directSets,
+    @JsonKey(name: 'indirect_sets') @Default(0) double indirectSets,
     required int frequency,
     @JsonKey(unknownEnumValue: VolumeStatus.unknown)
     @Default(VolumeStatus.unknown)
@@ -106,7 +114,7 @@ class PlanVolume with _$PlanVolume {
 
   bool get isEmpty =>
       sessions.isEmpty ||
-      muscles.values.every((muscle) => muscle.weeklyReps == 0);
+      muscles.values.every((muscle) => muscle.weeklySets == 0);
 
   int countWithStatus(VolumeStatus status) =>
       muscles.values.where((muscle) => muscle.status == status).length;

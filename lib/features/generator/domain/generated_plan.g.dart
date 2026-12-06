@@ -55,6 +55,16 @@ _$ExerciseSlotImpl _$$ExerciseSlotImplFromJson(Map<String, dynamic> json) =>
       prescription: ExercisePrescription.fromJson(
         json['prescription'] as Map<String, dynamic>,
       ),
+      repPrescription: json['rep_prescription'] == null
+          ? null
+          : ExercisePrescription.fromJson(
+              json['rep_prescription'] as Map<String, dynamic>,
+            ),
+      timePrescription: json['time_prescription'] == null
+          ? null
+          : ExercisePrescription.fromJson(
+              json['time_prescription'] as Map<String, dynamic>,
+            ),
     );
 
 Map<String, dynamic> _$$ExerciseSlotImplToJson(_$ExerciseSlotImpl instance) =>
@@ -64,6 +74,8 @@ Map<String, dynamic> _$$ExerciseSlotImplToJson(_$ExerciseSlotImpl instance) =>
       'selected_exercise': instance.selectedExercise,
       'alternatives': instance.alternatives,
       'prescription': instance.prescription,
+      'rep_prescription': instance.repPrescription,
+      'time_prescription': instance.timePrescription,
     };
 
 _$TrainingDayImpl _$$TrainingDayImplFromJson(Map<String, dynamic> json) =>

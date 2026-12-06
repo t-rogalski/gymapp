@@ -191,7 +191,9 @@ SessionVolume _$SessionVolumeFromJson(Map<String, dynamic> json) {
 mixin _$SessionVolume {
   @JsonKey(name: 'session_id')
   int get sessionId => throw _privateConstructorUsedError;
-  double get reps => throw _privateConstructorUsedError;
+
+  /// Effective sets: direct sets count 1, indirect sets 0.5.
+  double get sets => throw _privateConstructorUsedError;
   @JsonKey(unknownEnumValue: VolumeStatus.unknown)
   VolumeStatus get status => throw _privateConstructorUsedError;
   double get intensity => throw _privateConstructorUsedError;
@@ -216,7 +218,7 @@ abstract class $SessionVolumeCopyWith<$Res> {
   @useResult
   $Res call({
     @JsonKey(name: 'session_id') int sessionId,
-    double reps,
+    double sets,
     @JsonKey(unknownEnumValue: VolumeStatus.unknown) VolumeStatus status,
     double intensity,
     bool trained,
@@ -239,7 +241,7 @@ class _$SessionVolumeCopyWithImpl<$Res, $Val extends SessionVolume>
   @override
   $Res call({
     Object? sessionId = null,
-    Object? reps = null,
+    Object? sets = null,
     Object? status = null,
     Object? intensity = null,
     Object? trained = null,
@@ -250,9 +252,9 @@ class _$SessionVolumeCopyWithImpl<$Res, $Val extends SessionVolume>
                 ? _value.sessionId
                 : sessionId // ignore: cast_nullable_to_non_nullable
                       as int,
-            reps: null == reps
-                ? _value.reps
-                : reps // ignore: cast_nullable_to_non_nullable
+            sets: null == sets
+                ? _value.sets
+                : sets // ignore: cast_nullable_to_non_nullable
                       as double,
             status: null == status
                 ? _value.status
@@ -283,7 +285,7 @@ abstract class _$$SessionVolumeImplCopyWith<$Res>
   @useResult
   $Res call({
     @JsonKey(name: 'session_id') int sessionId,
-    double reps,
+    double sets,
     @JsonKey(unknownEnumValue: VolumeStatus.unknown) VolumeStatus status,
     double intensity,
     bool trained,
@@ -305,7 +307,7 @@ class __$$SessionVolumeImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? sessionId = null,
-    Object? reps = null,
+    Object? sets = null,
     Object? status = null,
     Object? intensity = null,
     Object? trained = null,
@@ -316,9 +318,9 @@ class __$$SessionVolumeImplCopyWithImpl<$Res>
             ? _value.sessionId
             : sessionId // ignore: cast_nullable_to_non_nullable
                   as int,
-        reps: null == reps
-            ? _value.reps
-            : reps // ignore: cast_nullable_to_non_nullable
+        sets: null == sets
+            ? _value.sets
+            : sets // ignore: cast_nullable_to_non_nullable
                   as double,
         status: null == status
             ? _value.status
@@ -342,7 +344,7 @@ class __$$SessionVolumeImplCopyWithImpl<$Res>
 class _$SessionVolumeImpl implements _SessionVolume {
   const _$SessionVolumeImpl({
     @JsonKey(name: 'session_id') required this.sessionId,
-    required this.reps,
+    required this.sets,
     @JsonKey(unknownEnumValue: VolumeStatus.unknown)
     this.status = VolumeStatus.unknown,
     this.intensity = 0,
@@ -355,8 +357,10 @@ class _$SessionVolumeImpl implements _SessionVolume {
   @override
   @JsonKey(name: 'session_id')
   final int sessionId;
+
+  /// Effective sets: direct sets count 1, indirect sets 0.5.
   @override
-  final double reps;
+  final double sets;
   @override
   @JsonKey(unknownEnumValue: VolumeStatus.unknown)
   final VolumeStatus status;
@@ -369,7 +373,7 @@ class _$SessionVolumeImpl implements _SessionVolume {
 
   @override
   String toString() {
-    return 'SessionVolume(sessionId: $sessionId, reps: $reps, status: $status, intensity: $intensity, trained: $trained)';
+    return 'SessionVolume(sessionId: $sessionId, sets: $sets, status: $status, intensity: $intensity, trained: $trained)';
   }
 
   @override
@@ -379,7 +383,7 @@ class _$SessionVolumeImpl implements _SessionVolume {
             other is _$SessionVolumeImpl &&
             (identical(other.sessionId, sessionId) ||
                 other.sessionId == sessionId) &&
-            (identical(other.reps, reps) || other.reps == reps) &&
+            (identical(other.sets, sets) || other.sets == sets) &&
             (identical(other.status, status) || other.status == status) &&
             (identical(other.intensity, intensity) ||
                 other.intensity == intensity) &&
@@ -389,7 +393,7 @@ class _$SessionVolumeImpl implements _SessionVolume {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode =>
-      Object.hash(runtimeType, sessionId, reps, status, intensity, trained);
+      Object.hash(runtimeType, sessionId, sets, status, intensity, trained);
 
   /// Create a copy of SessionVolume
   /// with the given fields replaced by the non-null parameter values.
@@ -408,7 +412,7 @@ class _$SessionVolumeImpl implements _SessionVolume {
 abstract class _SessionVolume implements SessionVolume {
   const factory _SessionVolume({
     @JsonKey(name: 'session_id') required final int sessionId,
-    required final double reps,
+    required final double sets,
     @JsonKey(unknownEnumValue: VolumeStatus.unknown) final VolumeStatus status,
     final double intensity,
     final bool trained,
@@ -420,8 +424,10 @@ abstract class _SessionVolume implements SessionVolume {
   @override
   @JsonKey(name: 'session_id')
   int get sessionId;
+
+  /// Effective sets: direct sets count 1, indirect sets 0.5.
   @override
-  double get reps;
+  double get sets;
   @override
   @JsonKey(unknownEnumValue: VolumeStatus.unknown)
   VolumeStatus get status;
@@ -444,6 +450,12 @@ MuscleTarget _$MuscleTargetFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$MuscleTarget {
+  @JsonKey(name: 'weekly_min')
+  double get weeklyMin => throw _privateConstructorUsedError;
+  @JsonKey(name: 'weekly_ideal')
+  double get weeklyIdeal => throw _privateConstructorUsedError;
+  @JsonKey(name: 'weekly_max')
+  double get weeklyMax => throw _privateConstructorUsedError;
   @JsonKey(name: 'session_min')
   double get sessionMin => throw _privateConstructorUsedError;
   @JsonKey(name: 'session_ideal')
@@ -473,6 +485,9 @@ abstract class $MuscleTargetCopyWith<$Res> {
   ) = _$MuscleTargetCopyWithImpl<$Res, MuscleTarget>;
   @useResult
   $Res call({
+    @JsonKey(name: 'weekly_min') double weeklyMin,
+    @JsonKey(name: 'weekly_ideal') double weeklyIdeal,
+    @JsonKey(name: 'weekly_max') double weeklyMax,
     @JsonKey(name: 'session_min') double sessionMin,
     @JsonKey(name: 'session_ideal') double sessionIdeal,
     @JsonKey(name: 'session_max') double sessionMax,
@@ -496,6 +511,9 @@ class _$MuscleTargetCopyWithImpl<$Res, $Val extends MuscleTarget>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? weeklyMin = null,
+    Object? weeklyIdeal = null,
+    Object? weeklyMax = null,
     Object? sessionMin = null,
     Object? sessionIdeal = null,
     Object? sessionMax = null,
@@ -504,6 +522,18 @@ class _$MuscleTargetCopyWithImpl<$Res, $Val extends MuscleTarget>
   }) {
     return _then(
       _value.copyWith(
+            weeklyMin: null == weeklyMin
+                ? _value.weeklyMin
+                : weeklyMin // ignore: cast_nullable_to_non_nullable
+                      as double,
+            weeklyIdeal: null == weeklyIdeal
+                ? _value.weeklyIdeal
+                : weeklyIdeal // ignore: cast_nullable_to_non_nullable
+                      as double,
+            weeklyMax: null == weeklyMax
+                ? _value.weeklyMax
+                : weeklyMax // ignore: cast_nullable_to_non_nullable
+                      as double,
             sessionMin: null == sessionMin
                 ? _value.sessionMin
                 : sessionMin // ignore: cast_nullable_to_non_nullable
@@ -540,6 +570,9 @@ abstract class _$$MuscleTargetImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
+    @JsonKey(name: 'weekly_min') double weeklyMin,
+    @JsonKey(name: 'weekly_ideal') double weeklyIdeal,
+    @JsonKey(name: 'weekly_max') double weeklyMax,
     @JsonKey(name: 'session_min') double sessionMin,
     @JsonKey(name: 'session_ideal') double sessionIdeal,
     @JsonKey(name: 'session_max') double sessionMax,
@@ -562,6 +595,9 @@ class __$$MuscleTargetImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? weeklyMin = null,
+    Object? weeklyIdeal = null,
+    Object? weeklyMax = null,
     Object? sessionMin = null,
     Object? sessionIdeal = null,
     Object? sessionMax = null,
@@ -570,6 +606,18 @@ class __$$MuscleTargetImplCopyWithImpl<$Res>
   }) {
     return _then(
       _$MuscleTargetImpl(
+        weeklyMin: null == weeklyMin
+            ? _value.weeklyMin
+            : weeklyMin // ignore: cast_nullable_to_non_nullable
+                  as double,
+        weeklyIdeal: null == weeklyIdeal
+            ? _value.weeklyIdeal
+            : weeklyIdeal // ignore: cast_nullable_to_non_nullable
+                  as double,
+        weeklyMax: null == weeklyMax
+            ? _value.weeklyMax
+            : weeklyMax // ignore: cast_nullable_to_non_nullable
+                  as double,
         sessionMin: null == sessionMin
             ? _value.sessionMin
             : sessionMin // ignore: cast_nullable_to_non_nullable
@@ -599,6 +647,9 @@ class __$$MuscleTargetImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$MuscleTargetImpl implements _MuscleTarget {
   const _$MuscleTargetImpl({
+    @JsonKey(name: 'weekly_min') required this.weeklyMin,
+    @JsonKey(name: 'weekly_ideal') required this.weeklyIdeal,
+    @JsonKey(name: 'weekly_max') required this.weeklyMax,
     @JsonKey(name: 'session_min') required this.sessionMin,
     @JsonKey(name: 'session_ideal') required this.sessionIdeal,
     @JsonKey(name: 'session_max') required this.sessionMax,
@@ -609,6 +660,15 @@ class _$MuscleTargetImpl implements _MuscleTarget {
   factory _$MuscleTargetImpl.fromJson(Map<String, dynamic> json) =>
       _$$MuscleTargetImplFromJson(json);
 
+  @override
+  @JsonKey(name: 'weekly_min')
+  final double weeklyMin;
+  @override
+  @JsonKey(name: 'weekly_ideal')
+  final double weeklyIdeal;
+  @override
+  @JsonKey(name: 'weekly_max')
+  final double weeklyMax;
   @override
   @JsonKey(name: 'session_min')
   final double sessionMin;
@@ -627,7 +687,7 @@ class _$MuscleTargetImpl implements _MuscleTarget {
 
   @override
   String toString() {
-    return 'MuscleTarget(sessionMin: $sessionMin, sessionIdeal: $sessionIdeal, sessionMax: $sessionMax, freqMin: $freqMin, freqMax: $freqMax)';
+    return 'MuscleTarget(weeklyMin: $weeklyMin, weeklyIdeal: $weeklyIdeal, weeklyMax: $weeklyMax, sessionMin: $sessionMin, sessionIdeal: $sessionIdeal, sessionMax: $sessionMax, freqMin: $freqMin, freqMax: $freqMax)';
   }
 
   @override
@@ -635,6 +695,12 @@ class _$MuscleTargetImpl implements _MuscleTarget {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$MuscleTargetImpl &&
+            (identical(other.weeklyMin, weeklyMin) ||
+                other.weeklyMin == weeklyMin) &&
+            (identical(other.weeklyIdeal, weeklyIdeal) ||
+                other.weeklyIdeal == weeklyIdeal) &&
+            (identical(other.weeklyMax, weeklyMax) ||
+                other.weeklyMax == weeklyMax) &&
             (identical(other.sessionMin, sessionMin) ||
                 other.sessionMin == sessionMin) &&
             (identical(other.sessionIdeal, sessionIdeal) ||
@@ -649,6 +715,9 @@ class _$MuscleTargetImpl implements _MuscleTarget {
   @override
   int get hashCode => Object.hash(
     runtimeType,
+    weeklyMin,
+    weeklyIdeal,
+    weeklyMax,
     sessionMin,
     sessionIdeal,
     sessionMax,
@@ -672,6 +741,9 @@ class _$MuscleTargetImpl implements _MuscleTarget {
 
 abstract class _MuscleTarget implements MuscleTarget {
   const factory _MuscleTarget({
+    @JsonKey(name: 'weekly_min') required final double weeklyMin,
+    @JsonKey(name: 'weekly_ideal') required final double weeklyIdeal,
+    @JsonKey(name: 'weekly_max') required final double weeklyMax,
     @JsonKey(name: 'session_min') required final double sessionMin,
     @JsonKey(name: 'session_ideal') required final double sessionIdeal,
     @JsonKey(name: 'session_max') required final double sessionMax,
@@ -682,6 +754,15 @@ abstract class _MuscleTarget implements MuscleTarget {
   factory _MuscleTarget.fromJson(Map<String, dynamic> json) =
       _$MuscleTargetImpl.fromJson;
 
+  @override
+  @JsonKey(name: 'weekly_min')
+  double get weeklyMin;
+  @override
+  @JsonKey(name: 'weekly_ideal')
+  double get weeklyIdeal;
+  @override
+  @JsonKey(name: 'weekly_max')
+  double get weeklyMax;
   @override
   @JsonKey(name: 'session_min')
   double get sessionMin;
@@ -715,7 +796,8 @@ mixin _$MuscleContribution {
   @JsonKey(name: 'exercise_id')
   int get exerciseId => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  double get reps => throw _privateConstructorUsedError;
+  double get sets => throw _privateConstructorUsedError;
+  bool get direct => throw _privateConstructorUsedError;
 
   /// Serializes this MuscleContribution to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -737,7 +819,8 @@ abstract class $MuscleContributionCopyWith<$Res> {
   $Res call({
     @JsonKey(name: 'exercise_id') int exerciseId,
     String name,
-    double reps,
+    double sets,
+    bool direct,
   });
 }
 
@@ -758,7 +841,8 @@ class _$MuscleContributionCopyWithImpl<$Res, $Val extends MuscleContribution>
   $Res call({
     Object? exerciseId = null,
     Object? name = null,
-    Object? reps = null,
+    Object? sets = null,
+    Object? direct = null,
   }) {
     return _then(
       _value.copyWith(
@@ -770,10 +854,14 @@ class _$MuscleContributionCopyWithImpl<$Res, $Val extends MuscleContribution>
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
                       as String,
-            reps: null == reps
-                ? _value.reps
-                : reps // ignore: cast_nullable_to_non_nullable
+            sets: null == sets
+                ? _value.sets
+                : sets // ignore: cast_nullable_to_non_nullable
                       as double,
+            direct: null == direct
+                ? _value.direct
+                : direct // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -792,7 +880,8 @@ abstract class _$$MuscleContributionImplCopyWith<$Res>
   $Res call({
     @JsonKey(name: 'exercise_id') int exerciseId,
     String name,
-    double reps,
+    double sets,
+    bool direct,
   });
 }
 
@@ -812,7 +901,8 @@ class __$$MuscleContributionImplCopyWithImpl<$Res>
   $Res call({
     Object? exerciseId = null,
     Object? name = null,
-    Object? reps = null,
+    Object? sets = null,
+    Object? direct = null,
   }) {
     return _then(
       _$MuscleContributionImpl(
@@ -824,10 +914,14 @@ class __$$MuscleContributionImplCopyWithImpl<$Res>
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String,
-        reps: null == reps
-            ? _value.reps
-            : reps // ignore: cast_nullable_to_non_nullable
+        sets: null == sets
+            ? _value.sets
+            : sets // ignore: cast_nullable_to_non_nullable
                   as double,
+        direct: null == direct
+            ? _value.direct
+            : direct // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -839,7 +933,8 @@ class _$MuscleContributionImpl implements _MuscleContribution {
   const _$MuscleContributionImpl({
     @JsonKey(name: 'exercise_id') required this.exerciseId,
     required this.name,
-    required this.reps,
+    required this.sets,
+    this.direct = true,
   });
 
   factory _$MuscleContributionImpl.fromJson(Map<String, dynamic> json) =>
@@ -851,11 +946,14 @@ class _$MuscleContributionImpl implements _MuscleContribution {
   @override
   final String name;
   @override
-  final double reps;
+  final double sets;
+  @override
+  @JsonKey()
+  final bool direct;
 
   @override
   String toString() {
-    return 'MuscleContribution(exerciseId: $exerciseId, name: $name, reps: $reps)';
+    return 'MuscleContribution(exerciseId: $exerciseId, name: $name, sets: $sets, direct: $direct)';
   }
 
   @override
@@ -866,12 +964,13 @@ class _$MuscleContributionImpl implements _MuscleContribution {
             (identical(other.exerciseId, exerciseId) ||
                 other.exerciseId == exerciseId) &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.reps, reps) || other.reps == reps));
+            (identical(other.sets, sets) || other.sets == sets) &&
+            (identical(other.direct, direct) || other.direct == direct));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, exerciseId, name, reps);
+  int get hashCode => Object.hash(runtimeType, exerciseId, name, sets, direct);
 
   /// Create a copy of MuscleContribution
   /// with the given fields replaced by the non-null parameter values.
@@ -894,7 +993,8 @@ abstract class _MuscleContribution implements MuscleContribution {
   const factory _MuscleContribution({
     @JsonKey(name: 'exercise_id') required final int exerciseId,
     required final String name,
-    required final double reps,
+    required final double sets,
+    final bool direct,
   }) = _$MuscleContributionImpl;
 
   factory _MuscleContribution.fromJson(Map<String, dynamic> json) =
@@ -906,7 +1006,9 @@ abstract class _MuscleContribution implements MuscleContribution {
   @override
   String get name;
   @override
-  double get reps;
+  double get sets;
+  @override
+  bool get direct;
 
   /// Create a copy of MuscleContribution
   /// with the given fields replaced by the non-null parameter values.
@@ -923,8 +1025,12 @@ MuscleVolume _$MuscleVolumeFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$MuscleVolume {
   String get group => throw _privateConstructorUsedError;
-  @JsonKey(name: 'weekly_reps')
-  double get weeklyReps => throw _privateConstructorUsedError;
+  @JsonKey(name: 'weekly_sets')
+  double get weeklySets => throw _privateConstructorUsedError;
+  @JsonKey(name: 'direct_sets')
+  double get directSets => throw _privateConstructorUsedError;
+  @JsonKey(name: 'indirect_sets')
+  double get indirectSets => throw _privateConstructorUsedError;
   int get frequency => throw _privateConstructorUsedError;
   @JsonKey(unknownEnumValue: VolumeStatus.unknown)
   VolumeStatus get status => throw _privateConstructorUsedError;
@@ -953,7 +1059,9 @@ abstract class $MuscleVolumeCopyWith<$Res> {
   @useResult
   $Res call({
     String group,
-    @JsonKey(name: 'weekly_reps') double weeklyReps,
+    @JsonKey(name: 'weekly_sets') double weeklySets,
+    @JsonKey(name: 'direct_sets') double directSets,
+    @JsonKey(name: 'indirect_sets') double indirectSets,
     int frequency,
     @JsonKey(unknownEnumValue: VolumeStatus.unknown) VolumeStatus status,
     @JsonKey(name: 'per_session') List<SessionVolume> perSession,
@@ -980,7 +1088,9 @@ class _$MuscleVolumeCopyWithImpl<$Res, $Val extends MuscleVolume>
   @override
   $Res call({
     Object? group = null,
-    Object? weeklyReps = null,
+    Object? weeklySets = null,
+    Object? directSets = null,
+    Object? indirectSets = null,
     Object? frequency = null,
     Object? status = null,
     Object? perSession = null,
@@ -993,9 +1103,17 @@ class _$MuscleVolumeCopyWithImpl<$Res, $Val extends MuscleVolume>
                 ? _value.group
                 : group // ignore: cast_nullable_to_non_nullable
                       as String,
-            weeklyReps: null == weeklyReps
-                ? _value.weeklyReps
-                : weeklyReps // ignore: cast_nullable_to_non_nullable
+            weeklySets: null == weeklySets
+                ? _value.weeklySets
+                : weeklySets // ignore: cast_nullable_to_non_nullable
+                      as double,
+            directSets: null == directSets
+                ? _value.directSets
+                : directSets // ignore: cast_nullable_to_non_nullable
+                      as double,
+            indirectSets: null == indirectSets
+                ? _value.indirectSets
+                : indirectSets // ignore: cast_nullable_to_non_nullable
                       as double,
             frequency: null == frequency
                 ? _value.frequency
@@ -1044,7 +1162,9 @@ abstract class _$$MuscleVolumeImplCopyWith<$Res>
   @useResult
   $Res call({
     String group,
-    @JsonKey(name: 'weekly_reps') double weeklyReps,
+    @JsonKey(name: 'weekly_sets') double weeklySets,
+    @JsonKey(name: 'direct_sets') double directSets,
+    @JsonKey(name: 'indirect_sets') double indirectSets,
     int frequency,
     @JsonKey(unknownEnumValue: VolumeStatus.unknown) VolumeStatus status,
     @JsonKey(name: 'per_session') List<SessionVolume> perSession,
@@ -1071,7 +1191,9 @@ class __$$MuscleVolumeImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? group = null,
-    Object? weeklyReps = null,
+    Object? weeklySets = null,
+    Object? directSets = null,
+    Object? indirectSets = null,
     Object? frequency = null,
     Object? status = null,
     Object? perSession = null,
@@ -1084,9 +1206,17 @@ class __$$MuscleVolumeImplCopyWithImpl<$Res>
             ? _value.group
             : group // ignore: cast_nullable_to_non_nullable
                   as String,
-        weeklyReps: null == weeklyReps
-            ? _value.weeklyReps
-            : weeklyReps // ignore: cast_nullable_to_non_nullable
+        weeklySets: null == weeklySets
+            ? _value.weeklySets
+            : weeklySets // ignore: cast_nullable_to_non_nullable
+                  as double,
+        directSets: null == directSets
+            ? _value.directSets
+            : directSets // ignore: cast_nullable_to_non_nullable
+                  as double,
+        indirectSets: null == indirectSets
+            ? _value.indirectSets
+            : indirectSets // ignore: cast_nullable_to_non_nullable
                   as double,
         frequency: null == frequency
             ? _value.frequency
@@ -1118,7 +1248,9 @@ class __$$MuscleVolumeImplCopyWithImpl<$Res>
 class _$MuscleVolumeImpl implements _MuscleVolume {
   const _$MuscleVolumeImpl({
     required this.group,
-    @JsonKey(name: 'weekly_reps') required this.weeklyReps,
+    @JsonKey(name: 'weekly_sets') required this.weeklySets,
+    @JsonKey(name: 'direct_sets') this.directSets = 0,
+    @JsonKey(name: 'indirect_sets') this.indirectSets = 0,
     required this.frequency,
     @JsonKey(unknownEnumValue: VolumeStatus.unknown)
     this.status = VolumeStatus.unknown,
@@ -1135,8 +1267,14 @@ class _$MuscleVolumeImpl implements _MuscleVolume {
   @override
   final String group;
   @override
-  @JsonKey(name: 'weekly_reps')
-  final double weeklyReps;
+  @JsonKey(name: 'weekly_sets')
+  final double weeklySets;
+  @override
+  @JsonKey(name: 'direct_sets')
+  final double directSets;
+  @override
+  @JsonKey(name: 'indirect_sets')
+  final double indirectSets;
   @override
   final int frequency;
   @override
@@ -1164,7 +1302,7 @@ class _$MuscleVolumeImpl implements _MuscleVolume {
 
   @override
   String toString() {
-    return 'MuscleVolume(group: $group, weeklyReps: $weeklyReps, frequency: $frequency, status: $status, perSession: $perSession, target: $target, contributions: $contributions)';
+    return 'MuscleVolume(group: $group, weeklySets: $weeklySets, directSets: $directSets, indirectSets: $indirectSets, frequency: $frequency, status: $status, perSession: $perSession, target: $target, contributions: $contributions)';
   }
 
   @override
@@ -1173,8 +1311,12 @@ class _$MuscleVolumeImpl implements _MuscleVolume {
         (other.runtimeType == runtimeType &&
             other is _$MuscleVolumeImpl &&
             (identical(other.group, group) || other.group == group) &&
-            (identical(other.weeklyReps, weeklyReps) ||
-                other.weeklyReps == weeklyReps) &&
+            (identical(other.weeklySets, weeklySets) ||
+                other.weeklySets == weeklySets) &&
+            (identical(other.directSets, directSets) ||
+                other.directSets == directSets) &&
+            (identical(other.indirectSets, indirectSets) ||
+                other.indirectSets == indirectSets) &&
             (identical(other.frequency, frequency) ||
                 other.frequency == frequency) &&
             (identical(other.status, status) || other.status == status) &&
@@ -1194,7 +1336,9 @@ class _$MuscleVolumeImpl implements _MuscleVolume {
   int get hashCode => Object.hash(
     runtimeType,
     group,
-    weeklyReps,
+    weeklySets,
+    directSets,
+    indirectSets,
     frequency,
     status,
     const DeepCollectionEquality().hash(_perSession),
@@ -1219,7 +1363,9 @@ class _$MuscleVolumeImpl implements _MuscleVolume {
 abstract class _MuscleVolume implements MuscleVolume {
   const factory _MuscleVolume({
     required final String group,
-    @JsonKey(name: 'weekly_reps') required final double weeklyReps,
+    @JsonKey(name: 'weekly_sets') required final double weeklySets,
+    @JsonKey(name: 'direct_sets') final double directSets,
+    @JsonKey(name: 'indirect_sets') final double indirectSets,
     required final int frequency,
     @JsonKey(unknownEnumValue: VolumeStatus.unknown) final VolumeStatus status,
     @JsonKey(name: 'per_session') final List<SessionVolume> perSession,
@@ -1233,8 +1379,14 @@ abstract class _MuscleVolume implements MuscleVolume {
   @override
   String get group;
   @override
-  @JsonKey(name: 'weekly_reps')
-  double get weeklyReps;
+  @JsonKey(name: 'weekly_sets')
+  double get weeklySets;
+  @override
+  @JsonKey(name: 'direct_sets')
+  double get directSets;
+  @override
+  @JsonKey(name: 'indirect_sets')
+  double get indirectSets;
   @override
   int get frequency;
   @override

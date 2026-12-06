@@ -4,7 +4,7 @@ import '../../../../core/theme/volume_colors.dart';
 import '../../domain/plan_volume.dart';
 import '../volume_labels.dart';
 
-/// Explains cell colors and the "powt." abbreviation.
+/// Explains cell colors and how sets are counted.
 class VolumeLegend extends StatelessWidget {
   const VolumeLegend({super.key});
 
@@ -36,9 +36,11 @@ class VolumeLegend extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          'Liczby to ważone powtórzenia (powt.) na sesję. Ciemniejszy kolor '
-          '= bliżej górnej granicy zalecenia. Kropki w kolumnie „Tydzień” '
-          'to liczba sesji, które trenują mięsień.',
+          'Liczby to serie na sesję: seria ćwiczenia bezpośredniego liczy '
+          'się jako 1, pośredniego (mięsień pomocniczy) jako 0,5. Cel: '
+          '10–20 serii na mięsień w tygodniu. Ciemniejszy kolor = bliżej '
+          'górnej granicy. Kropki w kolumnie „Tydzień” to liczba sesji, '
+          'które trenują mięsień.',
           style: textStyle,
         ),
       ],

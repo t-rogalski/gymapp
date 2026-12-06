@@ -78,7 +78,7 @@ class MuscleRow extends StatelessWidget {
   }
 }
 
-/// Pinned right part: weekly reps, frequency dots and a text status label.
+/// Pinned right part: weekly sets, frequency dots and a text status label.
 class WeekSummaryCell extends StatelessWidget {
   const WeekSummaryCell({required this.volume, required this.onTap, super.key});
 
@@ -105,7 +105,7 @@ class WeekSummaryCell extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    formatReps(volume.weeklyReps.roundToDouble()),
+                    formatSets(volume.weeklySets),
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,

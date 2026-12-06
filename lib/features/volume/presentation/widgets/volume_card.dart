@@ -9,7 +9,7 @@ import 'volume_state_views.dart';
 import 'volume_summary.dart';
 
 /// Card rendering any volume source: loading skeleton, error with retry,
-/// empty state (`null` or no reps) or summary + matrix + legend.
+/// empty state (`null` or no sets) or summary + matrix + legend.
 class VolumeCard extends StatelessWidget {
   const VolumeCard({
     required this.volume,

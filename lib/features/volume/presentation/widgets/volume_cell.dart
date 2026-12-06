@@ -4,7 +4,7 @@ import '../../../../core/theme/volume_colors.dart';
 import '../../domain/plan_volume.dart';
 import '../volume_labels.dart';
 
-/// One muscle x session tile: colored reps, or a muted dot when the session
+/// One muscle x session tile: colored effective sets, or a muted dot when the session
 /// does not train the muscle (below the counting threshold).
 class VolumeCell extends StatelessWidget {
   const VolumeCell({required this.volume, super.key});
@@ -24,7 +24,7 @@ class VolumeCell extends StatelessWidget {
         : Colors.transparent;
     return Semantics(
       label: trained
-          ? '${formatReps(entry.reps)} powtórzeń, '
+          ? '${setsLabel(entry.sets)}, '
                 '${volumeStatusLabel(entry.status)}'
           : 'nie trenowany',
       child: AnimatedContainer(
@@ -39,7 +39,7 @@ class VolumeCell extends StatelessWidget {
         ),
         child: trained
             ? Text(
-                formatReps(entry.reps.roundToDouble()),
+                formatSets(entry.sets),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,

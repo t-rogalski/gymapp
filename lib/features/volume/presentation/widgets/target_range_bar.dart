@@ -4,44 +4,74 @@ import '../../../../core/theme/volume_colors.dart';
 import '../../domain/plan_volume.dart';
 
 /// Horizontal bar with the recommended range highlighted and a marker for
-/// the actual value, e.g. 40-70 reps with the session's 55.
+/// the actual value, e.g. 10-20 sets a week with the plan's 14.
 class TargetRangeBar extends StatelessWidget {
   const TargetRangeBar({
     required this.value,
-    required this.target,
+    required this.min,
+    required this.ideal,
+    required this.max,
     required this.status,
     super.key,
   });
 
+  /// Weekly range of [target].
+  TargetRangeBar.weekly({
+    required double value,
+    required MuscleTarget target,
+    required VolumeStatus status,
+    Key? key,
+  }) : this(
+         value: value,
+         min: target.weeklyMin,
+         ideal: target.weeklyIdeal,
+         max: target.weeklyMax,
+         status: status,
+         key: key,
+       );
+
+  /// Per-session range of [target].
+  TargetRangeBar.session({
+    required double value,
+    required MuscleTarget target,
+    required VolumeStatus status,
+    Key? key,
+  }) : this(
+         value: value,
+         min: target.sessionMin,
+         ideal: target.sessionIdeal,
+         max: target.sessionMax,
+         status: status,
+         key: key,
+       );
+
   final double value;
-  final MuscleTarget target;
+  final double min;
+  final double ideal;
+  final double max;
   final VolumeStatus status;
 
   @override
   Widget build(BuildContext context) {
     final colors = VolumeColors.of(context);
     final scaleMax = [
-      target.sessionMax * 1.3,
+      max * 1.3,
       value * 1.05,
       1.0,
     ].reduce((a, b) => a > b ? a : b);
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
-        double x(double reps) => (reps / scaleMax).clamp(0, 1) * width;
+        double x(double sets) => (sets / scaleMax).clamp(0, 1) * width;
         return SizedBox(
           height: 16,
           child: Stack(
             alignment: Alignment.centerLeft,
             children: [
               _bar(left: 0, width: width, color: colors.track),
-              _bar(
-                left: x(target.sessionMin),
-                width: x(target.sessionMax) - x(target.sessionMin),
-                color: colors.okWeak,
-              ),
+              _bar(left: x(min), width: x(max) - x(min), color: colors.okWeak),
               Positioned(
-                left: x(target.sessionIdeal) - 1,
+                left: x(ideal) - 1,
                 child: Container(width: 2, height: 12, color: colors.okStrong),
               ),
               AnimatedPositioned(

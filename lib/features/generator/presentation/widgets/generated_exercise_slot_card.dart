@@ -81,6 +81,7 @@ class _GeneratedExerciseSlotCardState extends State<GeneratedExerciseSlotCard> {
                                 'aby zapisać plan.'
                           : '${prescription.sets} serie · '
                                 '${prescription.repsMin}–${prescription.repsMax}'
+                                '${prescription.rir == null ? '' : ' · RIR ${prescription.rir}'}'
                                 ' · przerwa ${prescription.restSeconds} s',
                       style: const TextStyle(
                         fontSize: 12,

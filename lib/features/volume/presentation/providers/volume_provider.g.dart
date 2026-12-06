@@ -30,25 +30,25 @@ class _SystemHash {
 }
 
 /// Weekly volume per muscle for a saved plan. Invalidate after any change
-/// to the plan's workouts, exercises, sets or reps.
+/// to the plan's workouts, exercises, or sets.
 ///
 /// Copied from [planVolume].
 @ProviderFor(planVolume)
 const planVolumeProvider = PlanVolumeFamily();
 
 /// Weekly volume per muscle for a saved plan. Invalidate after any change
-/// to the plan's workouts, exercises, sets or reps.
+/// to the plan's workouts, exercises, or sets.
 ///
 /// Copied from [planVolume].
 class PlanVolumeFamily extends Family<AsyncValue<PlanVolume>> {
   /// Weekly volume per muscle for a saved plan. Invalidate after any change
-  /// to the plan's workouts, exercises, sets or reps.
+  /// to the plan's workouts, exercises, or sets.
   ///
   /// Copied from [planVolume].
   const PlanVolumeFamily();
 
   /// Weekly volume per muscle for a saved plan. Invalidate after any change
-  /// to the plan's workouts, exercises, sets or reps.
+  /// to the plan's workouts, exercises, or sets.
   ///
   /// Copied from [planVolume].
   PlanVolumeProvider call(int planId) {
@@ -78,12 +78,12 @@ class PlanVolumeFamily extends Family<AsyncValue<PlanVolume>> {
 }
 
 /// Weekly volume per muscle for a saved plan. Invalidate after any change
-/// to the plan's workouts, exercises, sets or reps.
+/// to the plan's workouts, exercises, or sets.
 ///
 /// Copied from [planVolume].
 class PlanVolumeProvider extends AutoDisposeFutureProvider<PlanVolume> {
   /// Weekly volume per muscle for a saved plan. Invalidate after any change
-  /// to the plan's workouts, exercises, sets or reps.
+  /// to the plan's workouts, exercises, or sets.
   ///
   /// Copied from [planVolume].
   PlanVolumeProvider(int planId)

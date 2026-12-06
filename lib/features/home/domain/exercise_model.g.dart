@@ -94,7 +94,6 @@ const _$MovementPatternEnumMap = {
   MovementPattern.verticalPush: 'verticalPush',
   MovementPattern.verticalPull: 'verticalPull',
   MovementPattern.core: 'core',
-  MovementPattern.carry: 'carry',
   MovementPattern.isolation: 'isolation',
 };
 

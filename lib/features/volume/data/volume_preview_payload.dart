@@ -1,8 +1,7 @@
 import '../../training/domain/training_models.dart';
 
 /// Editor drafts -> `POST /api/volume/preview/` body. Sessions get stable
-/// 1-based ids; exercises with an invalid rep range are skipped instead of
-/// failing the whole preview.
+/// 1-based ids. Only sets matter for volume, so reps are not sent.
 Map<String, dynamic> volumePreviewPayload(List<WorkoutDraft> workouts) => {
   'sessions': [
     for (var index = 0; index < workouts.length; index++)
@@ -13,20 +12,12 @@ Map<String, dynamic> volumePreviewPayload(List<WorkoutDraft> workouts) => {
             : workouts[index].name.trim(),
         'exercises': [
           for (final exercise in workouts[index].exercises)
-            if (exercise.repMax >= exercise.repMin)
-              {
-                'exercise_id': exercise.exerciseId,
-                'sets': exercise.targetSets,
-                'reps_min': exercise.repMin,
-                'reps_max': exercise.repMax,
-              },
+            {'exercise_id': exercise.exerciseId, 'sets': exercise.targetSets},
         ],
       },
   ],
 };
 
 bool hasPreviewableExercises(List<WorkoutDraft> workouts) => workouts.any(
-  (workout) => workout.exercises.any(
-    (exercise) => exercise.repMax >= exercise.repMin && exercise.targetSets > 0,
-  ),
+  (workout) => workout.exercises.any((exercise) => exercise.targetSets > 0),
 );
