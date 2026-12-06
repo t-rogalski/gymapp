@@ -11,7 +11,6 @@ import '../../features/auth/presentation/providers/auth_provider.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
-import '../../features/home/presentation/screens/plan_detail_screen.dart';
 import '../../features/generator/presentation/screens/generator_screen.dart';
 import '../../features/generator/presentation/screens/generated_plan_screen.dart';
 import '../../features/generator/domain/generated_plan.dart';
@@ -115,11 +114,6 @@ GoRouter appRouter(AppRouterRef ref) {
       GoRoute(
         path: '/register',
         builder: (context, state) => const RegisterScreen(),
-      ),
-      GoRoute(
-        path: '/plan/:id',
-        builder: (context, state) =>
-            PlanDetailScreen(planId: state.pathParameters['id']!),
       ),
       GoRoute(
         path: '/training-plans/:id',

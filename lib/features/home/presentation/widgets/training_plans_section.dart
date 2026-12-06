@@ -4,8 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../training/domain/training_models.dart';
 import '../../../training/presentation/providers/training_provider.dart';
-import '../../domain/workout_plan_model.dart';
-import '../providers/workout_provider.dart';
 import 'active_workout_button.dart';
 import 'training_plan_card.dart';
 
@@ -15,10 +13,6 @@ class TrainingPlansSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final remotePlans = ref.watch(trainingPlansProvider);
-    final generatedPlans = ref
-        .watch(workoutPlansNotifierProvider)
-        .where((plan) => plan.isGenerated)
-        .toList();
     final activePlanProgress = ref.watch(activePlanProgressProvider);
 
     return Column(
@@ -65,7 +59,7 @@ class TrainingPlansSection extends ConsumerWidget {
               ),
             ],
           ),
-          data: (plans) => plans.isEmpty && generatedPlans.isEmpty
+          data: (plans) => plans.isEmpty
               ? const Padding(
                   padding: EdgeInsets.symmetric(vertical: 32),
                   child: Column(
@@ -85,19 +79,12 @@ class TrainingPlansSection extends ConsumerWidget {
                     ],
                   ),
                 )
-              : _planCards(plans, generatedPlans),
+              : _planCards(plans),
         ),
       ],
     );
   }
 
-  Widget _planCards(
-    List<TrainingPlanModel> plans,
-    List<WorkoutPlanModel> generatedPlans,
-  ) => Column(
-    children: [
-      ...plans.map((plan) => TrainingPlanCard(plan: plan)),
-      ...generatedPlans.map((plan) => GeneratedPlanCard(plan: plan)),
-    ],
-  );
+  Widget _planCards(List<TrainingPlanModel> plans) =>
+      Column(children: [...plans.map((plan) => TrainingPlanCard(plan: plan))]);
 }

@@ -96,9 +96,6 @@ class ExerciseCatalogModel with _$ExerciseCatalogModel {
   List<String> get primaryMuscles =>
       _musclesWhere((weight) => weight >= primaryWeightThreshold);
 
-  List<String> get secondaryMuscles =>
-      _musclesWhere((weight) => weight < primaryWeightThreshold);
-
   List<String> _musclesWhere(bool Function(double weight) test) {
     final entries =
         muscleWeights.entries.where((entry) => test(entry.value)).toList()

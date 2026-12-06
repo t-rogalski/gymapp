@@ -477,7 +477,7 @@ class _EditablePlanWorkoutsProviderElement
   int get planId => (origin as EditablePlanWorkoutsProvider).planId;
 }
 
-String _$workoutExercisesHash() => r'8da578271953005eece049eefc97c864f2a7e928';
+String _$workoutExercisesHash() => r'dbde00a2eb47d25c6aa7b275e00291c3cbe94458';
 
 /// See also [workoutExercises].
 @ProviderFor(workoutExercises)

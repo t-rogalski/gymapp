@@ -6,7 +6,6 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../training/data/training_repository.dart';
 import '../../../training/domain/training_models.dart';
 import '../../../training/presentation/providers/training_provider.dart';
-import '../../domain/workout_plan_model.dart';
 
 class TrainingPlanCard extends ConsumerWidget {
   const TrainingPlanCard({required this.plan, super.key});
@@ -88,31 +87,5 @@ class TrainingPlanCard extends ConsumerWidget {
         SnackBar(content: Text('Nie udało się aktywować planu: $error')),
       );
     }
-  }
-}
-
-class GeneratedPlanCard extends StatelessWidget {
-  const GeneratedPlanCard({required this.plan, super.key});
-
-  final WorkoutPlanModel plan;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.only(bottom: 10),
-      child: ListTile(
-        leading: const CircleAvatar(
-          backgroundColor: AppColors.sky,
-          child: Icon(
-            Icons.auto_awesome_outlined,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        title: Text(plan.name, maxLines: 1, overflow: TextOverflow.ellipsis),
-        subtitle: Text('${plan.daysPerWeek} treningów w tygodniu · generator'),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () => context.push('/plan/${plan.id}'),
-      ),
-    );
   }
 }
