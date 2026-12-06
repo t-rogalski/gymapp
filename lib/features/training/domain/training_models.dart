@@ -69,6 +69,10 @@ class ExerciseCatalogModel with _$ExerciseCatalogModel {
   const factory ExerciseCatalogModel({
     required int id,
     required String name,
+    @JsonKey(name: 'movement_pattern') @Default('') String movementPattern,
+    @JsonKey(name: 'loading_scheme')
+    @Default(ExerciseLoadingScheme.weight)
+    ExerciseLoadingScheme loadingScheme,
     @Default('') String equipment,
     @JsonKey(name: 'primary_muscles') @Default([]) List<String> primaryMuscles,
     @JsonKey(name: 'secondary_muscles')
@@ -127,5 +131,6 @@ class TrainingPlanDraft with _$TrainingPlanDraft {
     required String name,
     required List<WorkoutDraft> workouts,
     String? experienceLevel,
+    @Default(false) bool isGenerated,
   }) = _TrainingPlanDraft;
 }

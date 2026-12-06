@@ -10,6 +10,7 @@ enum MovementPattern {
   horizontalPull,
   verticalPush,
   verticalPull,
+  core,
   carry,
   isolation,
 }

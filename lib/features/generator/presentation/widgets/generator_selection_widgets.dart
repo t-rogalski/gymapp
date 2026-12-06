@@ -105,7 +105,7 @@ class GeneratorInjuryGrid extends StatelessWidget {
     'shoulder': 'Bark',
     'elbow': 'Łokieć',
     'knee': 'Kolano',
-    'lowerBack': 'Dolny odcinek pleców',
+    'lower_back': 'Dolny odcinek pleców',
   };
 
   @override

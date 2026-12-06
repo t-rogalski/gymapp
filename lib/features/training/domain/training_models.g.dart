@@ -93,6 +93,13 @@ _$ExerciseCatalogModelImpl _$$ExerciseCatalogModelImplFromJson(
 ) => _$ExerciseCatalogModelImpl(
   id: (json['id'] as num).toInt(),
   name: json['name'] as String,
+  movementPattern: json['movement_pattern'] as String? ?? '',
+  loadingScheme:
+      $enumDecodeNullable(
+        _$ExerciseLoadingSchemeEnumMap,
+        json['loading_scheme'],
+      ) ??
+      ExerciseLoadingScheme.weight,
   equipment: json['equipment'] as String? ?? '',
   primaryMuscles:
       (json['primary_muscles'] as List<dynamic>?)
@@ -111,9 +118,18 @@ Map<String, dynamic> _$$ExerciseCatalogModelImplToJson(
 ) => <String, dynamic>{
   'id': instance.id,
   'name': instance.name,
+  'movement_pattern': instance.movementPattern,
+  'loading_scheme': _$ExerciseLoadingSchemeEnumMap[instance.loadingScheme]!,
   'equipment': instance.equipment,
   'primary_muscles': instance.primaryMuscles,
   'secondary_muscles': instance.secondaryMuscles,
+};
+
+const _$ExerciseLoadingSchemeEnumMap = {
+  ExerciseLoadingScheme.weight: 'weight',
+  ExerciseLoadingScheme.reps: 'reps',
+  ExerciseLoadingScheme.time: 'time',
+  ExerciseLoadingScheme.bandTension: 'band_tension',
 };
 
 _$WorkoutExerciseModelImpl _$$WorkoutExerciseModelImplFromJson(
@@ -145,11 +161,4 @@ Map<String, dynamic> _$$WorkoutExerciseModelImplToJson(
   'rep_max': instance.repMax,
   'target_rir': instance.targetRir,
   'rest_seconds': instance.restSeconds,
-};
-
-const _$ExerciseLoadingSchemeEnumMap = {
-  ExerciseLoadingScheme.weight: 'weight',
-  ExerciseLoadingScheme.reps: 'reps',
-  ExerciseLoadingScheme.time: 'time',
-  ExerciseLoadingScheme.bandTension: 'band_tension',
 };

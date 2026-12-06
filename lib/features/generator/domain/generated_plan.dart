@@ -1,0 +1,149 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../../training/domain/training_models.dart';
+
+part 'generated_plan.freezed.dart';
+part 'generated_plan.g.dart';
+
+const generatorMovementPatterns = [
+  'horizontal_push',
+  'horizontal_pull',
+  'vertical_push',
+  'vertical_pull',
+  'hinge',
+  'squat',
+  'core',
+];
+const generatedPlanSlotCount = 7;
+
+@freezed
+class ScoredExercise with _$ScoredExercise {
+  const factory ScoredExercise({
+    required ExerciseCatalogModel exercise,
+    required double score,
+  }) = _ScoredExercise;
+
+  factory ScoredExercise.fromJson(Map<String, dynamic> json) =>
+      _$ScoredExerciseFromJson(json);
+}
+
+@freezed
+class ExercisePrescription with _$ExercisePrescription {
+  const factory ExercisePrescription({
+    required int sets,
+    @JsonKey(name: 'reps_min') required int repsMin,
+    @JsonKey(name: 'reps_max') required int repsMax,
+    int? rir,
+    @JsonKey(name: 'rest_sec') required int restSeconds,
+  }) = _ExercisePrescription;
+
+  factory ExercisePrescription.fromJson(Map<String, dynamic> json) =>
+      _$ExercisePrescriptionFromJson(json);
+}
+
+@freezed
+class ExerciseSlot with _$ExerciseSlot {
+  const ExerciseSlot._();
+
+  const factory ExerciseSlot({
+    @JsonKey(name: 'movement_pattern') required String movementPattern,
+    @JsonKey(name: 'selected_exercise') ScoredExercise? selectedExercise,
+    @Default([]) List<ScoredExercise> alternatives,
+    required ExercisePrescription prescription,
+  }) = _ExerciseSlot;
+
+  factory ExerciseSlot.fromJson(Map<String, dynamic> json) =>
+      _$ExerciseSlotFromJson(json);
+
+  ExerciseSlot select(ScoredExercise recommendation) {
+    final previous = selectedExercise;
+    final updatedAlternatives = [
+      ...alternatives.where(
+        (candidate) => candidate.exercise.id != recommendation.exercise.id,
+      ),
+      if (previous != null &&
+          previous.exercise.id != recommendation.exercise.id)
+        previous,
+    ];
+    final isTimedCore =
+        movementPattern == 'core' &&
+        recommendation.exercise.loadingScheme == ExerciseLoadingScheme.time;
+    return copyWith(
+      selectedExercise: recommendation,
+      alternatives: updatedAlternatives.take(2).toList(),
+      prescription: movementPattern == 'core'
+          ? prescription.copyWith(
+              repsMin: isTimedCore ? 30 : 8,
+              repsMax: isTimedCore ? 30 : 10,
+              restSeconds: 120,
+            )
+          : prescription,
+    );
+  }
+}
+
+@freezed
+class TrainingDay with _$TrainingDay {
+  const factory TrainingDay({
+    @JsonKey(name: 'day_number') required int dayNumber,
+    required String name,
+    required List<ExerciseSlot> slots,
+  }) = _TrainingDay;
+
+  factory TrainingDay.fromJson(Map<String, dynamic> json) =>
+      _$TrainingDayFromJson(json);
+}
+
+@freezed
+class GeneratedPlan with _$GeneratedPlan {
+  const GeneratedPlan._();
+
+  const factory GeneratedPlan({
+    required String name,
+    @JsonKey(name: 'days_per_week') required int daysPerWeek,
+    @JsonKey(name: 'experience_level') required String experienceLevel,
+    required List<TrainingDay> days,
+  }) = _GeneratedPlan;
+
+  factory GeneratedPlan.fromJson(Map<String, dynamic> json) =>
+      _$GeneratedPlanFromJson(json);
+
+  bool get isComplete =>
+      days.length == daysPerWeek &&
+      days.every(
+        (day) =>
+            day.slots.length == generatedPlanSlotCount &&
+            day.slots.every((slot) => slot.selectedExercise != null),
+      );
+
+  TrainingPlanDraft toTrainingPlanDraft({required String name}) {
+    if (!isComplete) {
+      throw StateError('Generated plan is missing selected exercises.');
+    }
+
+    return TrainingPlanDraft(
+      name: name,
+      experienceLevel: experienceLevel,
+      isGenerated: true,
+      workouts: days
+          .map(
+            (day) => WorkoutDraft(
+              name: day.name,
+              exercises: day.slots
+                  .map(
+                    (slot) => WorkoutExerciseDraft(
+                      exerciseId: slot.selectedExercise!.exercise.id,
+                      targetSets: slot.prescription.sets,
+                      repMin: slot.prescription.repsMin,
+                      repMax: slot.prescription.repsMax,
+                      targetRir: slot.prescription.rir,
+                      restSeconds: slot.prescription.restSeconds,
+                    ),
+                  )
+                  .toList(),
+            ),
+          )
+          .toList(),
+    );
+  }
+}

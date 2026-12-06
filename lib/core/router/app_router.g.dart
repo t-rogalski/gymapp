@@ -25,7 +25,7 @@ final authChangeNotifierProvider =
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef AuthChangeNotifierRef = AutoDisposeProviderRef<AuthChangeNotifier>;
-String _$appRouterHash() => r'a82027ee382815442f1b71b683cdaa3dc3b8c2f2';
+String _$appRouterHash() => r'2504d053933d0779f246cf711e42c80f491759fc';
 
 /// See also [appRouter].
 @ProviderFor(appRouter)

@@ -1,15 +1,46 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
 import '../../../../core/theme/app_colors.dart';
+import '../../domain/generator_config.dart';
+import '../../data/generator_repository.dart';
 import '../providers/generator_provider.dart';
 import '../widgets/generator_selection_widgets.dart';
 import '../widgets/generator_training_widgets.dart';
 
-class GeneratorScreen extends ConsumerWidget {
+class GeneratorScreen extends ConsumerStatefulWidget {
   const GeneratorScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<GeneratorScreen> createState() => _GeneratorScreenState();
+}
+
+class _GeneratorScreenState extends ConsumerState<GeneratorScreen> {
+  bool _isGenerating = false;
+
+  Future<void> _generate(GeneratorConfig config) async {
+    setState(() => _isGenerating = true);
+    try {
+      final generatedPlan = await ref
+          .read(generatorRepositoryProvider)
+          .generate(config);
+      if (mounted) {
+        context.push('/generate/review', extra: generatedPlan);
+      }
+    } on Object catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Nie udało się wygenerować planu: $error')),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isGenerating = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final config = ref.watch(generatorNotifierProvider);
     final notifier = ref.read(generatorNotifierProvider.notifier);
 
@@ -86,13 +117,23 @@ class GeneratorScreen extends ConsumerWidget {
                 width: double.infinity,
                 height: 56,
                 child: ElevatedButton(
-                  onPressed: null,
-                  child: const Row(
+                  onPressed: _isGenerating ? null : () => _generate(config),
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.calculate_outlined),
-                      SizedBox(width: 8),
-                      Text('Generuj Plan', style: TextStyle(fontSize: 16)),
+                      if (_isGenerating)
+                        const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      else
+                        const Icon(Icons.calculate_outlined),
+                      const SizedBox(width: 8),
+                      Text(
+                        _isGenerating ? 'Generowanie...' : 'Generuj Plan',
+                        style: const TextStyle(fontSize: 16),
+                      ),
                     ],
                   ),
                 ),

@@ -56,8 +56,7 @@ class WorkoutSetEntryView extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  '${prescription.targetSets} serie · '
-                  '${prescription.loadingScheme == ExerciseLoadingScheme.time ? 'czas trwania' : '${prescription.repMin}–${prescription.repMax} powtórzeń'}',
+                  _prescriptionSummary(),
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 6),
@@ -107,6 +106,17 @@ class WorkoutSetEntryView extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  String _prescriptionSummary() {
+    if (prescription.loadingScheme == ExerciseLoadingScheme.time) {
+      final duration = prescription.repMin == prescription.repMax
+          ? '${prescription.repMin} s'
+          : '${prescription.repMin}–${prescription.repMax} s';
+      return '${prescription.targetSets} serie · $duration';
+    }
+    return '${prescription.targetSets} serie · '
+        '${prescription.repMin}–${prescription.repMax} powtórzeń';
   }
 
   Widget _inputFields() => switch (prescription.loadingScheme) {

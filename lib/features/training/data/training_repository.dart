@@ -78,6 +78,7 @@ class TrainingRepository {
             'days_per_week': draft.workouts.length,
             if (draft.experienceLevel != null)
               'experience_level': draft.experienceLevel,
+            if (draft.isGenerated) 'is_generated': true,
           },
         ),
       );

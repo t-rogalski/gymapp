@@ -19,10 +19,7 @@ class TrainingPlanCard extends ConsumerWidget {
     child: Column(
       children: [
         ListTile(
-          leading: const CircleAvatar(
-            backgroundColor: AppColors.sage,
-            child: Icon(Icons.fitness_center, color: AppColors.sageDark),
-          ),
+          leading: _planIcon(),
           title: Text(plan.name, maxLines: 1, overflow: TextOverflow.ellipsis),
           subtitle: Text('${plan.daysPerWeek} treningów w tygodniu'),
           trailing: const Icon(Icons.chevron_right),
@@ -56,6 +53,19 @@ class TrainingPlanCard extends ConsumerWidget {
       ],
     ),
   );
+
+  Widget _planIcon() {
+    final avatar = CircleAvatar(
+      backgroundColor: plan.isGenerated ? AppColors.sky : AppColors.sage,
+      child: Icon(
+        plan.isGenerated ? Icons.smart_toy_outlined : Icons.fitness_center,
+        color: AppColors.sageDark,
+      ),
+    );
+    return plan.isGenerated
+        ? Tooltip(message: 'Plan wygenerowany automatycznie', child: avatar)
+        : avatar;
+  }
 
   Widget _activateAction(BuildContext context, WidgetRef ref) => Align(
     alignment: Alignment.centerRight,

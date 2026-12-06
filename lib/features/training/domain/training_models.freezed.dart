@@ -1095,6 +1095,10 @@ ExerciseCatalogModel _$ExerciseCatalogModelFromJson(Map<String, dynamic> json) {
 mixin _$ExerciseCatalogModel {
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
+  @JsonKey(name: 'movement_pattern')
+  String get movementPattern => throw _privateConstructorUsedError;
+  @JsonKey(name: 'loading_scheme')
+  ExerciseLoadingScheme get loadingScheme => throw _privateConstructorUsedError;
   String get equipment => throw _privateConstructorUsedError;
   @JsonKey(name: 'primary_muscles')
   List<String> get primaryMuscles => throw _privateConstructorUsedError;
@@ -1121,6 +1125,8 @@ abstract class $ExerciseCatalogModelCopyWith<$Res> {
   $Res call({
     int id,
     String name,
+    @JsonKey(name: 'movement_pattern') String movementPattern,
+    @JsonKey(name: 'loading_scheme') ExerciseLoadingScheme loadingScheme,
     String equipment,
     @JsonKey(name: 'primary_muscles') List<String> primaryMuscles,
     @JsonKey(name: 'secondary_muscles') List<String> secondaryMuscles,
@@ -1147,6 +1153,8 @@ class _$ExerciseCatalogModelCopyWithImpl<
   $Res call({
     Object? id = null,
     Object? name = null,
+    Object? movementPattern = null,
+    Object? loadingScheme = null,
     Object? equipment = null,
     Object? primaryMuscles = null,
     Object? secondaryMuscles = null,
@@ -1161,6 +1169,14 @@ class _$ExerciseCatalogModelCopyWithImpl<
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
                       as String,
+            movementPattern: null == movementPattern
+                ? _value.movementPattern
+                : movementPattern // ignore: cast_nullable_to_non_nullable
+                      as String,
+            loadingScheme: null == loadingScheme
+                ? _value.loadingScheme
+                : loadingScheme // ignore: cast_nullable_to_non_nullable
+                      as ExerciseLoadingScheme,
             equipment: null == equipment
                 ? _value.equipment
                 : equipment // ignore: cast_nullable_to_non_nullable
@@ -1191,6 +1207,8 @@ abstract class _$$ExerciseCatalogModelImplCopyWith<$Res>
   $Res call({
     int id,
     String name,
+    @JsonKey(name: 'movement_pattern') String movementPattern,
+    @JsonKey(name: 'loading_scheme') ExerciseLoadingScheme loadingScheme,
     String equipment,
     @JsonKey(name: 'primary_muscles') List<String> primaryMuscles,
     @JsonKey(name: 'secondary_muscles') List<String> secondaryMuscles,
@@ -1213,6 +1231,8 @@ class __$$ExerciseCatalogModelImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
+    Object? movementPattern = null,
+    Object? loadingScheme = null,
     Object? equipment = null,
     Object? primaryMuscles = null,
     Object? secondaryMuscles = null,
@@ -1227,6 +1247,14 @@ class __$$ExerciseCatalogModelImplCopyWithImpl<$Res>
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String,
+        movementPattern: null == movementPattern
+            ? _value.movementPattern
+            : movementPattern // ignore: cast_nullable_to_non_nullable
+                  as String,
+        loadingScheme: null == loadingScheme
+            ? _value.loadingScheme
+            : loadingScheme // ignore: cast_nullable_to_non_nullable
+                  as ExerciseLoadingScheme,
         equipment: null == equipment
             ? _value.equipment
             : equipment // ignore: cast_nullable_to_non_nullable
@@ -1250,6 +1278,9 @@ class _$ExerciseCatalogModelImpl implements _ExerciseCatalogModel {
   const _$ExerciseCatalogModelImpl({
     required this.id,
     required this.name,
+    @JsonKey(name: 'movement_pattern') this.movementPattern = '',
+    @JsonKey(name: 'loading_scheme')
+    this.loadingScheme = ExerciseLoadingScheme.weight,
     this.equipment = '',
     @JsonKey(name: 'primary_muscles')
     final List<String> primaryMuscles = const [],
@@ -1265,6 +1296,12 @@ class _$ExerciseCatalogModelImpl implements _ExerciseCatalogModel {
   final int id;
   @override
   final String name;
+  @override
+  @JsonKey(name: 'movement_pattern')
+  final String movementPattern;
+  @override
+  @JsonKey(name: 'loading_scheme')
+  final ExerciseLoadingScheme loadingScheme;
   @override
   @JsonKey()
   final String equipment;
@@ -1289,7 +1326,7 @@ class _$ExerciseCatalogModelImpl implements _ExerciseCatalogModel {
 
   @override
   String toString() {
-    return 'ExerciseCatalogModel(id: $id, name: $name, equipment: $equipment, primaryMuscles: $primaryMuscles, secondaryMuscles: $secondaryMuscles)';
+    return 'ExerciseCatalogModel(id: $id, name: $name, movementPattern: $movementPattern, loadingScheme: $loadingScheme, equipment: $equipment, primaryMuscles: $primaryMuscles, secondaryMuscles: $secondaryMuscles)';
   }
 
   @override
@@ -1299,6 +1336,10 @@ class _$ExerciseCatalogModelImpl implements _ExerciseCatalogModel {
             other is _$ExerciseCatalogModelImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
+            (identical(other.movementPattern, movementPattern) ||
+                other.movementPattern == movementPattern) &&
+            (identical(other.loadingScheme, loadingScheme) ||
+                other.loadingScheme == loadingScheme) &&
             (identical(other.equipment, equipment) ||
                 other.equipment == equipment) &&
             const DeepCollectionEquality().equals(
@@ -1317,6 +1358,8 @@ class _$ExerciseCatalogModelImpl implements _ExerciseCatalogModel {
     runtimeType,
     id,
     name,
+    movementPattern,
+    loadingScheme,
     equipment,
     const DeepCollectionEquality().hash(_primaryMuscles),
     const DeepCollectionEquality().hash(_secondaryMuscles),
@@ -1344,6 +1387,8 @@ abstract class _ExerciseCatalogModel implements ExerciseCatalogModel {
   const factory _ExerciseCatalogModel({
     required final int id,
     required final String name,
+    @JsonKey(name: 'movement_pattern') final String movementPattern,
+    @JsonKey(name: 'loading_scheme') final ExerciseLoadingScheme loadingScheme,
     final String equipment,
     @JsonKey(name: 'primary_muscles') final List<String> primaryMuscles,
     @JsonKey(name: 'secondary_muscles') final List<String> secondaryMuscles,
@@ -1356,6 +1401,12 @@ abstract class _ExerciseCatalogModel implements ExerciseCatalogModel {
   int get id;
   @override
   String get name;
+  @override
+  @JsonKey(name: 'movement_pattern')
+  String get movementPattern;
+  @override
+  @JsonKey(name: 'loading_scheme')
+  ExerciseLoadingScheme get loadingScheme;
   @override
   String get equipment;
   @override
@@ -2222,6 +2273,7 @@ mixin _$TrainingPlanDraft {
   String get name => throw _privateConstructorUsedError;
   List<WorkoutDraft> get workouts => throw _privateConstructorUsedError;
   String? get experienceLevel => throw _privateConstructorUsedError;
+  bool get isGenerated => throw _privateConstructorUsedError;
 
   /// Create a copy of TrainingPlanDraft
   /// with the given fields replaced by the non-null parameter values.
@@ -2241,6 +2293,7 @@ abstract class $TrainingPlanDraftCopyWith<$Res> {
     String name,
     List<WorkoutDraft> workouts,
     String? experienceLevel,
+    bool isGenerated,
   });
 }
 
@@ -2262,6 +2315,7 @@ class _$TrainingPlanDraftCopyWithImpl<$Res, $Val extends TrainingPlanDraft>
     Object? name = null,
     Object? workouts = null,
     Object? experienceLevel = freezed,
+    Object? isGenerated = null,
   }) {
     return _then(
       _value.copyWith(
@@ -2277,6 +2331,10 @@ class _$TrainingPlanDraftCopyWithImpl<$Res, $Val extends TrainingPlanDraft>
                 ? _value.experienceLevel
                 : experienceLevel // ignore: cast_nullable_to_non_nullable
                       as String?,
+            isGenerated: null == isGenerated
+                ? _value.isGenerated
+                : isGenerated // ignore: cast_nullable_to_non_nullable
+                      as bool,
           )
           as $Val,
     );
@@ -2296,6 +2354,7 @@ abstract class _$$TrainingPlanDraftImplCopyWith<$Res>
     String name,
     List<WorkoutDraft> workouts,
     String? experienceLevel,
+    bool isGenerated,
   });
 }
 
@@ -2316,6 +2375,7 @@ class __$$TrainingPlanDraftImplCopyWithImpl<$Res>
     Object? name = null,
     Object? workouts = null,
     Object? experienceLevel = freezed,
+    Object? isGenerated = null,
   }) {
     return _then(
       _$TrainingPlanDraftImpl(
@@ -2331,6 +2391,10 @@ class __$$TrainingPlanDraftImplCopyWithImpl<$Res>
             ? _value.experienceLevel
             : experienceLevel // ignore: cast_nullable_to_non_nullable
                   as String?,
+        isGenerated: null == isGenerated
+            ? _value.isGenerated
+            : isGenerated // ignore: cast_nullable_to_non_nullable
+                  as bool,
       ),
     );
   }
@@ -2343,6 +2407,7 @@ class _$TrainingPlanDraftImpl implements _TrainingPlanDraft {
     required this.name,
     required final List<WorkoutDraft> workouts,
     this.experienceLevel,
+    this.isGenerated = false,
   }) : _workouts = workouts;
 
   @override
@@ -2357,10 +2422,13 @@ class _$TrainingPlanDraftImpl implements _TrainingPlanDraft {
 
   @override
   final String? experienceLevel;
+  @override
+  @JsonKey()
+  final bool isGenerated;
 
   @override
   String toString() {
-    return 'TrainingPlanDraft(name: $name, workouts: $workouts, experienceLevel: $experienceLevel)';
+    return 'TrainingPlanDraft(name: $name, workouts: $workouts, experienceLevel: $experienceLevel, isGenerated: $isGenerated)';
   }
 
   @override
@@ -2371,7 +2439,9 @@ class _$TrainingPlanDraftImpl implements _TrainingPlanDraft {
             (identical(other.name, name) || other.name == name) &&
             const DeepCollectionEquality().equals(other._workouts, _workouts) &&
             (identical(other.experienceLevel, experienceLevel) ||
-                other.experienceLevel == experienceLevel));
+                other.experienceLevel == experienceLevel) &&
+            (identical(other.isGenerated, isGenerated) ||
+                other.isGenerated == isGenerated));
   }
 
   @override
@@ -2380,6 +2450,7 @@ class _$TrainingPlanDraftImpl implements _TrainingPlanDraft {
     name,
     const DeepCollectionEquality().hash(_workouts),
     experienceLevel,
+    isGenerated,
   );
 
   /// Create a copy of TrainingPlanDraft
@@ -2399,6 +2470,7 @@ abstract class _TrainingPlanDraft implements TrainingPlanDraft {
     required final String name,
     required final List<WorkoutDraft> workouts,
     final String? experienceLevel,
+    final bool isGenerated,
   }) = _$TrainingPlanDraftImpl;
 
   @override
@@ -2407,6 +2479,8 @@ abstract class _TrainingPlanDraft implements TrainingPlanDraft {
   List<WorkoutDraft> get workouts;
   @override
   String? get experienceLevel;
+  @override
+  bool get isGenerated;
 
   /// Create a copy of TrainingPlanDraft
   /// with the given fields replaced by the non-null parameter values.

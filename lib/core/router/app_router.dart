@@ -13,6 +13,8 @@ import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/home/presentation/screens/plan_detail_screen.dart';
 import '../../features/generator/presentation/screens/generator_screen.dart';
+import '../../features/generator/presentation/screens/generated_plan_screen.dart';
+import '../../features/generator/domain/generated_plan.dart';
 import '../../features/stats/presentation/screens/stats_screen.dart';
 import '../../features/account/presentation/screens/account_screen.dart';
 import '../../features/account/presentation/screens/edit_profile_screen.dart';
@@ -79,6 +81,15 @@ GoRouter appRouter(AppRouterRef ref) {
             path: '/generate',
             pageBuilder: (context, state) =>
                 const NoTransitionPage(child: GeneratorScreen()),
+          ),
+          GoRoute(
+            path: '/generate/review',
+            builder: (context, state) {
+              final plan = state.extra;
+              return plan is GeneratedPlan
+                  ? GeneratedPlanScreen(initialPlan: plan)
+                  : const GeneratorScreen();
+            },
           ),
           GoRoute(
             path: '/stats',
