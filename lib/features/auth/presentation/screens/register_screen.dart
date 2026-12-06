@@ -124,12 +124,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   onExperienceLevelChanged: (value) =>
                       setState(() => _experienceLevel = value),
                   weightKg: _weightKg,
-                  onWeightChanged: (value) => setState(
-                    () => _weightKg = (value * 10).round() / 10,
-                  ),
+                  onWeightChanged: (value) =>
+                      setState(() => _weightKg = (value * 10).round() / 10),
                   heightCm: _heightCm,
-                  onHeightChanged: (value) =>
-                      setState(() => _heightCm = value),
+                  onHeightChanged: (value) => setState(() => _heightCm = value),
                   birthYear: _birthYear,
                   onBirthYearChanged: (value) =>
                       setState(() => _birthYear = value),

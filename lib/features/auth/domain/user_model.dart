@@ -12,17 +12,17 @@ double _doubleFromJson(Object? v) =>
 class UserModel with _$UserModel {
   const UserModel._();
 
-const factory UserModel({
-  @JsonKey(fromJson: _idFromJson) required String id,
-  required String username,
-  required int birthYear,
-  required int heightCm,
-  @JsonKey(fromJson: _doubleFromJson) required double weightKg,
-  @Default('beginner') String experienceLevel,
-  @Default('') String goal,
-  @Default(<String>[]) List<String> availableEquipment,
-  @Default(<String>[]) List<String> injuries,
-}) = _UserModel;
+  const factory UserModel({
+    @JsonKey(fromJson: _idFromJson) required String id,
+    required String username,
+    required int birthYear,
+    required int heightCm,
+    @JsonKey(fromJson: _doubleFromJson) required double weightKg,
+    @Default('beginner') String experienceLevel,
+    @Default('') String goal,
+    @Default(<String>[]) List<String> availableEquipment,
+    @Default(<String>[]) List<String> injuries,
+  }) = _UserModel;
 
   String get initials =>
       username.substring(0, min(2, username.length)).toUpperCase();

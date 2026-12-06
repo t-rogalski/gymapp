@@ -16,11 +16,12 @@ class TrainingRepository {
       _getList('/api/plans/', TrainingPlanModel.fromJson);
 
   Future<ActivePlanProgressModel?> fetchActivePlanProgress() => _run(() async {
-    final response = await _dio.get<Map<String, dynamic>?>(
-      '/api/plans/active/',
-    );
+    // 204 / empty body means "no active plan"; never cast it to a map.
+    final response = await _dio.get<Object?>('/api/plans/active/');
     final data = response.data;
-    return data == null ? null : ActivePlanProgressModel.fromJson(data);
+    return data is Map<String, dynamic>
+        ? ActivePlanProgressModel.fromJson(data)
+        : null;
   });
 
   Future<List<ExerciseCatalogModel>> fetchExercises() =>

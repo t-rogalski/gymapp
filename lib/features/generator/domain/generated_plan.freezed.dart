@@ -472,6 +472,8 @@ mixin _$ExerciseSlot {
   int get order => throw _privateConstructorUsedError;
   @JsonKey(name: 'movement_pattern')
   String get movementPattern => throw _privateConstructorUsedError;
+  @JsonKey(unknownEnumValue: SlotRole.unknown)
+  SlotRole get role => throw _privateConstructorUsedError;
   @JsonKey(name: 'selected_exercise')
   ScoredExercise? get selectedExercise => throw _privateConstructorUsedError;
   List<ScoredExercise> get alternatives => throw _privateConstructorUsedError;
@@ -505,6 +507,7 @@ abstract class $ExerciseSlotCopyWith<$Res> {
   $Res call({
     int order,
     @JsonKey(name: 'movement_pattern') String movementPattern,
+    @JsonKey(unknownEnumValue: SlotRole.unknown) SlotRole role,
     @JsonKey(name: 'selected_exercise') ScoredExercise? selectedExercise,
     List<ScoredExercise> alternatives,
     ExercisePrescription prescription,
@@ -535,6 +538,7 @@ class _$ExerciseSlotCopyWithImpl<$Res, $Val extends ExerciseSlot>
   $Res call({
     Object? order = null,
     Object? movementPattern = null,
+    Object? role = null,
     Object? selectedExercise = freezed,
     Object? alternatives = null,
     Object? prescription = null,
@@ -551,6 +555,10 @@ class _$ExerciseSlotCopyWithImpl<$Res, $Val extends ExerciseSlot>
                 ? _value.movementPattern
                 : movementPattern // ignore: cast_nullable_to_non_nullable
                       as String,
+            role: null == role
+                ? _value.role
+                : role // ignore: cast_nullable_to_non_nullable
+                      as SlotRole,
             selectedExercise: freezed == selectedExercise
                 ? _value.selectedExercise
                 : selectedExercise // ignore: cast_nullable_to_non_nullable
@@ -645,6 +653,7 @@ abstract class _$$ExerciseSlotImplCopyWith<$Res>
   $Res call({
     int order,
     @JsonKey(name: 'movement_pattern') String movementPattern,
+    @JsonKey(unknownEnumValue: SlotRole.unknown) SlotRole role,
     @JsonKey(name: 'selected_exercise') ScoredExercise? selectedExercise,
     List<ScoredExercise> alternatives,
     ExercisePrescription prescription,
@@ -678,6 +687,7 @@ class __$$ExerciseSlotImplCopyWithImpl<$Res>
   $Res call({
     Object? order = null,
     Object? movementPattern = null,
+    Object? role = null,
     Object? selectedExercise = freezed,
     Object? alternatives = null,
     Object? prescription = null,
@@ -694,6 +704,10 @@ class __$$ExerciseSlotImplCopyWithImpl<$Res>
             ? _value.movementPattern
             : movementPattern // ignore: cast_nullable_to_non_nullable
                   as String,
+        role: null == role
+            ? _value.role
+            : role // ignore: cast_nullable_to_non_nullable
+                  as SlotRole,
         selectedExercise: freezed == selectedExercise
             ? _value.selectedExercise
             : selectedExercise // ignore: cast_nullable_to_non_nullable
@@ -725,6 +739,7 @@ class _$ExerciseSlotImpl extends _ExerciseSlot {
   const _$ExerciseSlotImpl({
     this.order = 0,
     @JsonKey(name: 'movement_pattern') required this.movementPattern,
+    @JsonKey(unknownEnumValue: SlotRole.unknown) this.role = SlotRole.unknown,
     @JsonKey(name: 'selected_exercise') this.selectedExercise,
     final List<ScoredExercise> alternatives = const [],
     required this.prescription,
@@ -742,6 +757,9 @@ class _$ExerciseSlotImpl extends _ExerciseSlot {
   @override
   @JsonKey(name: 'movement_pattern')
   final String movementPattern;
+  @override
+  @JsonKey(unknownEnumValue: SlotRole.unknown)
+  final SlotRole role;
   @override
   @JsonKey(name: 'selected_exercise')
   final ScoredExercise? selectedExercise;
@@ -767,7 +785,7 @@ class _$ExerciseSlotImpl extends _ExerciseSlot {
 
   @override
   String toString() {
-    return 'ExerciseSlot(order: $order, movementPattern: $movementPattern, selectedExercise: $selectedExercise, alternatives: $alternatives, prescription: $prescription, repPrescription: $repPrescription, timePrescription: $timePrescription)';
+    return 'ExerciseSlot(order: $order, movementPattern: $movementPattern, role: $role, selectedExercise: $selectedExercise, alternatives: $alternatives, prescription: $prescription, repPrescription: $repPrescription, timePrescription: $timePrescription)';
   }
 
   @override
@@ -778,6 +796,7 @@ class _$ExerciseSlotImpl extends _ExerciseSlot {
             (identical(other.order, order) || other.order == order) &&
             (identical(other.movementPattern, movementPattern) ||
                 other.movementPattern == movementPattern) &&
+            (identical(other.role, role) || other.role == role) &&
             (identical(other.selectedExercise, selectedExercise) ||
                 other.selectedExercise == selectedExercise) &&
             const DeepCollectionEquality().equals(
@@ -798,6 +817,7 @@ class _$ExerciseSlotImpl extends _ExerciseSlot {
     runtimeType,
     order,
     movementPattern,
+    role,
     selectedExercise,
     const DeepCollectionEquality().hash(_alternatives),
     prescription,
@@ -823,6 +843,7 @@ abstract class _ExerciseSlot extends ExerciseSlot {
   const factory _ExerciseSlot({
     final int order,
     @JsonKey(name: 'movement_pattern') required final String movementPattern,
+    @JsonKey(unknownEnumValue: SlotRole.unknown) final SlotRole role,
     @JsonKey(name: 'selected_exercise') final ScoredExercise? selectedExercise,
     final List<ScoredExercise> alternatives,
     required final ExercisePrescription prescription,
@@ -841,6 +862,9 @@ abstract class _ExerciseSlot extends ExerciseSlot {
   @override
   @JsonKey(name: 'movement_pattern')
   String get movementPattern;
+  @override
+  @JsonKey(unknownEnumValue: SlotRole.unknown)
+  SlotRole get role;
   @override
   @JsonKey(name: 'selected_exercise')
   ScoredExercise? get selectedExercise;

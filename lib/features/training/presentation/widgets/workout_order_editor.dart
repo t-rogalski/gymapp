@@ -36,32 +36,25 @@ class WorkoutOrderEditor extends StatelessWidget {
       onReorderItem: onReorder,
       itemBuilder: (context, index) {
         final workout = workouts[index];
-        return Row(
+        return WorkoutDetailCard(
           key: ValueKey('reorderable-workout-${workout.id}'),
-          children: [
-            Tooltip(
-              message: 'Zmień kolejność treningu',
-              child: ReorderableDragStartListener(
-                key: ValueKey('workout-drag-handle-${workout.id}'),
-                index: index,
-                child: const SizedBox(
-                  width: 40,
-                  height: 56,
-                  child: Icon(
-                    Icons.drag_indicator_rounded,
-                    color: AppColors.sageDark,
-                  ),
+          planId: planId,
+          workout: workout,
+          exercisesById: exercisesById,
+          dragHandle: Tooltip(
+            message: 'Zmień kolejność treningu',
+            child: ReorderableDragStartListener(
+              key: ValueKey('workout-drag-handle-${workout.id}'),
+              index: index,
+              child: const Padding(
+                padding: EdgeInsets.all(8),
+                child: Icon(
+                  Icons.drag_indicator_rounded,
+                  color: AppColors.textMuted,
                 ),
               ),
             ),
-            Expanded(
-              child: WorkoutDetailCard(
-                planId: planId,
-                workout: workout,
-                exercisesById: exercisesById,
-              ),
-            ),
-          ],
+          ),
         );
       },
     );

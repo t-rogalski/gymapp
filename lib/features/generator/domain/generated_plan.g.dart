@@ -42,6 +42,13 @@ _$ExerciseSlotImpl _$$ExerciseSlotImplFromJson(Map<String, dynamic> json) =>
     _$ExerciseSlotImpl(
       order: (json['order'] as num?)?.toInt() ?? 0,
       movementPattern: json['movement_pattern'] as String,
+      role:
+          $enumDecodeNullable(
+            _$SlotRoleEnumMap,
+            json['role'],
+            unknownValue: SlotRole.unknown,
+          ) ??
+          SlotRole.unknown,
       selectedExercise: json['selected_exercise'] == null
           ? null
           : ScoredExercise.fromJson(
@@ -71,12 +78,20 @@ Map<String, dynamic> _$$ExerciseSlotImplToJson(_$ExerciseSlotImpl instance) =>
     <String, dynamic>{
       'order': instance.order,
       'movement_pattern': instance.movementPattern,
+      'role': _$SlotRoleEnumMap[instance.role]!,
       'selected_exercise': instance.selectedExercise,
       'alternatives': instance.alternatives,
       'prescription': instance.prescription,
       'rep_prescription': instance.repPrescription,
       'time_prescription': instance.timePrescription,
     };
+
+const _$SlotRoleEnumMap = {
+  SlotRole.primary: 'primary',
+  SlotRole.secondary: 'secondary',
+  SlotRole.accessory: 'accessory',
+  SlotRole.unknown: 'unknown',
+};
 
 _$TrainingDayImpl _$$TrainingDayImplFromJson(Map<String, dynamic> json) =>
     _$TrainingDayImpl(

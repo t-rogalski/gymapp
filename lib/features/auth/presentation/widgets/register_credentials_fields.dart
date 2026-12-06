@@ -123,7 +123,8 @@ class _RegisterCredentialsFieldsState extends State<RegisterCredentialsFields> {
                     ? Icons.visibility_off_outlined
                     : Icons.visibility_outlined,
               ),
-              onPressed: () => setState(() => _obscureConfirm = !_obscureConfirm),
+              onPressed: () =>
+                  setState(() => _obscureConfirm = !_obscureConfirm),
             ),
           ),
         ),

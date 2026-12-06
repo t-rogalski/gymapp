@@ -1139,6 +1139,10 @@ mixin _$ExerciseCatalogModel {
   ExerciseLoadingScheme get loadingScheme => throw _privateConstructorUsedError;
   String get equipment => throw _privateConstructorUsedError;
 
+  /// Bodyweight exercise prescribed by RIR only, without a rep range.
+  @JsonKey(name: 'rir_only')
+  bool get rirOnly => throw _privateConstructorUsedError;
+
   /// Muscle -> share of a set (1.0 prime mover, 0.5 synergist, 0.25 minor).
   @JsonKey(name: 'muscle_weights')
   Map<String, double> get muscleWeights => throw _privateConstructorUsedError;
@@ -1166,6 +1170,7 @@ abstract class $ExerciseCatalogModelCopyWith<$Res> {
     @JsonKey(name: 'movement_pattern') String movementPattern,
     @JsonKey(name: 'loading_scheme') ExerciseLoadingScheme loadingScheme,
     String equipment,
+    @JsonKey(name: 'rir_only') bool rirOnly,
     @JsonKey(name: 'muscle_weights') Map<String, double> muscleWeights,
   });
 }
@@ -1193,6 +1198,7 @@ class _$ExerciseCatalogModelCopyWithImpl<
     Object? movementPattern = null,
     Object? loadingScheme = null,
     Object? equipment = null,
+    Object? rirOnly = null,
     Object? muscleWeights = null,
   }) {
     return _then(
@@ -1217,6 +1223,10 @@ class _$ExerciseCatalogModelCopyWithImpl<
                 ? _value.equipment
                 : equipment // ignore: cast_nullable_to_non_nullable
                       as String,
+            rirOnly: null == rirOnly
+                ? _value.rirOnly
+                : rirOnly // ignore: cast_nullable_to_non_nullable
+                      as bool,
             muscleWeights: null == muscleWeights
                 ? _value.muscleWeights
                 : muscleWeights // ignore: cast_nullable_to_non_nullable
@@ -1242,6 +1252,7 @@ abstract class _$$ExerciseCatalogModelImplCopyWith<$Res>
     @JsonKey(name: 'movement_pattern') String movementPattern,
     @JsonKey(name: 'loading_scheme') ExerciseLoadingScheme loadingScheme,
     String equipment,
+    @JsonKey(name: 'rir_only') bool rirOnly,
     @JsonKey(name: 'muscle_weights') Map<String, double> muscleWeights,
   });
 }
@@ -1265,6 +1276,7 @@ class __$$ExerciseCatalogModelImplCopyWithImpl<$Res>
     Object? movementPattern = null,
     Object? loadingScheme = null,
     Object? equipment = null,
+    Object? rirOnly = null,
     Object? muscleWeights = null,
   }) {
     return _then(
@@ -1289,6 +1301,10 @@ class __$$ExerciseCatalogModelImplCopyWithImpl<$Res>
             ? _value.equipment
             : equipment // ignore: cast_nullable_to_non_nullable
                   as String,
+        rirOnly: null == rirOnly
+            ? _value.rirOnly
+            : rirOnly // ignore: cast_nullable_to_non_nullable
+                  as bool,
         muscleWeights: null == muscleWeights
             ? _value._muscleWeights
             : muscleWeights // ignore: cast_nullable_to_non_nullable
@@ -1308,6 +1324,7 @@ class _$ExerciseCatalogModelImpl extends _ExerciseCatalogModel {
     @JsonKey(name: 'loading_scheme')
     this.loadingScheme = ExerciseLoadingScheme.weight,
     this.equipment = '',
+    @JsonKey(name: 'rir_only') this.rirOnly = false,
     @JsonKey(name: 'muscle_weights')
     final Map<String, double> muscleWeights = const {},
   }) : _muscleWeights = muscleWeights,
@@ -1330,6 +1347,11 @@ class _$ExerciseCatalogModelImpl extends _ExerciseCatalogModel {
   @JsonKey()
   final String equipment;
 
+  /// Bodyweight exercise prescribed by RIR only, without a rep range.
+  @override
+  @JsonKey(name: 'rir_only')
+  final bool rirOnly;
+
   /// Muscle -> share of a set (1.0 prime mover, 0.5 synergist, 0.25 minor).
   final Map<String, double> _muscleWeights;
 
@@ -1344,7 +1366,7 @@ class _$ExerciseCatalogModelImpl extends _ExerciseCatalogModel {
 
   @override
   String toString() {
-    return 'ExerciseCatalogModel(id: $id, name: $name, movementPattern: $movementPattern, loadingScheme: $loadingScheme, equipment: $equipment, muscleWeights: $muscleWeights)';
+    return 'ExerciseCatalogModel(id: $id, name: $name, movementPattern: $movementPattern, loadingScheme: $loadingScheme, equipment: $equipment, rirOnly: $rirOnly, muscleWeights: $muscleWeights)';
   }
 
   @override
@@ -1360,6 +1382,7 @@ class _$ExerciseCatalogModelImpl extends _ExerciseCatalogModel {
                 other.loadingScheme == loadingScheme) &&
             (identical(other.equipment, equipment) ||
                 other.equipment == equipment) &&
+            (identical(other.rirOnly, rirOnly) || other.rirOnly == rirOnly) &&
             const DeepCollectionEquality().equals(
               other._muscleWeights,
               _muscleWeights,
@@ -1375,6 +1398,7 @@ class _$ExerciseCatalogModelImpl extends _ExerciseCatalogModel {
     movementPattern,
     loadingScheme,
     equipment,
+    rirOnly,
     const DeepCollectionEquality().hash(_muscleWeights),
   );
 
@@ -1403,6 +1427,7 @@ abstract class _ExerciseCatalogModel extends ExerciseCatalogModel {
     @JsonKey(name: 'movement_pattern') final String movementPattern,
     @JsonKey(name: 'loading_scheme') final ExerciseLoadingScheme loadingScheme,
     final String equipment,
+    @JsonKey(name: 'rir_only') final bool rirOnly,
     @JsonKey(name: 'muscle_weights') final Map<String, double> muscleWeights,
   }) = _$ExerciseCatalogModelImpl;
   const _ExerciseCatalogModel._() : super._();
@@ -1422,6 +1447,11 @@ abstract class _ExerciseCatalogModel extends ExerciseCatalogModel {
   ExerciseLoadingScheme get loadingScheme;
   @override
   String get equipment;
+
+  /// Bodyweight exercise prescribed by RIR only, without a rep range.
+  @override
+  @JsonKey(name: 'rir_only')
+  bool get rirOnly;
 
   /// Muscle -> share of a set (1.0 prime mover, 0.5 synergist, 0.25 minor).
   @override
@@ -1450,10 +1480,14 @@ mixin _$WorkoutExerciseModel {
   int get position => throw _privateConstructorUsedError;
   @JsonKey(name: 'target_sets')
   int get targetSets => throw _privateConstructorUsedError;
+
+  /// Null for RIR-only exercises.
   @JsonKey(name: 'rep_min')
-  int get repMin => throw _privateConstructorUsedError;
+  int? get repMin => throw _privateConstructorUsedError;
   @JsonKey(name: 'rep_max')
-  int get repMax => throw _privateConstructorUsedError;
+  int? get repMax => throw _privateConstructorUsedError;
+  @JsonKey(name: 'rir_only')
+  bool get rirOnly => throw _privateConstructorUsedError;
   @JsonKey(name: 'target_rir')
   int? get targetRir => throw _privateConstructorUsedError;
   @JsonKey(name: 'rest_seconds')
@@ -1482,8 +1516,9 @@ abstract class $WorkoutExerciseModelCopyWith<$Res> {
     @JsonKey(name: 'loading_scheme') ExerciseLoadingScheme loadingScheme,
     int position,
     @JsonKey(name: 'target_sets') int targetSets,
-    @JsonKey(name: 'rep_min') int repMin,
-    @JsonKey(name: 'rep_max') int repMax,
+    @JsonKey(name: 'rep_min') int? repMin,
+    @JsonKey(name: 'rep_max') int? repMax,
+    @JsonKey(name: 'rir_only') bool rirOnly,
     @JsonKey(name: 'target_rir') int? targetRir,
     @JsonKey(name: 'rest_seconds') int restSeconds,
   });
@@ -1512,8 +1547,9 @@ class _$WorkoutExerciseModelCopyWithImpl<
     Object? loadingScheme = null,
     Object? position = null,
     Object? targetSets = null,
-    Object? repMin = null,
-    Object? repMax = null,
+    Object? repMin = freezed,
+    Object? repMax = freezed,
+    Object? rirOnly = null,
     Object? targetRir = freezed,
     Object? restSeconds = null,
   }) {
@@ -1539,14 +1575,18 @@ class _$WorkoutExerciseModelCopyWithImpl<
                 ? _value.targetSets
                 : targetSets // ignore: cast_nullable_to_non_nullable
                       as int,
-            repMin: null == repMin
+            repMin: freezed == repMin
                 ? _value.repMin
                 : repMin // ignore: cast_nullable_to_non_nullable
-                      as int,
-            repMax: null == repMax
+                      as int?,
+            repMax: freezed == repMax
                 ? _value.repMax
                 : repMax // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as int?,
+            rirOnly: null == rirOnly
+                ? _value.rirOnly
+                : rirOnly // ignore: cast_nullable_to_non_nullable
+                      as bool,
             targetRir: freezed == targetRir
                 ? _value.targetRir
                 : targetRir // ignore: cast_nullable_to_non_nullable
@@ -1576,8 +1616,9 @@ abstract class _$$WorkoutExerciseModelImplCopyWith<$Res>
     @JsonKey(name: 'loading_scheme') ExerciseLoadingScheme loadingScheme,
     int position,
     @JsonKey(name: 'target_sets') int targetSets,
-    @JsonKey(name: 'rep_min') int repMin,
-    @JsonKey(name: 'rep_max') int repMax,
+    @JsonKey(name: 'rep_min') int? repMin,
+    @JsonKey(name: 'rep_max') int? repMax,
+    @JsonKey(name: 'rir_only') bool rirOnly,
     @JsonKey(name: 'target_rir') int? targetRir,
     @JsonKey(name: 'rest_seconds') int restSeconds,
   });
@@ -1602,8 +1643,9 @@ class __$$WorkoutExerciseModelImplCopyWithImpl<$Res>
     Object? loadingScheme = null,
     Object? position = null,
     Object? targetSets = null,
-    Object? repMin = null,
-    Object? repMax = null,
+    Object? repMin = freezed,
+    Object? repMax = freezed,
+    Object? rirOnly = null,
     Object? targetRir = freezed,
     Object? restSeconds = null,
   }) {
@@ -1629,14 +1671,18 @@ class __$$WorkoutExerciseModelImplCopyWithImpl<$Res>
             ? _value.targetSets
             : targetSets // ignore: cast_nullable_to_non_nullable
                   as int,
-        repMin: null == repMin
+        repMin: freezed == repMin
             ? _value.repMin
             : repMin // ignore: cast_nullable_to_non_nullable
-                  as int,
-        repMax: null == repMax
+                  as int?,
+        repMax: freezed == repMax
             ? _value.repMax
             : repMax // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as int?,
+        rirOnly: null == rirOnly
+            ? _value.rirOnly
+            : rirOnly // ignore: cast_nullable_to_non_nullable
+                  as bool,
         targetRir: freezed == targetRir
             ? _value.targetRir
             : targetRir // ignore: cast_nullable_to_non_nullable
@@ -1659,8 +1705,9 @@ class _$WorkoutExerciseModelImpl implements _WorkoutExerciseModel {
     @JsonKey(name: 'loading_scheme') required this.loadingScheme,
     required this.position,
     @JsonKey(name: 'target_sets') required this.targetSets,
-    @JsonKey(name: 'rep_min') required this.repMin,
-    @JsonKey(name: 'rep_max') required this.repMax,
+    @JsonKey(name: 'rep_min') this.repMin,
+    @JsonKey(name: 'rep_max') this.repMax,
+    @JsonKey(name: 'rir_only') this.rirOnly = false,
     @JsonKey(name: 'target_rir') this.targetRir,
     @JsonKey(name: 'rest_seconds') required this.restSeconds,
   });
@@ -1681,12 +1728,17 @@ class _$WorkoutExerciseModelImpl implements _WorkoutExerciseModel {
   @override
   @JsonKey(name: 'target_sets')
   final int targetSets;
+
+  /// Null for RIR-only exercises.
   @override
   @JsonKey(name: 'rep_min')
-  final int repMin;
+  final int? repMin;
   @override
   @JsonKey(name: 'rep_max')
-  final int repMax;
+  final int? repMax;
+  @override
+  @JsonKey(name: 'rir_only')
+  final bool rirOnly;
   @override
   @JsonKey(name: 'target_rir')
   final int? targetRir;
@@ -1696,7 +1748,7 @@ class _$WorkoutExerciseModelImpl implements _WorkoutExerciseModel {
 
   @override
   String toString() {
-    return 'WorkoutExerciseModel(id: $id, exerciseId: $exerciseId, loadingScheme: $loadingScheme, position: $position, targetSets: $targetSets, repMin: $repMin, repMax: $repMax, targetRir: $targetRir, restSeconds: $restSeconds)';
+    return 'WorkoutExerciseModel(id: $id, exerciseId: $exerciseId, loadingScheme: $loadingScheme, position: $position, targetSets: $targetSets, repMin: $repMin, repMax: $repMax, rirOnly: $rirOnly, targetRir: $targetRir, restSeconds: $restSeconds)';
   }
 
   @override
@@ -1715,6 +1767,7 @@ class _$WorkoutExerciseModelImpl implements _WorkoutExerciseModel {
                 other.targetSets == targetSets) &&
             (identical(other.repMin, repMin) || other.repMin == repMin) &&
             (identical(other.repMax, repMax) || other.repMax == repMax) &&
+            (identical(other.rirOnly, rirOnly) || other.rirOnly == rirOnly) &&
             (identical(other.targetRir, targetRir) ||
                 other.targetRir == targetRir) &&
             (identical(other.restSeconds, restSeconds) ||
@@ -1732,6 +1785,7 @@ class _$WorkoutExerciseModelImpl implements _WorkoutExerciseModel {
     targetSets,
     repMin,
     repMax,
+    rirOnly,
     targetRir,
     restSeconds,
   );
@@ -1762,8 +1816,9 @@ abstract class _WorkoutExerciseModel implements WorkoutExerciseModel {
     required final ExerciseLoadingScheme loadingScheme,
     required final int position,
     @JsonKey(name: 'target_sets') required final int targetSets,
-    @JsonKey(name: 'rep_min') required final int repMin,
-    @JsonKey(name: 'rep_max') required final int repMax,
+    @JsonKey(name: 'rep_min') final int? repMin,
+    @JsonKey(name: 'rep_max') final int? repMax,
+    @JsonKey(name: 'rir_only') final bool rirOnly,
     @JsonKey(name: 'target_rir') final int? targetRir,
     @JsonKey(name: 'rest_seconds') required final int restSeconds,
   }) = _$WorkoutExerciseModelImpl;
@@ -1784,12 +1839,17 @@ abstract class _WorkoutExerciseModel implements WorkoutExerciseModel {
   @override
   @JsonKey(name: 'target_sets')
   int get targetSets;
+
+  /// Null for RIR-only exercises.
   @override
   @JsonKey(name: 'rep_min')
-  int get repMin;
+  int? get repMin;
   @override
   @JsonKey(name: 'rep_max')
-  int get repMax;
+  int? get repMax;
+  @override
+  @JsonKey(name: 'rir_only')
+  bool get rirOnly;
   @override
   @JsonKey(name: 'target_rir')
   int? get targetRir;
@@ -1810,8 +1870,10 @@ mixin _$WorkoutExerciseDraft {
   int? get id => throw _privateConstructorUsedError;
   int get exerciseId => throw _privateConstructorUsedError;
   int get targetSets => throw _privateConstructorUsedError;
-  int get repMin => throw _privateConstructorUsedError;
-  int get repMax => throw _privateConstructorUsedError;
+
+  /// Null for RIR-only exercises.
+  int? get repMin => throw _privateConstructorUsedError;
+  int? get repMax => throw _privateConstructorUsedError;
   int? get targetRir => throw _privateConstructorUsedError;
   int get restSeconds => throw _privateConstructorUsedError;
 
@@ -1833,8 +1895,8 @@ abstract class $WorkoutExerciseDraftCopyWith<$Res> {
     int? id,
     int exerciseId,
     int targetSets,
-    int repMin,
-    int repMax,
+    int? repMin,
+    int? repMax,
     int? targetRir,
     int restSeconds,
   });
@@ -1861,8 +1923,8 @@ class _$WorkoutExerciseDraftCopyWithImpl<
     Object? id = freezed,
     Object? exerciseId = null,
     Object? targetSets = null,
-    Object? repMin = null,
-    Object? repMax = null,
+    Object? repMin = freezed,
+    Object? repMax = freezed,
     Object? targetRir = freezed,
     Object? restSeconds = null,
   }) {
@@ -1880,14 +1942,14 @@ class _$WorkoutExerciseDraftCopyWithImpl<
                 ? _value.targetSets
                 : targetSets // ignore: cast_nullable_to_non_nullable
                       as int,
-            repMin: null == repMin
+            repMin: freezed == repMin
                 ? _value.repMin
                 : repMin // ignore: cast_nullable_to_non_nullable
-                      as int,
-            repMax: null == repMax
+                      as int?,
+            repMax: freezed == repMax
                 ? _value.repMax
                 : repMax // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as int?,
             targetRir: freezed == targetRir
                 ? _value.targetRir
                 : targetRir // ignore: cast_nullable_to_non_nullable
@@ -1915,8 +1977,8 @@ abstract class _$$WorkoutExerciseDraftImplCopyWith<$Res>
     int? id,
     int exerciseId,
     int targetSets,
-    int repMin,
-    int repMax,
+    int? repMin,
+    int? repMax,
     int? targetRir,
     int restSeconds,
   });
@@ -1939,8 +2001,8 @@ class __$$WorkoutExerciseDraftImplCopyWithImpl<$Res>
     Object? id = freezed,
     Object? exerciseId = null,
     Object? targetSets = null,
-    Object? repMin = null,
-    Object? repMax = null,
+    Object? repMin = freezed,
+    Object? repMax = freezed,
     Object? targetRir = freezed,
     Object? restSeconds = null,
   }) {
@@ -1958,14 +2020,14 @@ class __$$WorkoutExerciseDraftImplCopyWithImpl<$Res>
             ? _value.targetSets
             : targetSets // ignore: cast_nullable_to_non_nullable
                   as int,
-        repMin: null == repMin
+        repMin: freezed == repMin
             ? _value.repMin
             : repMin // ignore: cast_nullable_to_non_nullable
-                  as int,
-        repMax: null == repMax
+                  as int?,
+        repMax: freezed == repMax
             ? _value.repMax
             : repMax // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as int?,
         targetRir: freezed == targetRir
             ? _value.targetRir
             : targetRir // ignore: cast_nullable_to_non_nullable
@@ -1986,8 +2048,8 @@ class _$WorkoutExerciseDraftImpl implements _WorkoutExerciseDraft {
     this.id,
     required this.exerciseId,
     required this.targetSets,
-    required this.repMin,
-    required this.repMax,
+    this.repMin,
+    this.repMax,
     this.targetRir,
     required this.restSeconds,
   });
@@ -1998,10 +2060,12 @@ class _$WorkoutExerciseDraftImpl implements _WorkoutExerciseDraft {
   final int exerciseId;
   @override
   final int targetSets;
+
+  /// Null for RIR-only exercises.
   @override
-  final int repMin;
+  final int? repMin;
   @override
-  final int repMax;
+  final int? repMax;
   @override
   final int? targetRir;
   @override
@@ -2060,8 +2124,8 @@ abstract class _WorkoutExerciseDraft implements WorkoutExerciseDraft {
     final int? id,
     required final int exerciseId,
     required final int targetSets,
-    required final int repMin,
-    required final int repMax,
+    final int? repMin,
+    final int? repMax,
     final int? targetRir,
     required final int restSeconds,
   }) = _$WorkoutExerciseDraftImpl;
@@ -2072,10 +2136,12 @@ abstract class _WorkoutExerciseDraft implements WorkoutExerciseDraft {
   int get exerciseId;
   @override
   int get targetSets;
+
+  /// Null for RIR-only exercises.
   @override
-  int get repMin;
+  int? get repMin;
   @override
-  int get repMax;
+  int? get repMax;
   @override
   int? get targetRir;
   @override

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../data/training_repository.dart';
@@ -40,14 +42,27 @@ Future<List<WorkoutDraft>> editablePlanWorkouts(
   int planId,
 ) => ref.watch(trainingPlanEditorRepositoryProvider).fetchWorkouts(planId);
 
+/// How long a workout's exercises stay cached once nothing watches them.
+/// The plan screen builds workout cards lazily, so without this every
+/// scroll back to a card refetched its exercises.
+const workoutExercisesCacheTime = Duration(minutes: 5);
+
 @riverpod
 Future<List<WorkoutExerciseModel>> workoutExercises(
   WorkoutExercisesRef ref,
   int planId,
   int workoutId,
-) => ref
-    .watch(trainingRepositoryProvider)
-    .fetchWorkoutExercises(planId, workoutId);
+) {
+  final link = ref.keepAlive();
+  Timer? timer;
+  ref
+    ..onCancel(() => timer = Timer(workoutExercisesCacheTime, link.close))
+    ..onResume(() => timer?.cancel())
+    ..onDispose(() => timer?.cancel());
+  return ref
+      .watch(trainingRepositoryProvider)
+      .fetchWorkoutExercises(planId, workoutId);
+}
 
 @riverpod
 Future<List<WorkoutExerciseModel>> prescribedWorkoutExercises(

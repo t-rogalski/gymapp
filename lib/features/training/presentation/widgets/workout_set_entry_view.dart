@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../domain/training_models.dart';
+import '../../domain/rep_target.dart';
 import 'workout_exercise_progress_list.dart';
 
 class WorkoutSetEntryView extends StatelessWidget {
@@ -115,8 +116,13 @@ class WorkoutSetEntryView extends StatelessWidget {
           : '${prescription.repMin}–${prescription.repMax} s';
       return '${prescription.targetSets} serie · $duration';
     }
-    return '${prescription.targetSets} serie · '
-        '${prescription.repMin}–${prescription.repMax} powtórzeń';
+    final target = repTargetLabel(
+      repMin: prescription.repMin,
+      repMax: prescription.repMax,
+      rir: prescription.targetRir,
+      unit: 'powtórzeń',
+    );
+    return '${prescription.targetSets} serie · $target';
   }
 
   Widget _inputFields() => switch (prescription.loadingScheme) {

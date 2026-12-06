@@ -86,14 +86,16 @@ class _ActiveWorkoutButtonState extends ConsumerState<ActiveWorkoutButton>
                           color: AppColors.sageDark,
                         ),
                         const SizedBox(width: 4),
-                        Text(
-                          progress.planName,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: AppColors.sageDark,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
+                        Flexible(
+                          child: Text(
+                            progress.planName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: AppColors.sageDark,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                       ],

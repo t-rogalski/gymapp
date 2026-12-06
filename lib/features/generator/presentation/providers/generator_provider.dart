@@ -22,7 +22,8 @@ class GeneratorNotifier extends _$GeneratorNotifier {
       'kettlebell',
       'pull_up_bar',
     };
-    final equipment = user?.availableEquipment
+    final equipment =
+        user?.availableEquipment
             .where(supportedEquipment.contains)
             .toSet()
             .toList() ??

@@ -2,8 +2,10 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../training/domain/training_models.dart';
 import 'schedule_day.dart';
+import 'slot_role.dart';
 
 export 'schedule_day.dart';
+export 'slot_role.dart';
 
 part 'generated_plan.freezed.dart';
 part 'generated_plan.g.dart';
@@ -40,6 +42,9 @@ class ExerciseSlot with _$ExerciseSlot {
   const factory ExerciseSlot({
     @Default(0) int order,
     @JsonKey(name: 'movement_pattern') required String movementPattern,
+    @JsonKey(unknownEnumValue: SlotRole.unknown)
+    @Default(SlotRole.unknown)
+    SlotRole role,
     @JsonKey(name: 'selected_exercise') ScoredExercise? selectedExercise,
     @Default([]) List<ScoredExercise> alternatives,
     required ExercisePrescription prescription,
@@ -51,6 +56,9 @@ class ExerciseSlot with _$ExerciseSlot {
 
   factory ExerciseSlot.fromJson(Map<String, dynamic> json) =>
       _$ExerciseSlotFromJson(json);
+
+  /// Selected exercise is prescribed by RIR only (no rep range).
+  bool get isRirOnly => selectedExercise?.exercise.rirOnly ?? false;
 
   ExerciseSlot select(ScoredExercise recommendation) {
     final previous = selectedExercise;
@@ -136,8 +144,8 @@ class GeneratedPlan with _$GeneratedPlan {
                     (slot) => WorkoutExerciseDraft(
                       exerciseId: slot.selectedExercise!.exercise.id,
                       targetSets: slot.prescription.sets,
-                      repMin: slot.prescription.repsMin,
-                      repMax: slot.prescription.repsMax,
+                      repMin: slot.isRirOnly ? null : slot.prescription.repsMin,
+                      repMax: slot.isRirOnly ? null : slot.prescription.repsMax,
                       targetRir: slot.prescription.rir,
                       restSeconds: slot.prescription.restSeconds,
                     ),

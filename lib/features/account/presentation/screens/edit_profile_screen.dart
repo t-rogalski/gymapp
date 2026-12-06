@@ -14,9 +14,7 @@ class EditProfileScreen extends ConsumerWidget {
     final user = authState.valueOrNull;
 
     if (authState.isLoading) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     if (authState.hasError) {
       return Scaffold(
@@ -27,9 +25,7 @@ class EditProfileScreen extends ConsumerWidget {
       );
     }
     if (user == null) {
-      return const Scaffold(
-        body: Center(child: Text('Brak danych profilu.')),
-      );
+      return const Scaffold(body: Center(child: Text('Brak danych profilu.')));
     }
 
     return Scaffold(

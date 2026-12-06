@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../domain/training_models.dart';
 import '../providers/training_provider.dart';
 import '../../../volume/presentation/widgets/volume_section.dart';
+import 'plan_form_section.dart';
+import 'plan_overview_header.dart';
 import 'plan_week_strip.dart';
 import 'workout_order_editor.dart';
 
@@ -46,25 +47,31 @@ class TrainingPlanWorkoutList extends ConsumerWidget {
           header: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                '${plan.daysPerWeek} dni w tygodniu',
-                style: const TextStyle(color: AppColors.textSecondary),
-              ),
+              PlanOverviewHeader(plan: plan),
               if (plan.recommendedSchedule case final schedule?) ...[
-                const SizedBox(height: 12),
-                PlanWeekStrip(schedule: schedule),
+                const SizedBox(height: 14),
+                Card(
+                  margin: EdgeInsets.zero,
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: PlanWeekStrip(schedule: schedule),
+                  ),
+                ),
               ],
-              const SizedBox(height: 16),
-              Text(
-                'Przytrzymaj uchwyt po lewej stronie, aby zmienić kolejność.',
-                style: Theme.of(
-                  context,
-                ).textTheme.bodySmall?.copyWith(color: AppColors.textSecondary),
+              const SizedBox(height: 24),
+              const PlanFormSectionHeader(
+                title: 'Treningi',
+                subtitle:
+                    'Dotknij, aby zobaczyć ćwiczenia. Przytrzymaj ⠿, '
+                    'aby zmienić kolejność.',
               ),
             ],
           ),
           onReorder: isSavingOrder ? (_, _) {} : onReorder,
-          footer: VolumeSection(planId: planId),
+          footer: Padding(
+            padding: const EdgeInsets.only(top: 12),
+            child: VolumeSection(planId: planId),
+          ),
         ),
       ),
     );

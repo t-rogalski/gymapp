@@ -12,9 +12,11 @@ class AuthNotifier extends _$AuthNotifier {
 
   Future<void> login(String username, String password) async {
     state = const AsyncLoading();
-    state = await AsyncValue.guard(() => ref
-        .read(authRepositoryProvider)
-        .login(username: username, password: password));
+    state = await AsyncValue.guard(
+      () => ref
+          .read(authRepositoryProvider)
+          .login(username: username, password: password),
+    );
   }
 
   Future<void> register({
@@ -28,16 +30,20 @@ class AuthNotifier extends _$AuthNotifier {
     required List<String> availableEquipment,
   }) async {
     state = const AsyncLoading();
-    state = await AsyncValue.guard(() => ref.read(authRepositoryProvider).register(
-          username: username,
-          password: password,
-          birthYear: birthYear,
-          heightCm: heightCm,
-          weightKg: weightKg,
-          experienceLevel: experienceLevel,
-          goal: goal,
-          availableEquipment: availableEquipment,
-        ));
+    state = await AsyncValue.guard(
+      () => ref
+          .read(authRepositoryProvider)
+          .register(
+            username: username,
+            password: password,
+            birthYear: birthYear,
+            heightCm: heightCm,
+            weightKg: weightKg,
+            experienceLevel: experienceLevel,
+            goal: goal,
+            availableEquipment: availableEquipment,
+          ),
+    );
   }
 
   Future<void> updateProfile({
@@ -48,7 +54,9 @@ class AuthNotifier extends _$AuthNotifier {
     required String goal,
     required List<String> availableEquipment,
   }) async {
-    final user = await ref.read(authRepositoryProvider).updateProfile(
+    final user = await ref
+        .read(authRepositoryProvider)
+        .updateProfile(
           birthYear: birthYear,
           heightCm: heightCm,
           weightKg: weightKg,

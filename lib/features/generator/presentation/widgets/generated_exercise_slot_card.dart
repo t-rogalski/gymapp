@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../training/domain/rep_target.dart';
 import '../../domain/generated_plan.dart';
 import '../movement_pattern_labels.dart';
 import 'score_badge.dart';
+import 'slot_role_badge.dart';
 import 'slot_alternative_tile.dart';
 
 /// One generated slot: pattern, selected exercise, score and swap options.
@@ -57,9 +59,19 @@ class _GeneratedExerciseSlotCardState extends State<GeneratedExerciseSlotCard> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      movementPatternLabel(slot.movementPattern).toUpperCase(),
-                      style: Theme.of(context).textTheme.labelSmall,
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          movementPatternLabel(
+                            slot.movementPattern,
+                          ).toUpperCase(),
+                          style: Theme.of(context).textTheme.labelSmall,
+                        ),
+                        SlotRoleBadge(role: slot.role),
+                      ],
                     ),
                     const SizedBox(height: 4),
                     Text(
@@ -80,8 +92,7 @@ class _GeneratedExerciseSlotCardState extends State<GeneratedExerciseSlotCard> {
                           ? 'Uzupełnij bazę ćwiczeń dla tego wzorca, '
                                 'aby zapisać plan.'
                           : '${prescription.sets} serie · '
-                                '${prescription.repsMin}–${prescription.repsMax}'
-                                '${prescription.rir == null ? '' : ' · RIR ${prescription.rir}'}'
+                                '${_target()}'
                                 ' · przerwa ${prescription.restSeconds} s',
                       style: const TextStyle(
                         fontSize: 12,
@@ -122,6 +133,18 @@ class _GeneratedExerciseSlotCardState extends State<GeneratedExerciseSlotCard> {
         ],
       ),
     );
+  }
+
+  String _target() {
+    final p = widget.slot.prescription;
+    final rirOnly = widget.slot.isRirOnly;
+    final target = repTargetLabel(
+      repMin: rirOnly ? null : p.repsMin,
+      repMax: rirOnly ? null : p.repsMax,
+      rir: p.rir,
+      unit: '',
+    ).trim();
+    return rirOnly || p.rir == null ? target : '$target · RIR ${p.rir}';
   }
 
   Widget _swapToggle(int count) => Padding(

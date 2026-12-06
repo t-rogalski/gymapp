@@ -7,10 +7,7 @@ import '../../domain/training_models.dart';
 import '../providers/training_provider.dart';
 
 class ExercisePickerSheet extends ConsumerStatefulWidget {
-  const ExercisePickerSheet({
-    required this.excludedExerciseIds,
-    super.key,
-  });
+  const ExercisePickerSheet({required this.excludedExerciseIds, super.key});
 
   final Set<int> excludedExerciseIds;
 
@@ -49,9 +46,8 @@ class _ExercisePickerSheetState extends ConsumerState<ExercisePickerSheet> {
               const SizedBox(height: 12),
               Expanded(
                 child: exercises.when(
-                  loading: () => const Center(
-                    child: CircularProgressIndicator(),
-                  ),
+                  loading: () =>
+                      const Center(child: CircularProgressIndicator()),
                   error: (error, _) => Center(
                     child: Text('Nie udało się pobrać ćwiczeń: $error'),
                   ),
@@ -59,7 +55,9 @@ class _ExercisePickerSheetState extends ConsumerState<ExercisePickerSheet> {
                     final filtered = items
                         .where(
                           (exercise) =>
-                              !widget.excludedExerciseIds.contains(exercise.id) &&
+                              !widget.excludedExerciseIds.contains(
+                                exercise.id,
+                              ) &&
                               exercise.name.toLowerCase().contains(
                                 _query.toLowerCase(),
                               ),

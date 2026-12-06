@@ -5,9 +5,12 @@ import 'package:go_router/go_router.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../data/training_plan_editor_repository.dart';
 import '../../data/training_repository.dart';
+import '../../domain/rep_target.dart';
 import '../../domain/training_models.dart';
 import '../../../volume/presentation/widgets/volume_preview_section.dart';
 import '../providers/training_provider.dart';
+import '../widgets/plan_form_section.dart';
+import '../widgets/plan_save_bar.dart';
 import '../widgets/workout_editor.dart';
 import 'plan_cache_invalidation.dart';
 
@@ -59,36 +62,44 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
           isEditing ? 'Edytuj plan treningowy' : 'Nowy plan treningowy',
         ),
       ),
+      bottomNavigationBar: PlanSaveBar(
+        label: isEditing ? 'Zapisz zmiany' : 'Zapisz plan',
+        isSaving: _isSaving,
+        onSave: _savePlan,
+      ),
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
+            const PlanFormSectionHeader(title: 'Nazwa planu'),
             TextFormField(
               controller: _nameController,
               maxLength: 100,
               textCapitalization: TextCapitalization.sentences,
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               decoration: const InputDecoration(
-                labelText: 'Nazwa planu',
                 hintText: 'np. Trening całego ciała',
-                border: OutlineInputBorder(),
+                prefixIcon: Icon(Icons.edit_note_rounded),
+                counterText: '',
               ),
               validator: (value) => value == null || value.trim().isEmpty
                   ? 'Podaj nazwę planu'
                   : null,
             ),
-            if (isEditing) ...[
-              const SizedBox(height: 8),
-              Text(
-                'Liczba treningów w tygodniu: ${_workouts.length}',
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-            ],
-            const SizedBox(height: 12),
+            const SizedBox(height: 28),
+            PlanFormSectionHeader(
+              title: 'Treningi',
+              subtitle: 'Dotknij treningu lub ćwiczenia, aby je rozwinąć',
+              count: _workouts.length,
+            ),
             ...List.generate(
               _workouts.length,
               (index) => WorkoutEditor(
                 key: _workoutKeys[index],
+                dayNumber: index + 1,
+                initiallyExpanded:
+                    _workouts.length <= 1 || _workouts[index].exercises.isEmpty,
                 workout: _workouts[index],
                 showRir: level != 'beginner',
                 onChanged: (workout) =>
@@ -96,24 +107,13 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
                 onRemove: () => _removeWorkout(index),
               ),
             ),
-            OutlinedButton.icon(
+            PlanAddButton(
+              label: 'Dodaj trening',
               onPressed: _isSaving ? null : _addWorkout,
-              icon: const Icon(Icons.add),
-              label: const Text('Dodaj trening'),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 28),
+            const PlanFormSectionHeader(title: 'Objętość tygodniowa'),
             VolumePreviewSection(workouts: List.unmodifiable(_workouts)),
-            const SizedBox(height: 20),
-            FilledButton(
-              onPressed: _isSaving ? null : _savePlan,
-              child: _isSaving
-                  ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Text(isEditing ? 'Zapisz zmiany' : 'Zapisz plan'),
-            ),
           ],
         ),
       ),
@@ -142,7 +142,8 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
     }
     if (_workouts.any(
       (workout) => workout.exercises.any(
-        (exercise) => exercise.repMax < exercise.repMin,
+        (exercise) =>
+            !exercise.isRirOnly && exercise.repMax! < exercise.repMin!,
       ),
     )) {
       _showError('Maksymalna liczba powtórzeń nie może być mniejsza od min.');

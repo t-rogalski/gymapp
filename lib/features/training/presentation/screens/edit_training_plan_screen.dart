@@ -23,8 +23,7 @@ class EditTrainingPlanScreen extends ConsumerWidget {
         if (plan == null) return _error('Nie znaleziono planu');
         return workouts.when(
           loading: _loading,
-          error: (error, _) =>
-              _error('Nie udało się pobrać treningów: $error'),
+          error: (error, _) => _error('Nie udało się pobrać treningów: $error'),
           data: (items) => CreatePlanScreen(
             key: ValueKey(Object.hash(plan.hashCode, items.hashCode)),
             initialPlan: plan,

@@ -80,6 +80,10 @@ class ExerciseCatalogModel with _$ExerciseCatalogModel {
     @Default(ExerciseLoadingScheme.weight)
     ExerciseLoadingScheme loadingScheme,
     @Default('') String equipment,
+
+    /// Bodyweight exercise prescribed by RIR only, without a rep range.
+    @JsonKey(name: 'rir_only') @Default(false) bool rirOnly,
+
     /// Muscle -> share of a set (1.0 prime mover, 0.5 synergist, 0.25 minor).
     @JsonKey(name: 'muscle_weights')
     @Default({})
@@ -89,13 +93,11 @@ class ExerciseCatalogModel with _$ExerciseCatalogModel {
   factory ExerciseCatalogModel.fromJson(Map<String, dynamic> json) =>
       _$ExerciseCatalogModelFromJson(json);
 
-  List<String> get primaryMuscles => _musclesWhere(
-    (weight) => weight >= primaryWeightThreshold,
-  );
+  List<String> get primaryMuscles =>
+      _musclesWhere((weight) => weight >= primaryWeightThreshold);
 
-  List<String> get secondaryMuscles => _musclesWhere(
-    (weight) => weight < primaryWeightThreshold,
-  );
+  List<String> get secondaryMuscles =>
+      _musclesWhere((weight) => weight < primaryWeightThreshold);
 
   List<String> _musclesWhere(bool Function(double weight) test) {
     final entries =
@@ -114,8 +116,11 @@ class WorkoutExerciseModel with _$WorkoutExerciseModel {
     required ExerciseLoadingScheme loadingScheme,
     required int position,
     @JsonKey(name: 'target_sets') required int targetSets,
-    @JsonKey(name: 'rep_min') required int repMin,
-    @JsonKey(name: 'rep_max') required int repMax,
+
+    /// Null for RIR-only exercises.
+    @JsonKey(name: 'rep_min') int? repMin,
+    @JsonKey(name: 'rep_max') int? repMax,
+    @JsonKey(name: 'rir_only') @Default(false) bool rirOnly,
     @JsonKey(name: 'target_rir') int? targetRir,
     @JsonKey(name: 'rest_seconds') required int restSeconds,
   }) = _WorkoutExerciseModel;
@@ -130,8 +135,10 @@ class WorkoutExerciseDraft with _$WorkoutExerciseDraft {
     int? id,
     required int exerciseId,
     required int targetSets,
-    required int repMin,
-    required int repMax,
+
+    /// Null for RIR-only exercises.
+    int? repMin,
+    int? repMax,
     int? targetRir,
     required int restSeconds,
   }) = _WorkoutExerciseDraft;

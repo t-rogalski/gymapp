@@ -105,6 +105,7 @@ _$ExerciseCatalogModelImpl _$$ExerciseCatalogModelImplFromJson(
       ) ??
       ExerciseLoadingScheme.weight,
   equipment: json['equipment'] as String? ?? '',
+  rirOnly: json['rir_only'] as bool? ?? false,
   muscleWeights:
       (json['muscle_weights'] as Map<String, dynamic>?)?.map(
         (k, e) => MapEntry(k, (e as num).toDouble()),
@@ -120,6 +121,7 @@ Map<String, dynamic> _$$ExerciseCatalogModelImplToJson(
   'movement_pattern': instance.movementPattern,
   'loading_scheme': _$ExerciseLoadingSchemeEnumMap[instance.loadingScheme]!,
   'equipment': instance.equipment,
+  'rir_only': instance.rirOnly,
   'muscle_weights': instance.muscleWeights,
 };
 
@@ -141,8 +143,9 @@ _$WorkoutExerciseModelImpl _$$WorkoutExerciseModelImplFromJson(
   ),
   position: (json['position'] as num).toInt(),
   targetSets: (json['target_sets'] as num).toInt(),
-  repMin: (json['rep_min'] as num).toInt(),
-  repMax: (json['rep_max'] as num).toInt(),
+  repMin: (json['rep_min'] as num?)?.toInt(),
+  repMax: (json['rep_max'] as num?)?.toInt(),
+  rirOnly: json['rir_only'] as bool? ?? false,
   targetRir: (json['target_rir'] as num?)?.toInt(),
   restSeconds: (json['rest_seconds'] as num).toInt(),
 );
@@ -157,6 +160,7 @@ Map<String, dynamic> _$$WorkoutExerciseModelImplToJson(
   'target_sets': instance.targetSets,
   'rep_min': instance.repMin,
   'rep_max': instance.repMax,
+  'rir_only': instance.rirOnly,
   'target_rir': instance.targetRir,
   'rest_seconds': instance.restSeconds,
 };

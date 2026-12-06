@@ -32,8 +32,10 @@ class AuthRepository {
       );
     } on DioException catch (e) {
       if (e.response?.statusCode == 401) {
-        throw ApiException('Nieprawidłowa nazwa użytkownika lub hasło',
-            statusCode: 401);
+        throw ApiException(
+          'Nieprawidłowa nazwa użytkownika lub hasło',
+          statusCode: 401,
+        );
       }
       throw ApiException.fromDio(e);
     }

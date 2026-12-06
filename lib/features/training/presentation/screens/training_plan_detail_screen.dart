@@ -170,8 +170,12 @@ class _TrainingPlanDetailScreenState
           .read(trainingMutationRepositoryProvider)
           .deletePlan(widget.planId);
       if (!context.mounted) return;
-      ref.invalidate(trainingPlansProvider);
-      ref.invalidate(planWorkoutsProvider(widget.planId));
+      // The deleted plan may be the active one: drop its progress too, or
+      // the home "Rozpocznij trening" tile keeps pointing at it.
+      ref
+        ..invalidate(trainingPlansProvider)
+        ..invalidate(activePlanProgressProvider)
+        ..invalidate(planWorkoutsProvider(widget.planId));
       context.pop();
     } on Object catch (error) {
       if (!context.mounted) return;
