@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../../training/data/training_repository.dart';
 import '../../../training/presentation/providers/training_provider.dart';
 import '../../domain/generated_plan.dart';
-import '../widgets/generated_exercise_slot_card.dart';
+import '../widgets/plan_save_bar.dart';
+import '../widgets/training_day_card.dart';
+import '../widgets/weekly_schedule_overview.dart';
 
 class GeneratedPlanScreen extends ConsumerStatefulWidget {
   const GeneratedPlanScreen({required this.initialPlan, super.key});
@@ -73,81 +75,34 @@ class _GeneratedPlanScreenState extends ConsumerState<GeneratedPlanScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Personalizacja planu')),
-    body: Column(
+    body: ListView(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-          child: TextField(
-            controller: _nameController,
-            textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(
-              labelText: 'Nazwa planu',
-              border: OutlineInputBorder(),
-            ),
-          ),
+        WeeklyScheduleOverview(
+          schedule: _plan.recommendedSchedule,
+          splitName: _plan.splitName,
         ),
-        Expanded(
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-            children: [
-              for (var dayIndex = 0; dayIndex < _plan.days.length; dayIndex++)
-                _buildDay(dayIndex),
-            ],
-          ),
+        const SizedBox(height: 16),
+        TextField(
+          controller: _nameController,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: const InputDecoration(labelText: 'Nazwa planu'),
         ),
+        const SizedBox(height: 20),
+        Text('TRENINGI', style: Theme.of(context).textTheme.labelSmall),
+        const SizedBox(height: 8),
+        for (var dayIndex = 0; dayIndex < _plan.days.length; dayIndex++)
+          TrainingDayCard(
+            day: _plan.days[dayIndex],
+            onSelect: (slotIndex, exercise) =>
+                _selectExercise(dayIndex, slotIndex, exercise),
+          ),
       ],
     ),
-    bottomNavigationBar: SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (!_plan.isComplete)
-              const Padding(
-                padding: EdgeInsets.only(bottom: 8),
-                child: Text(
-                  'Brakuje ćwiczeń w co najmniej jednym slocie. '
-                  'Nie można jeszcze zapisać planu.',
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                onPressed: _isSaving || !_plan.isComplete ? null : _savePlan,
-                icon: _isSaving
-                    ? const SizedBox(
-                        width: 18,
-                        height: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.save_outlined),
-                label: Text(_isSaving ? 'Zapisywanie...' : 'Zatwierdź plan'),
-              ),
-            ),
-          ],
-        ),
-      ),
+    bottomNavigationBar: PlanSaveBar(
+      isComplete: _plan.isComplete,
+      isSaving: _isSaving,
+      onSave: _savePlan,
     ),
   );
-
-  Widget _buildDay(int dayIndex) {
-    final day = _plan.days[dayIndex];
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ExpansionTile(
-        initiallyExpanded: true,
-        title: Text('Dzień ${day.dayNumber} · ${day.name}'),
-        children: [
-          for (var slotIndex = 0; slotIndex < day.slots.length; slotIndex++)
-            GeneratedExerciseSlotCard(
-              slot: day.slots[slotIndex],
-              onSelect: (exercise) =>
-                  _selectExercise(dayIndex, slotIndex, exercise),
-            ),
-        ],
-      ),
-    );
-  }
 }

@@ -40,6 +40,7 @@ Map<String, dynamic> _$$ExercisePrescriptionImplToJson(
 
 _$ExerciseSlotImpl _$$ExerciseSlotImplFromJson(Map<String, dynamic> json) =>
     _$ExerciseSlotImpl(
+      order: (json['order'] as num?)?.toInt() ?? 0,
       movementPattern: json['movement_pattern'] as String,
       selectedExercise: json['selected_exercise'] == null
           ? null
@@ -58,6 +59,7 @@ _$ExerciseSlotImpl _$$ExerciseSlotImplFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$$ExerciseSlotImplToJson(_$ExerciseSlotImpl instance) =>
     <String, dynamic>{
+      'order': instance.order,
       'movement_pattern': instance.movementPattern,
       'selected_exercise': instance.selectedExercise,
       'alternatives': instance.alternatives,
@@ -67,6 +69,7 @@ Map<String, dynamic> _$$ExerciseSlotImplToJson(_$ExerciseSlotImpl instance) =>
 _$TrainingDayImpl _$$TrainingDayImplFromJson(Map<String, dynamic> json) =>
     _$TrainingDayImpl(
       dayNumber: (json['day_number'] as num).toInt(),
+      weekDay: (json['week_day'] as num?)?.toInt(),
       name: json['name'] as String,
       slots: (json['slots'] as List<dynamic>)
           .map((e) => ExerciseSlot.fromJson(e as Map<String, dynamic>))
@@ -76,6 +79,7 @@ _$TrainingDayImpl _$$TrainingDayImplFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$$TrainingDayImplToJson(_$TrainingDayImpl instance) =>
     <String, dynamic>{
       'day_number': instance.dayNumber,
+      'week_day': instance.weekDay,
       'name': instance.name,
       'slots': instance.slots,
     };
@@ -85,6 +89,12 @@ _$GeneratedPlanImpl _$$GeneratedPlanImplFromJson(Map<String, dynamic> json) =>
       name: json['name'] as String,
       daysPerWeek: (json['days_per_week'] as num).toInt(),
       experienceLevel: json['experience_level'] as String,
+      splitName: json['split_name'] as String? ?? '',
+      recommendedSchedule:
+          (json['recommended_schedule'] as List<dynamic>?)
+              ?.map((e) => ScheduleDay.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
       days: (json['days'] as List<dynamic>)
           .map((e) => TrainingDay.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -95,5 +105,7 @@ Map<String, dynamic> _$$GeneratedPlanImplToJson(_$GeneratedPlanImpl instance) =>
       'name': instance.name,
       'days_per_week': instance.daysPerWeek,
       'experience_level': instance.experienceLevel,
+      'split_name': instance.splitName,
+      'recommended_schedule': instance.recommendedSchedule,
       'days': instance.days,
     };

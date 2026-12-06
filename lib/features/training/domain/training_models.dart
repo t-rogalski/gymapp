@@ -18,6 +18,7 @@ class TrainingPlanModel with _$TrainingPlanModel {
     String experienceLevel,
     @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
     @JsonKey(name: 'is_generated') @Default(false) bool isGenerated,
+    @JsonKey(name: 'recommended_schedule') List<String?>? recommendedSchedule,
     @JsonKey(name: 'is_active') @Default(false) bool isActive,
   }) = _TrainingPlanModel;
 
@@ -132,5 +133,8 @@ class TrainingPlanDraft with _$TrainingPlanDraft {
     required List<WorkoutDraft> workouts,
     String? experienceLevel,
     @Default(false) bool isGenerated,
+
+    /// 7 entries (Mon–Sun): workout name or null for a rest day.
+    List<String?>? recommendedSchedule,
   }) = _TrainingPlanDraft;
 }

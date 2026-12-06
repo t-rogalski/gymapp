@@ -79,6 +79,8 @@ class TrainingRepository {
             if (draft.experienceLevel != null)
               'experience_level': draft.experienceLevel,
             if (draft.isGenerated) 'is_generated': true,
+            if (draft.recommendedSchedule != null)
+              'recommended_schedule': draft.recommendedSchedule,
           },
         ),
       );

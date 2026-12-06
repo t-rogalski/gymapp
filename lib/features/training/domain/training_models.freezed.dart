@@ -33,6 +33,8 @@ mixin _$TrainingPlanModel {
   int? get mesocycleWeeks => throw _privateConstructorUsedError;
   @JsonKey(name: 'is_generated')
   bool get isGenerated => throw _privateConstructorUsedError;
+  @JsonKey(name: 'recommended_schedule')
+  List<String?>? get recommendedSchedule => throw _privateConstructorUsedError;
   @JsonKey(name: 'is_active')
   bool get isActive => throw _privateConstructorUsedError;
 
@@ -61,6 +63,7 @@ abstract class $TrainingPlanModelCopyWith<$Res> {
     @JsonKey(name: 'experience_level') String experienceLevel,
     @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
     @JsonKey(name: 'is_generated') bool isGenerated,
+    @JsonKey(name: 'recommended_schedule') List<String?>? recommendedSchedule,
     @JsonKey(name: 'is_active') bool isActive,
   });
 }
@@ -87,6 +90,7 @@ class _$TrainingPlanModelCopyWithImpl<$Res, $Val extends TrainingPlanModel>
     Object? experienceLevel = null,
     Object? mesocycleWeeks = freezed,
     Object? isGenerated = null,
+    Object? recommendedSchedule = freezed,
     Object? isActive = null,
   }) {
     return _then(
@@ -119,6 +123,10 @@ class _$TrainingPlanModelCopyWithImpl<$Res, $Val extends TrainingPlanModel>
                 ? _value.isGenerated
                 : isGenerated // ignore: cast_nullable_to_non_nullable
                       as bool,
+            recommendedSchedule: freezed == recommendedSchedule
+                ? _value.recommendedSchedule
+                : recommendedSchedule // ignore: cast_nullable_to_non_nullable
+                      as List<String?>?,
             isActive: null == isActive
                 ? _value.isActive
                 : isActive // ignore: cast_nullable_to_non_nullable
@@ -146,6 +154,7 @@ abstract class _$$TrainingPlanModelImplCopyWith<$Res>
     @JsonKey(name: 'experience_level') String experienceLevel,
     @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
     @JsonKey(name: 'is_generated') bool isGenerated,
+    @JsonKey(name: 'recommended_schedule') List<String?>? recommendedSchedule,
     @JsonKey(name: 'is_active') bool isActive,
   });
 }
@@ -171,6 +180,7 @@ class __$$TrainingPlanModelImplCopyWithImpl<$Res>
     Object? experienceLevel = null,
     Object? mesocycleWeeks = freezed,
     Object? isGenerated = null,
+    Object? recommendedSchedule = freezed,
     Object? isActive = null,
   }) {
     return _then(
@@ -203,6 +213,10 @@ class __$$TrainingPlanModelImplCopyWithImpl<$Res>
             ? _value.isGenerated
             : isGenerated // ignore: cast_nullable_to_non_nullable
                   as bool,
+        recommendedSchedule: freezed == recommendedSchedule
+            ? _value._recommendedSchedule
+            : recommendedSchedule // ignore: cast_nullable_to_non_nullable
+                  as List<String?>?,
         isActive: null == isActive
             ? _value.isActive
             : isActive // ignore: cast_nullable_to_non_nullable
@@ -223,8 +237,10 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
     @JsonKey(name: 'experience_level') this.experienceLevel = 'intermediate',
     @JsonKey(name: 'mesocycle_weeks') this.mesocycleWeeks,
     @JsonKey(name: 'is_generated') this.isGenerated = false,
+    @JsonKey(name: 'recommended_schedule')
+    final List<String?>? recommendedSchedule,
     @JsonKey(name: 'is_active') this.isActive = false,
-  });
+  }) : _recommendedSchedule = recommendedSchedule;
 
   factory _$TrainingPlanModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$TrainingPlanModelImplFromJson(json);
@@ -248,13 +264,25 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
   @override
   @JsonKey(name: 'is_generated')
   final bool isGenerated;
+  final List<String?>? _recommendedSchedule;
+  @override
+  @JsonKey(name: 'recommended_schedule')
+  List<String?>? get recommendedSchedule {
+    final value = _recommendedSchedule;
+    if (value == null) return null;
+    if (_recommendedSchedule is EqualUnmodifiableListView)
+      return _recommendedSchedule;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
   @override
   @JsonKey(name: 'is_active')
   final bool isActive;
 
   @override
   String toString() {
-    return 'TrainingPlanModel(id: $id, name: $name, createdAt: $createdAt, daysPerWeek: $daysPerWeek, experienceLevel: $experienceLevel, mesocycleWeeks: $mesocycleWeeks, isGenerated: $isGenerated, isActive: $isActive)';
+    return 'TrainingPlanModel(id: $id, name: $name, createdAt: $createdAt, daysPerWeek: $daysPerWeek, experienceLevel: $experienceLevel, mesocycleWeeks: $mesocycleWeeks, isGenerated: $isGenerated, recommendedSchedule: $recommendedSchedule, isActive: $isActive)';
   }
 
   @override
@@ -274,6 +302,10 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
                 other.mesocycleWeeks == mesocycleWeeks) &&
             (identical(other.isGenerated, isGenerated) ||
                 other.isGenerated == isGenerated) &&
+            const DeepCollectionEquality().equals(
+              other._recommendedSchedule,
+              _recommendedSchedule,
+            ) &&
             (identical(other.isActive, isActive) ||
                 other.isActive == isActive));
   }
@@ -289,6 +321,7 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
     experienceLevel,
     mesocycleWeeks,
     isGenerated,
+    const DeepCollectionEquality().hash(_recommendedSchedule),
     isActive,
   );
 
@@ -318,6 +351,8 @@ abstract class _TrainingPlanModel implements TrainingPlanModel {
     @JsonKey(name: 'experience_level') final String experienceLevel,
     @JsonKey(name: 'mesocycle_weeks') final int? mesocycleWeeks,
     @JsonKey(name: 'is_generated') final bool isGenerated,
+    @JsonKey(name: 'recommended_schedule')
+    final List<String?>? recommendedSchedule,
     @JsonKey(name: 'is_active') final bool isActive,
   }) = _$TrainingPlanModelImpl;
 
@@ -343,6 +378,9 @@ abstract class _TrainingPlanModel implements TrainingPlanModel {
   @override
   @JsonKey(name: 'is_generated')
   bool get isGenerated;
+  @override
+  @JsonKey(name: 'recommended_schedule')
+  List<String?>? get recommendedSchedule;
   @override
   @JsonKey(name: 'is_active')
   bool get isActive;
@@ -2275,6 +2313,9 @@ mixin _$TrainingPlanDraft {
   String? get experienceLevel => throw _privateConstructorUsedError;
   bool get isGenerated => throw _privateConstructorUsedError;
 
+  /// 7 entries (Mon–Sun): workout name or null for a rest day.
+  List<String?>? get recommendedSchedule => throw _privateConstructorUsedError;
+
   /// Create a copy of TrainingPlanDraft
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2294,6 +2335,7 @@ abstract class $TrainingPlanDraftCopyWith<$Res> {
     List<WorkoutDraft> workouts,
     String? experienceLevel,
     bool isGenerated,
+    List<String?>? recommendedSchedule,
   });
 }
 
@@ -2316,6 +2358,7 @@ class _$TrainingPlanDraftCopyWithImpl<$Res, $Val extends TrainingPlanDraft>
     Object? workouts = null,
     Object? experienceLevel = freezed,
     Object? isGenerated = null,
+    Object? recommendedSchedule = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -2335,6 +2378,10 @@ class _$TrainingPlanDraftCopyWithImpl<$Res, $Val extends TrainingPlanDraft>
                 ? _value.isGenerated
                 : isGenerated // ignore: cast_nullable_to_non_nullable
                       as bool,
+            recommendedSchedule: freezed == recommendedSchedule
+                ? _value.recommendedSchedule
+                : recommendedSchedule // ignore: cast_nullable_to_non_nullable
+                      as List<String?>?,
           )
           as $Val,
     );
@@ -2355,6 +2402,7 @@ abstract class _$$TrainingPlanDraftImplCopyWith<$Res>
     List<WorkoutDraft> workouts,
     String? experienceLevel,
     bool isGenerated,
+    List<String?>? recommendedSchedule,
   });
 }
 
@@ -2376,6 +2424,7 @@ class __$$TrainingPlanDraftImplCopyWithImpl<$Res>
     Object? workouts = null,
     Object? experienceLevel = freezed,
     Object? isGenerated = null,
+    Object? recommendedSchedule = freezed,
   }) {
     return _then(
       _$TrainingPlanDraftImpl(
@@ -2395,6 +2444,10 @@ class __$$TrainingPlanDraftImplCopyWithImpl<$Res>
             ? _value.isGenerated
             : isGenerated // ignore: cast_nullable_to_non_nullable
                   as bool,
+        recommendedSchedule: freezed == recommendedSchedule
+            ? _value._recommendedSchedule
+            : recommendedSchedule // ignore: cast_nullable_to_non_nullable
+                  as List<String?>?,
       ),
     );
   }
@@ -2408,7 +2461,9 @@ class _$TrainingPlanDraftImpl implements _TrainingPlanDraft {
     required final List<WorkoutDraft> workouts,
     this.experienceLevel,
     this.isGenerated = false,
-  }) : _workouts = workouts;
+    final List<String?>? recommendedSchedule,
+  }) : _workouts = workouts,
+       _recommendedSchedule = recommendedSchedule;
 
   @override
   final String name;
@@ -2426,9 +2481,23 @@ class _$TrainingPlanDraftImpl implements _TrainingPlanDraft {
   @JsonKey()
   final bool isGenerated;
 
+  /// 7 entries (Mon–Sun): workout name or null for a rest day.
+  final List<String?>? _recommendedSchedule;
+
+  /// 7 entries (Mon–Sun): workout name or null for a rest day.
+  @override
+  List<String?>? get recommendedSchedule {
+    final value = _recommendedSchedule;
+    if (value == null) return null;
+    if (_recommendedSchedule is EqualUnmodifiableListView)
+      return _recommendedSchedule;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
   @override
   String toString() {
-    return 'TrainingPlanDraft(name: $name, workouts: $workouts, experienceLevel: $experienceLevel, isGenerated: $isGenerated)';
+    return 'TrainingPlanDraft(name: $name, workouts: $workouts, experienceLevel: $experienceLevel, isGenerated: $isGenerated, recommendedSchedule: $recommendedSchedule)';
   }
 
   @override
@@ -2441,7 +2510,11 @@ class _$TrainingPlanDraftImpl implements _TrainingPlanDraft {
             (identical(other.experienceLevel, experienceLevel) ||
                 other.experienceLevel == experienceLevel) &&
             (identical(other.isGenerated, isGenerated) ||
-                other.isGenerated == isGenerated));
+                other.isGenerated == isGenerated) &&
+            const DeepCollectionEquality().equals(
+              other._recommendedSchedule,
+              _recommendedSchedule,
+            ));
   }
 
   @override
@@ -2451,6 +2524,7 @@ class _$TrainingPlanDraftImpl implements _TrainingPlanDraft {
     const DeepCollectionEquality().hash(_workouts),
     experienceLevel,
     isGenerated,
+    const DeepCollectionEquality().hash(_recommendedSchedule),
   );
 
   /// Create a copy of TrainingPlanDraft
@@ -2471,6 +2545,7 @@ abstract class _TrainingPlanDraft implements TrainingPlanDraft {
     required final List<WorkoutDraft> workouts,
     final String? experienceLevel,
     final bool isGenerated,
+    final List<String?>? recommendedSchedule,
   }) = _$TrainingPlanDraftImpl;
 
   @override
@@ -2481,6 +2556,10 @@ abstract class _TrainingPlanDraft implements TrainingPlanDraft {
   String? get experienceLevel;
   @override
   bool get isGenerated;
+
+  /// 7 entries (Mon–Sun): workout name or null for a rest day.
+  @override
+  List<String?>? get recommendedSchedule;
 
   /// Create a copy of TrainingPlanDraft
   /// with the given fields replaced by the non-null parameter values.

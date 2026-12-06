@@ -469,6 +469,7 @@ ExerciseSlot _$ExerciseSlotFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$ExerciseSlot {
+  int get order => throw _privateConstructorUsedError;
   @JsonKey(name: 'movement_pattern')
   String get movementPattern => throw _privateConstructorUsedError;
   @JsonKey(name: 'selected_exercise')
@@ -494,6 +495,7 @@ abstract class $ExerciseSlotCopyWith<$Res> {
   ) = _$ExerciseSlotCopyWithImpl<$Res, ExerciseSlot>;
   @useResult
   $Res call({
+    int order,
     @JsonKey(name: 'movement_pattern') String movementPattern,
     @JsonKey(name: 'selected_exercise') ScoredExercise? selectedExercise,
     List<ScoredExercise> alternatives,
@@ -519,6 +521,7 @@ class _$ExerciseSlotCopyWithImpl<$Res, $Val extends ExerciseSlot>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? order = null,
     Object? movementPattern = null,
     Object? selectedExercise = freezed,
     Object? alternatives = null,
@@ -526,6 +529,10 @@ class _$ExerciseSlotCopyWithImpl<$Res, $Val extends ExerciseSlot>
   }) {
     return _then(
       _value.copyWith(
+            order: null == order
+                ? _value.order
+                : order // ignore: cast_nullable_to_non_nullable
+                      as int,
             movementPattern: null == movementPattern
                 ? _value.movementPattern
                 : movementPattern // ignore: cast_nullable_to_non_nullable
@@ -582,6 +589,7 @@ abstract class _$$ExerciseSlotImplCopyWith<$Res>
   @override
   @useResult
   $Res call({
+    int order,
     @JsonKey(name: 'movement_pattern') String movementPattern,
     @JsonKey(name: 'selected_exercise') ScoredExercise? selectedExercise,
     List<ScoredExercise> alternatives,
@@ -608,6 +616,7 @@ class __$$ExerciseSlotImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? order = null,
     Object? movementPattern = null,
     Object? selectedExercise = freezed,
     Object? alternatives = null,
@@ -615,6 +624,10 @@ class __$$ExerciseSlotImplCopyWithImpl<$Res>
   }) {
     return _then(
       _$ExerciseSlotImpl(
+        order: null == order
+            ? _value.order
+            : order // ignore: cast_nullable_to_non_nullable
+                  as int,
         movementPattern: null == movementPattern
             ? _value.movementPattern
             : movementPattern // ignore: cast_nullable_to_non_nullable
@@ -640,6 +653,7 @@ class __$$ExerciseSlotImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ExerciseSlotImpl extends _ExerciseSlot {
   const _$ExerciseSlotImpl({
+    this.order = 0,
     @JsonKey(name: 'movement_pattern') required this.movementPattern,
     @JsonKey(name: 'selected_exercise') this.selectedExercise,
     final List<ScoredExercise> alternatives = const [],
@@ -650,6 +664,9 @@ class _$ExerciseSlotImpl extends _ExerciseSlot {
   factory _$ExerciseSlotImpl.fromJson(Map<String, dynamic> json) =>
       _$$ExerciseSlotImplFromJson(json);
 
+  @override
+  @JsonKey()
+  final int order;
   @override
   @JsonKey(name: 'movement_pattern')
   final String movementPattern;
@@ -670,7 +687,7 @@ class _$ExerciseSlotImpl extends _ExerciseSlot {
 
   @override
   String toString() {
-    return 'ExerciseSlot(movementPattern: $movementPattern, selectedExercise: $selectedExercise, alternatives: $alternatives, prescription: $prescription)';
+    return 'ExerciseSlot(order: $order, movementPattern: $movementPattern, selectedExercise: $selectedExercise, alternatives: $alternatives, prescription: $prescription)';
   }
 
   @override
@@ -678,6 +695,7 @@ class _$ExerciseSlotImpl extends _ExerciseSlot {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$ExerciseSlotImpl &&
+            (identical(other.order, order) || other.order == order) &&
             (identical(other.movementPattern, movementPattern) ||
                 other.movementPattern == movementPattern) &&
             (identical(other.selectedExercise, selectedExercise) ||
@@ -694,6 +712,7 @@ class _$ExerciseSlotImpl extends _ExerciseSlot {
   @override
   int get hashCode => Object.hash(
     runtimeType,
+    order,
     movementPattern,
     selectedExercise,
     const DeepCollectionEquality().hash(_alternatives),
@@ -716,6 +735,7 @@ class _$ExerciseSlotImpl extends _ExerciseSlot {
 
 abstract class _ExerciseSlot extends ExerciseSlot {
   const factory _ExerciseSlot({
+    final int order,
     @JsonKey(name: 'movement_pattern') required final String movementPattern,
     @JsonKey(name: 'selected_exercise') final ScoredExercise? selectedExercise,
     final List<ScoredExercise> alternatives,
@@ -726,6 +746,8 @@ abstract class _ExerciseSlot extends ExerciseSlot {
   factory _ExerciseSlot.fromJson(Map<String, dynamic> json) =
       _$ExerciseSlotImpl.fromJson;
 
+  @override
+  int get order;
   @override
   @JsonKey(name: 'movement_pattern')
   String get movementPattern;
@@ -753,6 +775,8 @@ TrainingDay _$TrainingDayFromJson(Map<String, dynamic> json) {
 mixin _$TrainingDay {
   @JsonKey(name: 'day_number')
   int get dayNumber => throw _privateConstructorUsedError;
+  @JsonKey(name: 'week_day')
+  int? get weekDay => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   List<ExerciseSlot> get slots => throw _privateConstructorUsedError;
 
@@ -775,6 +799,7 @@ abstract class $TrainingDayCopyWith<$Res> {
   @useResult
   $Res call({
     @JsonKey(name: 'day_number') int dayNumber,
+    @JsonKey(name: 'week_day') int? weekDay,
     String name,
     List<ExerciseSlot> slots,
   });
@@ -796,6 +821,7 @@ class _$TrainingDayCopyWithImpl<$Res, $Val extends TrainingDay>
   @override
   $Res call({
     Object? dayNumber = null,
+    Object? weekDay = freezed,
     Object? name = null,
     Object? slots = null,
   }) {
@@ -805,6 +831,10 @@ class _$TrainingDayCopyWithImpl<$Res, $Val extends TrainingDay>
                 ? _value.dayNumber
                 : dayNumber // ignore: cast_nullable_to_non_nullable
                       as int,
+            weekDay: freezed == weekDay
+                ? _value.weekDay
+                : weekDay // ignore: cast_nullable_to_non_nullable
+                      as int?,
             name: null == name
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
@@ -830,6 +860,7 @@ abstract class _$$TrainingDayImplCopyWith<$Res>
   @useResult
   $Res call({
     @JsonKey(name: 'day_number') int dayNumber,
+    @JsonKey(name: 'week_day') int? weekDay,
     String name,
     List<ExerciseSlot> slots,
   });
@@ -850,6 +881,7 @@ class __$$TrainingDayImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? dayNumber = null,
+    Object? weekDay = freezed,
     Object? name = null,
     Object? slots = null,
   }) {
@@ -859,6 +891,10 @@ class __$$TrainingDayImplCopyWithImpl<$Res>
             ? _value.dayNumber
             : dayNumber // ignore: cast_nullable_to_non_nullable
                   as int,
+        weekDay: freezed == weekDay
+            ? _value.weekDay
+            : weekDay // ignore: cast_nullable_to_non_nullable
+                  as int?,
         name: null == name
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
@@ -877,6 +913,7 @@ class __$$TrainingDayImplCopyWithImpl<$Res>
 class _$TrainingDayImpl implements _TrainingDay {
   const _$TrainingDayImpl({
     @JsonKey(name: 'day_number') required this.dayNumber,
+    @JsonKey(name: 'week_day') this.weekDay,
     required this.name,
     required final List<ExerciseSlot> slots,
   }) : _slots = slots;
@@ -887,6 +924,9 @@ class _$TrainingDayImpl implements _TrainingDay {
   @override
   @JsonKey(name: 'day_number')
   final int dayNumber;
+  @override
+  @JsonKey(name: 'week_day')
+  final int? weekDay;
   @override
   final String name;
   final List<ExerciseSlot> _slots;
@@ -899,7 +939,7 @@ class _$TrainingDayImpl implements _TrainingDay {
 
   @override
   String toString() {
-    return 'TrainingDay(dayNumber: $dayNumber, name: $name, slots: $slots)';
+    return 'TrainingDay(dayNumber: $dayNumber, weekDay: $weekDay, name: $name, slots: $slots)';
   }
 
   @override
@@ -909,6 +949,7 @@ class _$TrainingDayImpl implements _TrainingDay {
             other is _$TrainingDayImpl &&
             (identical(other.dayNumber, dayNumber) ||
                 other.dayNumber == dayNumber) &&
+            (identical(other.weekDay, weekDay) || other.weekDay == weekDay) &&
             (identical(other.name, name) || other.name == name) &&
             const DeepCollectionEquality().equals(other._slots, _slots));
   }
@@ -918,6 +959,7 @@ class _$TrainingDayImpl implements _TrainingDay {
   int get hashCode => Object.hash(
     runtimeType,
     dayNumber,
+    weekDay,
     name,
     const DeepCollectionEquality().hash(_slots),
   );
@@ -939,6 +981,7 @@ class _$TrainingDayImpl implements _TrainingDay {
 abstract class _TrainingDay implements TrainingDay {
   const factory _TrainingDay({
     @JsonKey(name: 'day_number') required final int dayNumber,
+    @JsonKey(name: 'week_day') final int? weekDay,
     required final String name,
     required final List<ExerciseSlot> slots,
   }) = _$TrainingDayImpl;
@@ -949,6 +992,9 @@ abstract class _TrainingDay implements TrainingDay {
   @override
   @JsonKey(name: 'day_number')
   int get dayNumber;
+  @override
+  @JsonKey(name: 'week_day')
+  int? get weekDay;
   @override
   String get name;
   @override
@@ -973,6 +1019,11 @@ mixin _$GeneratedPlan {
   int get daysPerWeek => throw _privateConstructorUsedError;
   @JsonKey(name: 'experience_level')
   String get experienceLevel => throw _privateConstructorUsedError;
+  @JsonKey(name: 'split_name')
+  String get splitName => throw _privateConstructorUsedError;
+  @JsonKey(name: 'recommended_schedule')
+  List<ScheduleDay> get recommendedSchedule =>
+      throw _privateConstructorUsedError;
   List<TrainingDay> get days => throw _privateConstructorUsedError;
 
   /// Serializes this GeneratedPlan to a JSON map.
@@ -996,6 +1047,9 @@ abstract class $GeneratedPlanCopyWith<$Res> {
     String name,
     @JsonKey(name: 'days_per_week') int daysPerWeek,
     @JsonKey(name: 'experience_level') String experienceLevel,
+    @JsonKey(name: 'split_name') String splitName,
+    @JsonKey(name: 'recommended_schedule')
+    List<ScheduleDay> recommendedSchedule,
     List<TrainingDay> days,
   });
 }
@@ -1018,6 +1072,8 @@ class _$GeneratedPlanCopyWithImpl<$Res, $Val extends GeneratedPlan>
     Object? name = null,
     Object? daysPerWeek = null,
     Object? experienceLevel = null,
+    Object? splitName = null,
+    Object? recommendedSchedule = null,
     Object? days = null,
   }) {
     return _then(
@@ -1034,6 +1090,14 @@ class _$GeneratedPlanCopyWithImpl<$Res, $Val extends GeneratedPlan>
                 ? _value.experienceLevel
                 : experienceLevel // ignore: cast_nullable_to_non_nullable
                       as String,
+            splitName: null == splitName
+                ? _value.splitName
+                : splitName // ignore: cast_nullable_to_non_nullable
+                      as String,
+            recommendedSchedule: null == recommendedSchedule
+                ? _value.recommendedSchedule
+                : recommendedSchedule // ignore: cast_nullable_to_non_nullable
+                      as List<ScheduleDay>,
             days: null == days
                 ? _value.days
                 : days // ignore: cast_nullable_to_non_nullable
@@ -1057,6 +1121,9 @@ abstract class _$$GeneratedPlanImplCopyWith<$Res>
     String name,
     @JsonKey(name: 'days_per_week') int daysPerWeek,
     @JsonKey(name: 'experience_level') String experienceLevel,
+    @JsonKey(name: 'split_name') String splitName,
+    @JsonKey(name: 'recommended_schedule')
+    List<ScheduleDay> recommendedSchedule,
     List<TrainingDay> days,
   });
 }
@@ -1078,6 +1145,8 @@ class __$$GeneratedPlanImplCopyWithImpl<$Res>
     Object? name = null,
     Object? daysPerWeek = null,
     Object? experienceLevel = null,
+    Object? splitName = null,
+    Object? recommendedSchedule = null,
     Object? days = null,
   }) {
     return _then(
@@ -1094,6 +1163,14 @@ class __$$GeneratedPlanImplCopyWithImpl<$Res>
             ? _value.experienceLevel
             : experienceLevel // ignore: cast_nullable_to_non_nullable
                   as String,
+        splitName: null == splitName
+            ? _value.splitName
+            : splitName // ignore: cast_nullable_to_non_nullable
+                  as String,
+        recommendedSchedule: null == recommendedSchedule
+            ? _value._recommendedSchedule
+            : recommendedSchedule // ignore: cast_nullable_to_non_nullable
+                  as List<ScheduleDay>,
         days: null == days
             ? _value._days
             : days // ignore: cast_nullable_to_non_nullable
@@ -1110,8 +1187,12 @@ class _$GeneratedPlanImpl extends _GeneratedPlan {
     required this.name,
     @JsonKey(name: 'days_per_week') required this.daysPerWeek,
     @JsonKey(name: 'experience_level') required this.experienceLevel,
+    @JsonKey(name: 'split_name') this.splitName = '',
+    @JsonKey(name: 'recommended_schedule')
+    final List<ScheduleDay> recommendedSchedule = const [],
     required final List<TrainingDay> days,
-  }) : _days = days,
+  }) : _recommendedSchedule = recommendedSchedule,
+       _days = days,
        super._();
 
   factory _$GeneratedPlanImpl.fromJson(Map<String, dynamic> json) =>
@@ -1125,6 +1206,19 @@ class _$GeneratedPlanImpl extends _GeneratedPlan {
   @override
   @JsonKey(name: 'experience_level')
   final String experienceLevel;
+  @override
+  @JsonKey(name: 'split_name')
+  final String splitName;
+  final List<ScheduleDay> _recommendedSchedule;
+  @override
+  @JsonKey(name: 'recommended_schedule')
+  List<ScheduleDay> get recommendedSchedule {
+    if (_recommendedSchedule is EqualUnmodifiableListView)
+      return _recommendedSchedule;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_recommendedSchedule);
+  }
+
   final List<TrainingDay> _days;
   @override
   List<TrainingDay> get days {
@@ -1135,7 +1229,7 @@ class _$GeneratedPlanImpl extends _GeneratedPlan {
 
   @override
   String toString() {
-    return 'GeneratedPlan(name: $name, daysPerWeek: $daysPerWeek, experienceLevel: $experienceLevel, days: $days)';
+    return 'GeneratedPlan(name: $name, daysPerWeek: $daysPerWeek, experienceLevel: $experienceLevel, splitName: $splitName, recommendedSchedule: $recommendedSchedule, days: $days)';
   }
 
   @override
@@ -1148,6 +1242,12 @@ class _$GeneratedPlanImpl extends _GeneratedPlan {
                 other.daysPerWeek == daysPerWeek) &&
             (identical(other.experienceLevel, experienceLevel) ||
                 other.experienceLevel == experienceLevel) &&
+            (identical(other.splitName, splitName) ||
+                other.splitName == splitName) &&
+            const DeepCollectionEquality().equals(
+              other._recommendedSchedule,
+              _recommendedSchedule,
+            ) &&
             const DeepCollectionEquality().equals(other._days, _days));
   }
 
@@ -1158,6 +1258,8 @@ class _$GeneratedPlanImpl extends _GeneratedPlan {
     name,
     daysPerWeek,
     experienceLevel,
+    splitName,
+    const DeepCollectionEquality().hash(_recommendedSchedule),
     const DeepCollectionEquality().hash(_days),
   );
 
@@ -1180,6 +1282,9 @@ abstract class _GeneratedPlan extends GeneratedPlan {
     required final String name,
     @JsonKey(name: 'days_per_week') required final int daysPerWeek,
     @JsonKey(name: 'experience_level') required final String experienceLevel,
+    @JsonKey(name: 'split_name') final String splitName,
+    @JsonKey(name: 'recommended_schedule')
+    final List<ScheduleDay> recommendedSchedule,
     required final List<TrainingDay> days,
   }) = _$GeneratedPlanImpl;
   const _GeneratedPlan._() : super._();
@@ -1195,6 +1300,12 @@ abstract class _GeneratedPlan extends GeneratedPlan {
   @override
   @JsonKey(name: 'experience_level')
   String get experienceLevel;
+  @override
+  @JsonKey(name: 'split_name')
+  String get splitName;
+  @override
+  @JsonKey(name: 'recommended_schedule')
+  List<ScheduleDay> get recommendedSchedule;
   @override
   List<TrainingDay> get days;
 

@@ -1,20 +1,12 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../../training/domain/training_models.dart';
+import 'schedule_day.dart';
+
+export 'schedule_day.dart';
 
 part 'generated_plan.freezed.dart';
 part 'generated_plan.g.dart';
-
-const generatorMovementPatterns = [
-  'horizontal_push',
-  'horizontal_pull',
-  'vertical_push',
-  'vertical_pull',
-  'hinge',
-  'squat',
-  'core',
-];
-const generatedPlanSlotCount = 7;
 
 @freezed
 class ScoredExercise with _$ScoredExercise {
@@ -46,6 +38,7 @@ class ExerciseSlot with _$ExerciseSlot {
   const ExerciseSlot._();
 
   const factory ExerciseSlot({
+    @Default(0) int order,
     @JsonKey(name: 'movement_pattern') required String movementPattern,
     @JsonKey(name: 'selected_exercise') ScoredExercise? selectedExercise,
     @Default([]) List<ScoredExercise> alternatives,
@@ -86,6 +79,7 @@ class ExerciseSlot with _$ExerciseSlot {
 class TrainingDay with _$TrainingDay {
   const factory TrainingDay({
     @JsonKey(name: 'day_number') required int dayNumber,
+    @JsonKey(name: 'week_day') int? weekDay,
     required String name,
     required List<ExerciseSlot> slots,
   }) = _TrainingDay;
@@ -102,6 +96,10 @@ class GeneratedPlan with _$GeneratedPlan {
     required String name,
     @JsonKey(name: 'days_per_week') required int daysPerWeek,
     @JsonKey(name: 'experience_level') required String experienceLevel,
+    @JsonKey(name: 'split_name') @Default('') String splitName,
+    @JsonKey(name: 'recommended_schedule')
+    @Default([])
+    List<ScheduleDay> recommendedSchedule,
     required List<TrainingDay> days,
   }) = _GeneratedPlan;
 
@@ -112,7 +110,7 @@ class GeneratedPlan with _$GeneratedPlan {
       days.length == daysPerWeek &&
       days.every(
         (day) =>
-            day.slots.length == generatedPlanSlotCount &&
+            day.slots.isNotEmpty &&
             day.slots.every((slot) => slot.selectedExercise != null),
       );
 
@@ -125,6 +123,12 @@ class GeneratedPlan with _$GeneratedPlan {
       name: name,
       experienceLevel: experienceLevel,
       isGenerated: true,
+      recommendedSchedule: recommendedSchedule.length == 7
+          ? [
+              for (final day in recommendedSchedule)
+                day.isRest ? null : day.workoutName,
+            ]
+          : null,
       workouts: days
           .map(
             (day) => WorkoutDraft(

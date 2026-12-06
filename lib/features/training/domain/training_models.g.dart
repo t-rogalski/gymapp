@@ -18,6 +18,9 @@ _$TrainingPlanModelImpl _$$TrainingPlanModelImplFromJson(
   experienceLevel: json['experience_level'] as String? ?? 'intermediate',
   mesocycleWeeks: (json['mesocycle_weeks'] as num?)?.toInt(),
   isGenerated: json['is_generated'] as bool? ?? false,
+  recommendedSchedule: (json['recommended_schedule'] as List<dynamic>?)
+      ?.map((e) => e as String?)
+      .toList(),
   isActive: json['is_active'] as bool? ?? false,
 );
 
@@ -31,6 +34,7 @@ Map<String, dynamic> _$$TrainingPlanModelImplToJson(
   'experience_level': instance.experienceLevel,
   'mesocycle_weeks': instance.mesocycleWeeks,
   'is_generated': instance.isGenerated,
+  'recommended_schedule': instance.recommendedSchedule,
   'is_active': instance.isActive,
 };
 
