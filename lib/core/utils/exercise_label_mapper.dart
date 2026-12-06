@@ -15,9 +15,11 @@ abstract final class ExerciseLabelMapper {
 
   static const _muscleLabels = {
     'abs': 'mięśnie brzucha',
+    'adductors': 'przywodziciele uda',
     'biceps': 'biceps',
     'calves': 'łydki',
     'chest': 'klatka piersiowa',
+    'forearms': 'przedramiona',
     'front_delt': 'przedni akton barków',
     'glutes': 'pośladki',
     'hamstrings': 'mięsień dwugłowy uda',

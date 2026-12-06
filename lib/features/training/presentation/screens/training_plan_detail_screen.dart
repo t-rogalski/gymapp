@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:collection/collection.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../volume/presentation/providers/volume_provider.dart';
 import '../../data/training_mutation_repository.dart';
 import '../controllers/workout_order_draft.dart';
 import '../providers/training_provider.dart';
@@ -136,7 +137,9 @@ class _TrainingPlanDetailScreenState
             ),
       );
       if (!mounted) return;
-      ref.invalidate(planWorkoutsProvider(widget.planId));
+      ref
+        ..invalidate(planWorkoutsProvider(widget.planId))
+        ..invalidate(planVolumeProvider(widget.planId));
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(const SnackBar(content: Text('Kolejność zapisana')));

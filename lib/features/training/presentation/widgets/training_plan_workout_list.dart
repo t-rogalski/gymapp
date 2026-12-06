@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../domain/training_models.dart';
 import '../providers/training_provider.dart';
+import '../../../volume/presentation/widgets/volume_section.dart';
 import 'plan_week_strip.dart';
 import 'workout_order_editor.dart';
 
@@ -63,6 +64,7 @@ class TrainingPlanWorkoutList extends ConsumerWidget {
             ],
           ),
           onReorder: isSavingOrder ? (_, _) {} : onReorder,
+          footer: VolumeSection(planId: planId),
         ),
       ),
     );

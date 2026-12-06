@@ -1138,10 +1138,10 @@ mixin _$ExerciseCatalogModel {
   @JsonKey(name: 'loading_scheme')
   ExerciseLoadingScheme get loadingScheme => throw _privateConstructorUsedError;
   String get equipment => throw _privateConstructorUsedError;
-  @JsonKey(name: 'primary_muscles')
-  List<String> get primaryMuscles => throw _privateConstructorUsedError;
-  @JsonKey(name: 'secondary_muscles')
-  List<String> get secondaryMuscles => throw _privateConstructorUsedError;
+
+  /// Muscle -> share of a set (1.0 prime mover, 0.5 synergist, 0.25 minor).
+  @JsonKey(name: 'muscle_weights')
+  Map<String, double> get muscleWeights => throw _privateConstructorUsedError;
 
   /// Serializes this ExerciseCatalogModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -1166,8 +1166,7 @@ abstract class $ExerciseCatalogModelCopyWith<$Res> {
     @JsonKey(name: 'movement_pattern') String movementPattern,
     @JsonKey(name: 'loading_scheme') ExerciseLoadingScheme loadingScheme,
     String equipment,
-    @JsonKey(name: 'primary_muscles') List<String> primaryMuscles,
-    @JsonKey(name: 'secondary_muscles') List<String> secondaryMuscles,
+    @JsonKey(name: 'muscle_weights') Map<String, double> muscleWeights,
   });
 }
 
@@ -1194,8 +1193,7 @@ class _$ExerciseCatalogModelCopyWithImpl<
     Object? movementPattern = null,
     Object? loadingScheme = null,
     Object? equipment = null,
-    Object? primaryMuscles = null,
-    Object? secondaryMuscles = null,
+    Object? muscleWeights = null,
   }) {
     return _then(
       _value.copyWith(
@@ -1219,14 +1217,10 @@ class _$ExerciseCatalogModelCopyWithImpl<
                 ? _value.equipment
                 : equipment // ignore: cast_nullable_to_non_nullable
                       as String,
-            primaryMuscles: null == primaryMuscles
-                ? _value.primaryMuscles
-                : primaryMuscles // ignore: cast_nullable_to_non_nullable
-                      as List<String>,
-            secondaryMuscles: null == secondaryMuscles
-                ? _value.secondaryMuscles
-                : secondaryMuscles // ignore: cast_nullable_to_non_nullable
-                      as List<String>,
+            muscleWeights: null == muscleWeights
+                ? _value.muscleWeights
+                : muscleWeights // ignore: cast_nullable_to_non_nullable
+                      as Map<String, double>,
           )
           as $Val,
     );
@@ -1248,8 +1242,7 @@ abstract class _$$ExerciseCatalogModelImplCopyWith<$Res>
     @JsonKey(name: 'movement_pattern') String movementPattern,
     @JsonKey(name: 'loading_scheme') ExerciseLoadingScheme loadingScheme,
     String equipment,
-    @JsonKey(name: 'primary_muscles') List<String> primaryMuscles,
-    @JsonKey(name: 'secondary_muscles') List<String> secondaryMuscles,
+    @JsonKey(name: 'muscle_weights') Map<String, double> muscleWeights,
   });
 }
 
@@ -1272,8 +1265,7 @@ class __$$ExerciseCatalogModelImplCopyWithImpl<$Res>
     Object? movementPattern = null,
     Object? loadingScheme = null,
     Object? equipment = null,
-    Object? primaryMuscles = null,
-    Object? secondaryMuscles = null,
+    Object? muscleWeights = null,
   }) {
     return _then(
       _$ExerciseCatalogModelImpl(
@@ -1297,14 +1289,10 @@ class __$$ExerciseCatalogModelImplCopyWithImpl<$Res>
             ? _value.equipment
             : equipment // ignore: cast_nullable_to_non_nullable
                   as String,
-        primaryMuscles: null == primaryMuscles
-            ? _value._primaryMuscles
-            : primaryMuscles // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
-        secondaryMuscles: null == secondaryMuscles
-            ? _value._secondaryMuscles
-            : secondaryMuscles // ignore: cast_nullable_to_non_nullable
-                  as List<String>,
+        muscleWeights: null == muscleWeights
+            ? _value._muscleWeights
+            : muscleWeights // ignore: cast_nullable_to_non_nullable
+                  as Map<String, double>,
       ),
     );
   }
@@ -1312,7 +1300,7 @@ class __$$ExerciseCatalogModelImplCopyWithImpl<$Res>
 
 /// @nodoc
 @JsonSerializable()
-class _$ExerciseCatalogModelImpl implements _ExerciseCatalogModel {
+class _$ExerciseCatalogModelImpl extends _ExerciseCatalogModel {
   const _$ExerciseCatalogModelImpl({
     required this.id,
     required this.name,
@@ -1320,12 +1308,10 @@ class _$ExerciseCatalogModelImpl implements _ExerciseCatalogModel {
     @JsonKey(name: 'loading_scheme')
     this.loadingScheme = ExerciseLoadingScheme.weight,
     this.equipment = '',
-    @JsonKey(name: 'primary_muscles')
-    final List<String> primaryMuscles = const [],
-    @JsonKey(name: 'secondary_muscles')
-    final List<String> secondaryMuscles = const [],
-  }) : _primaryMuscles = primaryMuscles,
-       _secondaryMuscles = secondaryMuscles;
+    @JsonKey(name: 'muscle_weights')
+    final Map<String, double> muscleWeights = const {},
+  }) : _muscleWeights = muscleWeights,
+       super._();
 
   factory _$ExerciseCatalogModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$ExerciseCatalogModelImplFromJson(json);
@@ -1343,28 +1329,22 @@ class _$ExerciseCatalogModelImpl implements _ExerciseCatalogModel {
   @override
   @JsonKey()
   final String equipment;
-  final List<String> _primaryMuscles;
-  @override
-  @JsonKey(name: 'primary_muscles')
-  List<String> get primaryMuscles {
-    if (_primaryMuscles is EqualUnmodifiableListView) return _primaryMuscles;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_primaryMuscles);
-  }
 
-  final List<String> _secondaryMuscles;
+  /// Muscle -> share of a set (1.0 prime mover, 0.5 synergist, 0.25 minor).
+  final Map<String, double> _muscleWeights;
+
+  /// Muscle -> share of a set (1.0 prime mover, 0.5 synergist, 0.25 minor).
   @override
-  @JsonKey(name: 'secondary_muscles')
-  List<String> get secondaryMuscles {
-    if (_secondaryMuscles is EqualUnmodifiableListView)
-      return _secondaryMuscles;
+  @JsonKey(name: 'muscle_weights')
+  Map<String, double> get muscleWeights {
+    if (_muscleWeights is EqualUnmodifiableMapView) return _muscleWeights;
     // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_secondaryMuscles);
+    return EqualUnmodifiableMapView(_muscleWeights);
   }
 
   @override
   String toString() {
-    return 'ExerciseCatalogModel(id: $id, name: $name, movementPattern: $movementPattern, loadingScheme: $loadingScheme, equipment: $equipment, primaryMuscles: $primaryMuscles, secondaryMuscles: $secondaryMuscles)';
+    return 'ExerciseCatalogModel(id: $id, name: $name, movementPattern: $movementPattern, loadingScheme: $loadingScheme, equipment: $equipment, muscleWeights: $muscleWeights)';
   }
 
   @override
@@ -1381,12 +1361,8 @@ class _$ExerciseCatalogModelImpl implements _ExerciseCatalogModel {
             (identical(other.equipment, equipment) ||
                 other.equipment == equipment) &&
             const DeepCollectionEquality().equals(
-              other._primaryMuscles,
-              _primaryMuscles,
-            ) &&
-            const DeepCollectionEquality().equals(
-              other._secondaryMuscles,
-              _secondaryMuscles,
+              other._muscleWeights,
+              _muscleWeights,
             ));
   }
 
@@ -1399,8 +1375,7 @@ class _$ExerciseCatalogModelImpl implements _ExerciseCatalogModel {
     movementPattern,
     loadingScheme,
     equipment,
-    const DeepCollectionEquality().hash(_primaryMuscles),
-    const DeepCollectionEquality().hash(_secondaryMuscles),
+    const DeepCollectionEquality().hash(_muscleWeights),
   );
 
   /// Create a copy of ExerciseCatalogModel
@@ -1421,16 +1396,16 @@ class _$ExerciseCatalogModelImpl implements _ExerciseCatalogModel {
   }
 }
 
-abstract class _ExerciseCatalogModel implements ExerciseCatalogModel {
+abstract class _ExerciseCatalogModel extends ExerciseCatalogModel {
   const factory _ExerciseCatalogModel({
     required final int id,
     required final String name,
     @JsonKey(name: 'movement_pattern') final String movementPattern,
     @JsonKey(name: 'loading_scheme') final ExerciseLoadingScheme loadingScheme,
     final String equipment,
-    @JsonKey(name: 'primary_muscles') final List<String> primaryMuscles,
-    @JsonKey(name: 'secondary_muscles') final List<String> secondaryMuscles,
+    @JsonKey(name: 'muscle_weights') final Map<String, double> muscleWeights,
   }) = _$ExerciseCatalogModelImpl;
+  const _ExerciseCatalogModel._() : super._();
 
   factory _ExerciseCatalogModel.fromJson(Map<String, dynamic> json) =
       _$ExerciseCatalogModelImpl.fromJson;
@@ -1447,12 +1422,11 @@ abstract class _ExerciseCatalogModel implements ExerciseCatalogModel {
   ExerciseLoadingScheme get loadingScheme;
   @override
   String get equipment;
+
+  /// Muscle -> share of a set (1.0 prime mover, 0.5 synergist, 0.25 minor).
   @override
-  @JsonKey(name: 'primary_muscles')
-  List<String> get primaryMuscles;
-  @override
-  @JsonKey(name: 'secondary_muscles')
-  List<String> get secondaryMuscles;
+  @JsonKey(name: 'muscle_weights')
+  Map<String, double> get muscleWeights;
 
   /// Create a copy of ExerciseCatalogModel
   /// with the given fields replaced by the non-null parameter values.

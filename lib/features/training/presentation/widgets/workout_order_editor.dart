@@ -11,6 +11,7 @@ class WorkoutOrderEditor extends StatelessWidget {
     required this.exercisesById,
     required this.header,
     required this.onReorder,
+    this.footer,
     super.key,
   });
 
@@ -19,6 +20,7 @@ class WorkoutOrderEditor extends StatelessWidget {
   final Map<int, ExerciseCatalogModel> exercisesById;
   final Widget header;
   final ReorderCallback onReorder;
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +30,7 @@ class WorkoutOrderEditor extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 16),
         child: header,
       ),
+      footer: footer,
       itemCount: workouts.length,
       buildDefaultDragHandles: false,
       onReorderItem: onReorder,

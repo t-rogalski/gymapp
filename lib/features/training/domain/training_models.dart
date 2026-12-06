@@ -67,6 +67,11 @@ class StartedWorkoutSessionModel with _$StartedWorkoutSessionModel {
 
 @freezed
 class ExerciseCatalogModel with _$ExerciseCatalogModel {
+  const ExerciseCatalogModel._();
+
+  /// Weight from which a muscle counts as a prime mover.
+  static const primaryWeightThreshold = 0.75;
+
   const factory ExerciseCatalogModel({
     required int id,
     required String name,
@@ -75,14 +80,29 @@ class ExerciseCatalogModel with _$ExerciseCatalogModel {
     @Default(ExerciseLoadingScheme.weight)
     ExerciseLoadingScheme loadingScheme,
     @Default('') String equipment,
-    @JsonKey(name: 'primary_muscles') @Default([]) List<String> primaryMuscles,
-    @JsonKey(name: 'secondary_muscles')
-    @Default([])
-    List<String> secondaryMuscles,
+    /// Muscle -> share of a set (1.0 prime mover, 0.5 synergist, 0.25 minor).
+    @JsonKey(name: 'muscle_weights')
+    @Default({})
+    Map<String, double> muscleWeights,
   }) = _ExerciseCatalogModel;
 
   factory ExerciseCatalogModel.fromJson(Map<String, dynamic> json) =>
       _$ExerciseCatalogModelFromJson(json);
+
+  List<String> get primaryMuscles => _musclesWhere(
+    (weight) => weight >= primaryWeightThreshold,
+  );
+
+  List<String> get secondaryMuscles => _musclesWhere(
+    (weight) => weight < primaryWeightThreshold,
+  );
+
+  List<String> _musclesWhere(bool Function(double weight) test) {
+    final entries =
+        muscleWeights.entries.where((entry) => test(entry.value)).toList()
+          ..sort((a, b) => b.value.compareTo(a.value));
+    return entries.map((entry) => entry.key).toList();
+  }
 }
 
 @freezed

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_text_styles.dart';
+import 'volume_colors.dart';
 
 class AppTheme {
   AppTheme._();
@@ -8,6 +9,7 @@ class AppTheme {
   static ThemeData get light {
     return ThemeData(
       useMaterial3: true,
+      extensions: const [VolumeColors.light],
       colorScheme: const ColorScheme.light(
         primary: AppColors.sageDark,
         secondary: AppColors.blush,

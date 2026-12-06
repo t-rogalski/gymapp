@@ -6,8 +6,10 @@ import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../data/training_plan_editor_repository.dart';
 import '../../data/training_repository.dart';
 import '../../domain/training_models.dart';
+import '../../../volume/presentation/widgets/volume_preview_section.dart';
 import '../providers/training_provider.dart';
 import '../widgets/workout_editor.dart';
+import 'plan_cache_invalidation.dart';
 
 class CreatePlanScreen extends ConsumerStatefulWidget {
   const CreatePlanScreen({
@@ -99,6 +101,8 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
               icon: const Icon(Icons.add),
               label: const Text('Dodaj trening'),
             ),
+            const SizedBox(height: 12),
+            VolumePreviewSection(workouts: List.unmodifiable(_workouts)),
             const SizedBox(height: 20),
             FilledButton(
               onPressed: _isSaving ? null : _savePlan,
@@ -176,19 +180,11 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
     }
   }
 
-  void _invalidateEditedPlanData(int planId) {
-    ref.invalidate(trainingPlansProvider);
-    ref.invalidate(editablePlanWorkoutsProvider(planId));
-    ref.invalidate(planWorkoutsProvider(planId));
-
-    final workoutIds = <int>{
-      ...widget.initialWorkouts.map((workout) => workout.id).whereType<int>(),
-      ..._workouts.map((workout) => workout.id).whereType<int>(),
-    };
-    for (final workoutId in workoutIds) {
-      ref.invalidate(workoutExercisesProvider(planId, workoutId));
-    }
-  }
+  void _invalidateEditedPlanData(int planId) => invalidateEditedPlan(
+    ref,
+    planId,
+    [...widget.initialWorkouts, ..._workouts].map((w) => w.id).whereType<int>(),
+  );
 
   void _showError(String message) {
     ScaffoldMessenger.of(

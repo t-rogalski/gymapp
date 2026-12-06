@@ -105,16 +105,11 @@ _$ExerciseCatalogModelImpl _$$ExerciseCatalogModelImplFromJson(
       ) ??
       ExerciseLoadingScheme.weight,
   equipment: json['equipment'] as String? ?? '',
-  primaryMuscles:
-      (json['primary_muscles'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
-      const [],
-  secondaryMuscles:
-      (json['secondary_muscles'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toList() ??
-      const [],
+  muscleWeights:
+      (json['muscle_weights'] as Map<String, dynamic>?)?.map(
+        (k, e) => MapEntry(k, (e as num).toDouble()),
+      ) ??
+      const {},
 );
 
 Map<String, dynamic> _$$ExerciseCatalogModelImplToJson(
@@ -125,8 +120,7 @@ Map<String, dynamic> _$$ExerciseCatalogModelImplToJson(
   'movement_pattern': instance.movementPattern,
   'loading_scheme': _$ExerciseLoadingSchemeEnumMap[instance.loadingScheme]!,
   'equipment': instance.equipment,
-  'primary_muscles': instance.primaryMuscles,
-  'secondary_muscles': instance.secondaryMuscles,
+  'muscle_weights': instance.muscleWeights,
 };
 
 const _$ExerciseLoadingSchemeEnumMap = {
