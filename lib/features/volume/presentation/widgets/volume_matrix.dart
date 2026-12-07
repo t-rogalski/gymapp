@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../domain/plan_volume.dart';
-import '../volume_labels.dart';
+import 'group_header.dart';
 import 'muscle_detail_sheet.dart';
 import 'muscle_row.dart';
 import 'volume_cell.dart';
@@ -61,13 +61,8 @@ class VolumeMatrix extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Text('MIĘSIEŃ', style: labelStyle),
             ),
-            groupHeader: (group) => Padding(
-              padding: const EdgeInsets.only(bottom: 4),
-              child: Text(
-                muscleGroupLabel(group).toUpperCase(),
-                style: labelStyle,
-              ),
-            ),
+            groupHeader: (group) =>
+                GroupNameHeader(group: group, total: volume.groups[group]),
             row: (muscle, data) =>
                 MuscleNameCell(muscle: muscle, onTap: () => open(muscle, data)),
           ),
@@ -111,7 +106,10 @@ class VolumeMatrix extends StatelessWidget {
                 child: Text('TYDZIEŃ', style: labelStyle),
               ),
             ),
-            groupHeader: (_) => const SizedBox.shrink(),
+            groupHeader: (group) => switch (volume.groups[group]) {
+              final total? => GroupWeekHeader(total: total),
+              null => const SizedBox.shrink(),
+            },
             row: (muscle, data) =>
                 WeekSummaryCell(volume: data, onTap: () => open(muscle, data)),
           ),

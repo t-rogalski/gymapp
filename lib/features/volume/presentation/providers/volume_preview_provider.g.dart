@@ -6,7 +6,7 @@ part of 'volume_preview_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$volumePreviewHash() => r'65db462bac23787447b09c037d84db4db58d61ae';
+String _$volumePreviewHash() => r'007957edeff216d100545299b8179bb21d425092';
 
 /// Live volume of the plan being edited. Call [schedule] on every draft
 /// change; requests are debounced and out-of-date responses are dropped.

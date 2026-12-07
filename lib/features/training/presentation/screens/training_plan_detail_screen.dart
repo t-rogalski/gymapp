@@ -170,13 +170,16 @@ class _TrainingPlanDetailScreenState
           .read(trainingMutationRepositoryProvider)
           .deletePlan(widget.planId);
       if (!context.mounted) return;
-      // The deleted plan may be the active one: drop its progress too, or
-      // the home "Rozpocznij trening" tile keeps pointing at it.
-      ref
-        ..invalidate(trainingPlansProvider)
-        ..invalidate(activePlanProgressProvider)
-        ..invalidate(planWorkoutsProvider(widget.planId));
+      // Leave first: invalidating while this screen still watches the
+      // deleted plan would refetch its workouts (404) and flash an error.
+      // Its own providers dispose once unwatched; only shared lists are
+      // refreshed. The plan may have been the active one, so its progress
+      // goes too, or the home "Rozpocznij trening" tile keeps pointing at it.
+      final container = ProviderScope.containerOf(context, listen: false);
       context.pop();
+      container
+        ..invalidate(trainingPlansProvider)
+        ..invalidate(activePlanProgressProvider);
     } on Object catch (error) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

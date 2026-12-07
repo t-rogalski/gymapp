@@ -2,7 +2,12 @@ import '../../training/domain/training_models.dart';
 
 /// Editor drafts -> `POST /api/volume/preview/` body. Sessions get stable
 /// 1-based ids. Only sets matter for volume, so reps are not sent.
-Map<String, dynamic> volumePreviewPayload(List<WorkoutDraft> workouts) => {
+/// [goal] picks the volume targets; without it the user's goal is used.
+Map<String, dynamic> volumePreviewPayload(
+  List<WorkoutDraft> workouts, {
+  String? goal,
+}) => {
+  'goal': ?goal,
   'sessions': [
     for (var index = 0; index < workouts.length; index++)
       {

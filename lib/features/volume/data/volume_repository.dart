@@ -28,11 +28,14 @@ class VolumeRepository {
   }
 
   /// Volume of an unsaved plan (editor preview); nothing is stored.
-  Future<PlanVolume> previewVolume(List<WorkoutDraft> workouts) async {
+  Future<PlanVolume> previewVolume(
+    List<WorkoutDraft> workouts, {
+    String? goal,
+  }) async {
     try {
       final response = await _dio.post<Map<String, dynamic>>(
         '/api/volume/preview/',
-        data: volumePreviewPayload(workouts),
+        data: volumePreviewPayload(workouts, goal: goal),
       );
       final data = response.data;
       if (data == null) throw ApiException('Brak danych o objętości planu.');

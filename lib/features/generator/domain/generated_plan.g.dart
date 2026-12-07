@@ -116,6 +116,7 @@ _$GeneratedPlanImpl _$$GeneratedPlanImplFromJson(Map<String, dynamic> json) =>
       name: json['name'] as String,
       daysPerWeek: (json['days_per_week'] as num).toInt(),
       experienceLevel: json['experience_level'] as String,
+      goal: json['goal'] as String?,
       splitName: json['split_name'] as String? ?? '',
       recommendedSchedule:
           (json['recommended_schedule'] as List<dynamic>?)
@@ -132,6 +133,7 @@ Map<String, dynamic> _$$GeneratedPlanImplToJson(_$GeneratedPlanImpl instance) =>
       'name': instance.name,
       'days_per_week': instance.daysPerWeek,
       'experience_level': instance.experienceLevel,
+      'goal': instance.goal,
       'split_name': instance.splitName,
       'recommended_schedule': instance.recommendedSchedule,
       'days': instance.days,

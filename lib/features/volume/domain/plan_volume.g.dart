@@ -130,6 +130,34 @@ Map<String, dynamic> _$$MuscleVolumeImplToJson(_$MuscleVolumeImpl instance) =>
       'contributions': instance.contributions,
     };
 
+_$GroupVolumeImpl _$$GroupVolumeImplFromJson(Map<String, dynamic> json) =>
+    _$GroupVolumeImpl(
+      weeklySets: (json['weekly_sets'] as num).toDouble(),
+      frequency: (json['frequency'] as num?)?.toInt() ?? 0,
+      status:
+          $enumDecodeNullable(
+            _$VolumeStatusEnumMap,
+            json['status'],
+            unknownValue: VolumeStatus.unknown,
+          ) ??
+          VolumeStatus.unknown,
+      perSession:
+          (json['per_session'] as List<dynamic>?)
+              ?.map((e) => SessionVolume.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
+      target: MuscleTarget.fromJson(json['target'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$$GroupVolumeImplToJson(_$GroupVolumeImpl instance) =>
+    <String, dynamic>{
+      'weekly_sets': instance.weeklySets,
+      'frequency': instance.frequency,
+      'status': _$VolumeStatusEnumMap[instance.status]!,
+      'per_session': instance.perSession,
+      'target': instance.target,
+    };
+
 _$VolumeWarningImpl _$$VolumeWarningImplFromJson(Map<String, dynamic> json) =>
     _$VolumeWarningImpl(
       code: json['code'] as String,
@@ -157,6 +185,12 @@ _$PlanVolumeImpl _$$PlanVolumeImplFromJson(Map<String, dynamic> json) =>
                 MapEntry(k, MuscleVolume.fromJson(e as Map<String, dynamic>)),
           ) ??
           const {},
+      groups:
+          (json['groups'] as Map<String, dynamic>?)?.map(
+            (k, e) =>
+                MapEntry(k, GroupVolume.fromJson(e as Map<String, dynamic>)),
+          ) ??
+          const {},
       warnings:
           (json['warnings'] as List<dynamic>?)
               ?.map((e) => VolumeWarning.fromJson(e as Map<String, dynamic>))
@@ -168,5 +202,6 @@ Map<String, dynamic> _$$PlanVolumeImplToJson(_$PlanVolumeImpl instance) =>
     <String, dynamic>{
       'sessions': instance.sessions,
       'muscles': instance.muscles,
+      'groups': instance.groups,
       'warnings': instance.warnings,
     };

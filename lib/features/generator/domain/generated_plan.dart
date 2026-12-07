@@ -102,6 +102,9 @@ class GeneratedPlan with _$GeneratedPlan {
     required String name,
     @JsonKey(name: 'days_per_week') required int daysPerWeek,
     @JsonKey(name: 'experience_level') required String experienceLevel,
+
+    /// `hypertrophy` or `strength`; drives the volume targets.
+    String? goal,
     @JsonKey(name: 'split_name') @Default('') String splitName,
     @JsonKey(name: 'recommended_schedule')
     @Default([])
@@ -135,25 +138,28 @@ class GeneratedPlan with _$GeneratedPlan {
                 day.isRest ? null : day.workoutName,
             ]
           : null,
-      workouts: days
-          .map(
-            (day) => WorkoutDraft(
-              name: day.name,
-              exercises: day.slots
-                  .map(
-                    (slot) => WorkoutExerciseDraft(
-                      exerciseId: slot.selectedExercise!.exercise.id,
-                      targetSets: slot.prescription.sets,
-                      repMin: slot.isRirOnly ? null : slot.prescription.repsMin,
-                      repMax: slot.isRirOnly ? null : slot.prescription.repsMax,
-                      targetRir: slot.prescription.rir,
-                      restSeconds: slot.prescription.restSeconds,
-                    ),
-                  )
-                  .toList(),
-            ),
-          )
-          .toList(),
+      workouts: workoutDrafts,
     );
   }
+
+  /// Workouts with the currently selected exercises (slots without a
+  /// selection are skipped); used for saving and the volume preview.
+  List<WorkoutDraft> get workoutDrafts => [
+    for (final day in days)
+      WorkoutDraft(
+        name: day.name,
+        exercises: [
+          for (final slot in day.slots)
+            if (slot.selectedExercise case final selected?)
+              WorkoutExerciseDraft(
+                exerciseId: selected.exercise.id,
+                targetSets: slot.prescription.sets,
+                repMin: slot.isRirOnly ? null : slot.prescription.repsMin,
+                repMax: slot.isRirOnly ? null : slot.prescription.repsMax,
+                targetRir: slot.prescription.rir,
+                restSeconds: slot.prescription.restSeconds,
+              ),
+        ],
+      ),
+  ];
 }

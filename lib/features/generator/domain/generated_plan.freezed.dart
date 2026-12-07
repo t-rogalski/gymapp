@@ -1141,6 +1141,9 @@ mixin _$GeneratedPlan {
   int get daysPerWeek => throw _privateConstructorUsedError;
   @JsonKey(name: 'experience_level')
   String get experienceLevel => throw _privateConstructorUsedError;
+
+  /// `hypertrophy` or `strength`; drives the volume targets.
+  String? get goal => throw _privateConstructorUsedError;
   @JsonKey(name: 'split_name')
   String get splitName => throw _privateConstructorUsedError;
   @JsonKey(name: 'recommended_schedule')
@@ -1169,6 +1172,7 @@ abstract class $GeneratedPlanCopyWith<$Res> {
     String name,
     @JsonKey(name: 'days_per_week') int daysPerWeek,
     @JsonKey(name: 'experience_level') String experienceLevel,
+    String? goal,
     @JsonKey(name: 'split_name') String splitName,
     @JsonKey(name: 'recommended_schedule')
     List<ScheduleDay> recommendedSchedule,
@@ -1194,6 +1198,7 @@ class _$GeneratedPlanCopyWithImpl<$Res, $Val extends GeneratedPlan>
     Object? name = null,
     Object? daysPerWeek = null,
     Object? experienceLevel = null,
+    Object? goal = freezed,
     Object? splitName = null,
     Object? recommendedSchedule = null,
     Object? days = null,
@@ -1212,6 +1217,10 @@ class _$GeneratedPlanCopyWithImpl<$Res, $Val extends GeneratedPlan>
                 ? _value.experienceLevel
                 : experienceLevel // ignore: cast_nullable_to_non_nullable
                       as String,
+            goal: freezed == goal
+                ? _value.goal
+                : goal // ignore: cast_nullable_to_non_nullable
+                      as String?,
             splitName: null == splitName
                 ? _value.splitName
                 : splitName // ignore: cast_nullable_to_non_nullable
@@ -1243,6 +1252,7 @@ abstract class _$$GeneratedPlanImplCopyWith<$Res>
     String name,
     @JsonKey(name: 'days_per_week') int daysPerWeek,
     @JsonKey(name: 'experience_level') String experienceLevel,
+    String? goal,
     @JsonKey(name: 'split_name') String splitName,
     @JsonKey(name: 'recommended_schedule')
     List<ScheduleDay> recommendedSchedule,
@@ -1267,6 +1277,7 @@ class __$$GeneratedPlanImplCopyWithImpl<$Res>
     Object? name = null,
     Object? daysPerWeek = null,
     Object? experienceLevel = null,
+    Object? goal = freezed,
     Object? splitName = null,
     Object? recommendedSchedule = null,
     Object? days = null,
@@ -1285,6 +1296,10 @@ class __$$GeneratedPlanImplCopyWithImpl<$Res>
             ? _value.experienceLevel
             : experienceLevel // ignore: cast_nullable_to_non_nullable
                   as String,
+        goal: freezed == goal
+            ? _value.goal
+            : goal // ignore: cast_nullable_to_non_nullable
+                  as String?,
         splitName: null == splitName
             ? _value.splitName
             : splitName // ignore: cast_nullable_to_non_nullable
@@ -1309,6 +1324,7 @@ class _$GeneratedPlanImpl extends _GeneratedPlan {
     required this.name,
     @JsonKey(name: 'days_per_week') required this.daysPerWeek,
     @JsonKey(name: 'experience_level') required this.experienceLevel,
+    this.goal,
     @JsonKey(name: 'split_name') this.splitName = '',
     @JsonKey(name: 'recommended_schedule')
     final List<ScheduleDay> recommendedSchedule = const [],
@@ -1328,6 +1344,10 @@ class _$GeneratedPlanImpl extends _GeneratedPlan {
   @override
   @JsonKey(name: 'experience_level')
   final String experienceLevel;
+
+  /// `hypertrophy` or `strength`; drives the volume targets.
+  @override
+  final String? goal;
   @override
   @JsonKey(name: 'split_name')
   final String splitName;
@@ -1351,7 +1371,7 @@ class _$GeneratedPlanImpl extends _GeneratedPlan {
 
   @override
   String toString() {
-    return 'GeneratedPlan(name: $name, daysPerWeek: $daysPerWeek, experienceLevel: $experienceLevel, splitName: $splitName, recommendedSchedule: $recommendedSchedule, days: $days)';
+    return 'GeneratedPlan(name: $name, daysPerWeek: $daysPerWeek, experienceLevel: $experienceLevel, goal: $goal, splitName: $splitName, recommendedSchedule: $recommendedSchedule, days: $days)';
   }
 
   @override
@@ -1364,6 +1384,7 @@ class _$GeneratedPlanImpl extends _GeneratedPlan {
                 other.daysPerWeek == daysPerWeek) &&
             (identical(other.experienceLevel, experienceLevel) ||
                 other.experienceLevel == experienceLevel) &&
+            (identical(other.goal, goal) || other.goal == goal) &&
             (identical(other.splitName, splitName) ||
                 other.splitName == splitName) &&
             const DeepCollectionEquality().equals(
@@ -1380,6 +1401,7 @@ class _$GeneratedPlanImpl extends _GeneratedPlan {
     name,
     daysPerWeek,
     experienceLevel,
+    goal,
     splitName,
     const DeepCollectionEquality().hash(_recommendedSchedule),
     const DeepCollectionEquality().hash(_days),
@@ -1404,6 +1426,7 @@ abstract class _GeneratedPlan extends GeneratedPlan {
     required final String name,
     @JsonKey(name: 'days_per_week') required final int daysPerWeek,
     @JsonKey(name: 'experience_level') required final String experienceLevel,
+    final String? goal,
     @JsonKey(name: 'split_name') final String splitName,
     @JsonKey(name: 'recommended_schedule')
     final List<ScheduleDay> recommendedSchedule,
@@ -1422,6 +1445,10 @@ abstract class _GeneratedPlan extends GeneratedPlan {
   @override
   @JsonKey(name: 'experience_level')
   String get experienceLevel;
+
+  /// `hypertrophy` or `strength`; drives the volume targets.
+  @override
+  String? get goal;
   @override
   @JsonKey(name: 'split_name')
   String get splitName;

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../training/data/training_repository.dart';
 import '../../../training/presentation/providers/training_provider.dart';
+import '../../../volume/presentation/widgets/volume_preview_section.dart';
 import '../../domain/generated_plan.dart';
 import '../widgets/plan_save_bar.dart';
 import '../widgets/training_day_card.dart';
@@ -97,6 +98,13 @@ class _GeneratedPlanScreenState extends ConsumerState<GeneratedPlanScreen> {
             onSelect: (slotIndex, exercise) =>
                 _selectExercise(dayIndex, slotIndex, exercise),
           ),
+        const SizedBox(height: 16),
+        VolumePreviewSection(
+          workouts: _plan.workoutDrafts,
+          goal: _plan.goal,
+          title: 'Objętość planu',
+          subtitle: _volumeSubtitle(_plan.goal),
+        ),
       ],
     ),
     bottomNavigationBar: PlanSaveBar(
@@ -106,3 +114,10 @@ class _GeneratedPlanScreenState extends ConsumerState<GeneratedPlanScreen> {
     ),
   );
 }
+
+String _volumeSubtitle(String? goal) => switch (goal) {
+  'strength' => 'Cele serii dla siły; zmienia się po wymianie ćwiczeń',
+  'hypertrophy' =>
+    'Cele serii dla hipertrofii; zmienia się po wymianie ćwiczeń',
+  _ => 'Zmienia się po wymianie ćwiczeń',
+};
