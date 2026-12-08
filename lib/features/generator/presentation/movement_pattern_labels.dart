@@ -11,6 +11,7 @@ const movementPatternLabels = {
   'isolation_chest': 'Izolacja · klatka',
   'isolation_back': 'Izolacja · plecy',
   'isolation_lateral_delt': 'Izolacja · boczne barki',
+  'isolation_rear_delt': 'Izolacja · tylne barki',
   'isolation_biceps': 'Izolacja · biceps',
   'isolation_triceps': 'Izolacja · triceps',
   'calves': 'Łydki',

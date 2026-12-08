@@ -85,25 +85,6 @@ class MuscleVolume with _$MuscleVolume {
       _$MuscleVolumeFromJson(json);
 }
 
-/// A muscle group rated as a whole (e.g. back): every exercise counts once,
-/// with its highest weight among the group's muscles, so the total is not
-/// the sum of the group's muscle rows.
-@freezed
-class GroupVolume with _$GroupVolume {
-  const factory GroupVolume({
-    @JsonKey(name: 'weekly_sets') required double weeklySets,
-    @Default(0) int frequency,
-    @JsonKey(unknownEnumValue: VolumeStatus.unknown)
-    @Default(VolumeStatus.unknown)
-    VolumeStatus status,
-    @JsonKey(name: 'per_session') @Default([]) List<SessionVolume> perSession,
-    required MuscleTarget target,
-  }) = _GroupVolume;
-
-  factory GroupVolume.fromJson(Map<String, dynamic> json) =>
-      _$GroupVolumeFromJson(json);
-}
-
 @freezed
 class VolumeWarning with _$VolumeWarning {
   const factory VolumeWarning({
@@ -126,25 +107,30 @@ class PlanVolume with _$PlanVolume {
     /// Ordered by muscle group (backend order is preserved).
     @Default({}) Map<String, MuscleVolume> muscles,
 
-    /// Group totals without double counting (only `back` today).
-    @Default({}) Map<String, GroupVolume> groups,
     @Default([]) List<VolumeWarning> warnings,
   }) = _PlanVolume;
 
   factory PlanVolume.fromJson(Map<String, dynamic> json) =>
       _$PlanVolumeFromJson(json);
 
+  /// Muscles no exercise loads in the catalogue: always zero, so hidden.
+  static const hiddenMuscles = {'traps', 'forearms', 'adductors'};
+
+  /// Muscles shown to the user, in backend order.
+  Iterable<MapEntry<String, MuscleVolume>> get visibleMuscles =>
+      muscles.entries.where((entry) => !hiddenMuscles.contains(entry.key));
+
   bool get isEmpty =>
       sessions.isEmpty ||
-      muscles.values.every((muscle) => muscle.weeklySets == 0);
+      visibleMuscles.every((entry) => entry.value.weeklySets == 0);
 
   int countWithStatus(VolumeStatus status) =>
-      muscles.values.where((muscle) => muscle.status == status).length;
+      visibleMuscles.where((entry) => entry.value.status == status).length;
 
-  /// Muscles grouped by `group`, keeping backend order inside each group.
+  /// Visible muscles grouped by `group`, keeping backend order in each group.
   Map<String, List<MapEntry<String, MuscleVolume>>> get byGroup {
     final groups = <String, List<MapEntry<String, MuscleVolume>>>{};
-    for (final entry in muscles.entries) {
+    for (final entry in visibleMuscles) {
       groups.putIfAbsent(entry.value.group, () => []).add(entry);
     }
     return groups;

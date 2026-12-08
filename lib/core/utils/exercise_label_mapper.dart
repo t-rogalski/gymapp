@@ -17,20 +17,18 @@ abstract final class ExerciseLabelMapper {
     'abs': 'mięśnie brzucha',
     'adductors': 'przywodziciele uda',
     'biceps': 'biceps',
+    'back': 'plecy',
     'calves': 'łydki',
     'chest': 'klatka piersiowa',
     'forearms': 'przedramiona',
     'front_delt': 'przedni akton barków',
     'glutes': 'pośladki',
     'hamstrings': 'mięsień dwugłowy uda',
-    'lats': 'mięsień najszerszy grzbietu',
     'lateral_delt': 'boczny akton barków',
-    'lower_back': 'dolna część pleców',
     'quads': 'mięsień czworogłowy uda',
     'rear_delt': 'tylny akton barków',
     'traps': 'mięsień czworoboczny',
     'triceps': 'triceps',
-    'upper_back': 'górna część pleców',
   };
 
   static String equipmentLabel(String value) =>

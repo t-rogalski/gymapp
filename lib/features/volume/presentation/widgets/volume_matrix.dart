@@ -61,8 +61,7 @@ class VolumeMatrix extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Text('MIĘSIEŃ', style: labelStyle),
             ),
-            groupHeader: (group) =>
-                GroupNameHeader(group: group, total: volume.groups[group]),
+            groupHeader: (group) => GroupNameHeader(group: group),
             row: (muscle, data) =>
                 MuscleNameCell(muscle: muscle, onTap: () => open(muscle, data)),
           ),
@@ -106,10 +105,7 @@ class VolumeMatrix extends StatelessWidget {
                 child: Text('TYDZIEŃ', style: labelStyle),
               ),
             ),
-            groupHeader: (group) => switch (volume.groups[group]) {
-              final total? => GroupWeekHeader(total: total),
-              null => const SizedBox.shrink(),
-            },
+            groupHeader: (_) => const SizedBox.shrink(),
             row: (muscle, data) =>
                 WeekSummaryCell(volume: data, onTap: () => open(muscle, data)),
           ),

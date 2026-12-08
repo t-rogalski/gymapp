@@ -6,10 +6,8 @@ const _muscleShortLabels = {
   'front_delt': 'Bark przedni',
   'lateral_delt': 'Bark boczny',
   'rear_delt': 'Bark tylny',
-  'lats': 'Najszerszy',
-  'upper_back': 'Górne plecy',
-  'traps': 'Kapturowy',
-  'lower_back': 'Prostowniki',
+  'back': 'Plecy', // lats + upper + lower back
+  'traps': 'Kaptury',
   'biceps': 'Biceps',
   'triceps': 'Triceps',
   'forearms': 'Przedramiona',

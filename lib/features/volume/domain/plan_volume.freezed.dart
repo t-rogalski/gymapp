@@ -1408,294 +1408,6 @@ abstract class _MuscleVolume implements MuscleVolume {
       throw _privateConstructorUsedError;
 }
 
-GroupVolume _$GroupVolumeFromJson(Map<String, dynamic> json) {
-  return _GroupVolume.fromJson(json);
-}
-
-/// @nodoc
-mixin _$GroupVolume {
-  @JsonKey(name: 'weekly_sets')
-  double get weeklySets => throw _privateConstructorUsedError;
-  int get frequency => throw _privateConstructorUsedError;
-  @JsonKey(unknownEnumValue: VolumeStatus.unknown)
-  VolumeStatus get status => throw _privateConstructorUsedError;
-  @JsonKey(name: 'per_session')
-  List<SessionVolume> get perSession => throw _privateConstructorUsedError;
-  MuscleTarget get target => throw _privateConstructorUsedError;
-
-  /// Serializes this GroupVolume to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-
-  /// Create a copy of GroupVolume
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $GroupVolumeCopyWith<GroupVolume> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $GroupVolumeCopyWith<$Res> {
-  factory $GroupVolumeCopyWith(
-    GroupVolume value,
-    $Res Function(GroupVolume) then,
-  ) = _$GroupVolumeCopyWithImpl<$Res, GroupVolume>;
-  @useResult
-  $Res call({
-    @JsonKey(name: 'weekly_sets') double weeklySets,
-    int frequency,
-    @JsonKey(unknownEnumValue: VolumeStatus.unknown) VolumeStatus status,
-    @JsonKey(name: 'per_session') List<SessionVolume> perSession,
-    MuscleTarget target,
-  });
-
-  $MuscleTargetCopyWith<$Res> get target;
-}
-
-/// @nodoc
-class _$GroupVolumeCopyWithImpl<$Res, $Val extends GroupVolume>
-    implements $GroupVolumeCopyWith<$Res> {
-  _$GroupVolumeCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  /// Create a copy of GroupVolume
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? weeklySets = null,
-    Object? frequency = null,
-    Object? status = null,
-    Object? perSession = null,
-    Object? target = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            weeklySets: null == weeklySets
-                ? _value.weeklySets
-                : weeklySets // ignore: cast_nullable_to_non_nullable
-                      as double,
-            frequency: null == frequency
-                ? _value.frequency
-                : frequency // ignore: cast_nullable_to_non_nullable
-                      as int,
-            status: null == status
-                ? _value.status
-                : status // ignore: cast_nullable_to_non_nullable
-                      as VolumeStatus,
-            perSession: null == perSession
-                ? _value.perSession
-                : perSession // ignore: cast_nullable_to_non_nullable
-                      as List<SessionVolume>,
-            target: null == target
-                ? _value.target
-                : target // ignore: cast_nullable_to_non_nullable
-                      as MuscleTarget,
-          )
-          as $Val,
-    );
-  }
-
-  /// Create a copy of GroupVolume
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $MuscleTargetCopyWith<$Res> get target {
-    return $MuscleTargetCopyWith<$Res>(_value.target, (value) {
-      return _then(_value.copyWith(target: value) as $Val);
-    });
-  }
-}
-
-/// @nodoc
-abstract class _$$GroupVolumeImplCopyWith<$Res>
-    implements $GroupVolumeCopyWith<$Res> {
-  factory _$$GroupVolumeImplCopyWith(
-    _$GroupVolumeImpl value,
-    $Res Function(_$GroupVolumeImpl) then,
-  ) = __$$GroupVolumeImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    @JsonKey(name: 'weekly_sets') double weeklySets,
-    int frequency,
-    @JsonKey(unknownEnumValue: VolumeStatus.unknown) VolumeStatus status,
-    @JsonKey(name: 'per_session') List<SessionVolume> perSession,
-    MuscleTarget target,
-  });
-
-  @override
-  $MuscleTargetCopyWith<$Res> get target;
-}
-
-/// @nodoc
-class __$$GroupVolumeImplCopyWithImpl<$Res>
-    extends _$GroupVolumeCopyWithImpl<$Res, _$GroupVolumeImpl>
-    implements _$$GroupVolumeImplCopyWith<$Res> {
-  __$$GroupVolumeImplCopyWithImpl(
-    _$GroupVolumeImpl _value,
-    $Res Function(_$GroupVolumeImpl) _then,
-  ) : super(_value, _then);
-
-  /// Create a copy of GroupVolume
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? weeklySets = null,
-    Object? frequency = null,
-    Object? status = null,
-    Object? perSession = null,
-    Object? target = null,
-  }) {
-    return _then(
-      _$GroupVolumeImpl(
-        weeklySets: null == weeklySets
-            ? _value.weeklySets
-            : weeklySets // ignore: cast_nullable_to_non_nullable
-                  as double,
-        frequency: null == frequency
-            ? _value.frequency
-            : frequency // ignore: cast_nullable_to_non_nullable
-                  as int,
-        status: null == status
-            ? _value.status
-            : status // ignore: cast_nullable_to_non_nullable
-                  as VolumeStatus,
-        perSession: null == perSession
-            ? _value._perSession
-            : perSession // ignore: cast_nullable_to_non_nullable
-                  as List<SessionVolume>,
-        target: null == target
-            ? _value.target
-            : target // ignore: cast_nullable_to_non_nullable
-                  as MuscleTarget,
-      ),
-    );
-  }
-}
-
-/// @nodoc
-@JsonSerializable()
-class _$GroupVolumeImpl implements _GroupVolume {
-  const _$GroupVolumeImpl({
-    @JsonKey(name: 'weekly_sets') required this.weeklySets,
-    this.frequency = 0,
-    @JsonKey(unknownEnumValue: VolumeStatus.unknown)
-    this.status = VolumeStatus.unknown,
-    @JsonKey(name: 'per_session')
-    final List<SessionVolume> perSession = const [],
-    required this.target,
-  }) : _perSession = perSession;
-
-  factory _$GroupVolumeImpl.fromJson(Map<String, dynamic> json) =>
-      _$$GroupVolumeImplFromJson(json);
-
-  @override
-  @JsonKey(name: 'weekly_sets')
-  final double weeklySets;
-  @override
-  @JsonKey()
-  final int frequency;
-  @override
-  @JsonKey(unknownEnumValue: VolumeStatus.unknown)
-  final VolumeStatus status;
-  final List<SessionVolume> _perSession;
-  @override
-  @JsonKey(name: 'per_session')
-  List<SessionVolume> get perSession {
-    if (_perSession is EqualUnmodifiableListView) return _perSession;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_perSession);
-  }
-
-  @override
-  final MuscleTarget target;
-
-  @override
-  String toString() {
-    return 'GroupVolume(weeklySets: $weeklySets, frequency: $frequency, status: $status, perSession: $perSession, target: $target)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$GroupVolumeImpl &&
-            (identical(other.weeklySets, weeklySets) ||
-                other.weeklySets == weeklySets) &&
-            (identical(other.frequency, frequency) ||
-                other.frequency == frequency) &&
-            (identical(other.status, status) || other.status == status) &&
-            const DeepCollectionEquality().equals(
-              other._perSession,
-              _perSession,
-            ) &&
-            (identical(other.target, target) || other.target == target));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    weeklySets,
-    frequency,
-    status,
-    const DeepCollectionEquality().hash(_perSession),
-    target,
-  );
-
-  /// Create a copy of GroupVolume
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$GroupVolumeImplCopyWith<_$GroupVolumeImpl> get copyWith =>
-      __$$GroupVolumeImplCopyWithImpl<_$GroupVolumeImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$GroupVolumeImplToJson(this);
-  }
-}
-
-abstract class _GroupVolume implements GroupVolume {
-  const factory _GroupVolume({
-    @JsonKey(name: 'weekly_sets') required final double weeklySets,
-    final int frequency,
-    @JsonKey(unknownEnumValue: VolumeStatus.unknown) final VolumeStatus status,
-    @JsonKey(name: 'per_session') final List<SessionVolume> perSession,
-    required final MuscleTarget target,
-  }) = _$GroupVolumeImpl;
-
-  factory _GroupVolume.fromJson(Map<String, dynamic> json) =
-      _$GroupVolumeImpl.fromJson;
-
-  @override
-  @JsonKey(name: 'weekly_sets')
-  double get weeklySets;
-  @override
-  int get frequency;
-  @override
-  @JsonKey(unknownEnumValue: VolumeStatus.unknown)
-  VolumeStatus get status;
-  @override
-  @JsonKey(name: 'per_session')
-  List<SessionVolume> get perSession;
-  @override
-  MuscleTarget get target;
-
-  /// Create a copy of GroupVolume
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$GroupVolumeImplCopyWith<_$GroupVolumeImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
 VolumeWarning _$VolumeWarningFromJson(Map<String, dynamic> json) {
   return _VolumeWarning.fromJson(json);
 }
@@ -1901,9 +1613,6 @@ mixin _$PlanVolume {
 
   /// Ordered by muscle group (backend order is preserved).
   Map<String, MuscleVolume> get muscles => throw _privateConstructorUsedError;
-
-  /// Group totals without double counting (only `back` today).
-  Map<String, GroupVolume> get groups => throw _privateConstructorUsedError;
   List<VolumeWarning> get warnings => throw _privateConstructorUsedError;
 
   /// Serializes this PlanVolume to a JSON map.
@@ -1926,7 +1635,6 @@ abstract class $PlanVolumeCopyWith<$Res> {
   $Res call({
     List<VolumeSession> sessions,
     Map<String, MuscleVolume> muscles,
-    Map<String, GroupVolume> groups,
     List<VolumeWarning> warnings,
   });
 }
@@ -1948,7 +1656,6 @@ class _$PlanVolumeCopyWithImpl<$Res, $Val extends PlanVolume>
   $Res call({
     Object? sessions = null,
     Object? muscles = null,
-    Object? groups = null,
     Object? warnings = null,
   }) {
     return _then(
@@ -1961,10 +1668,6 @@ class _$PlanVolumeCopyWithImpl<$Res, $Val extends PlanVolume>
                 ? _value.muscles
                 : muscles // ignore: cast_nullable_to_non_nullable
                       as Map<String, MuscleVolume>,
-            groups: null == groups
-                ? _value.groups
-                : groups // ignore: cast_nullable_to_non_nullable
-                      as Map<String, GroupVolume>,
             warnings: null == warnings
                 ? _value.warnings
                 : warnings // ignore: cast_nullable_to_non_nullable
@@ -1987,7 +1690,6 @@ abstract class _$$PlanVolumeImplCopyWith<$Res>
   $Res call({
     List<VolumeSession> sessions,
     Map<String, MuscleVolume> muscles,
-    Map<String, GroupVolume> groups,
     List<VolumeWarning> warnings,
   });
 }
@@ -2008,7 +1710,6 @@ class __$$PlanVolumeImplCopyWithImpl<$Res>
   $Res call({
     Object? sessions = null,
     Object? muscles = null,
-    Object? groups = null,
     Object? warnings = null,
   }) {
     return _then(
@@ -2021,10 +1722,6 @@ class __$$PlanVolumeImplCopyWithImpl<$Res>
             ? _value._muscles
             : muscles // ignore: cast_nullable_to_non_nullable
                   as Map<String, MuscleVolume>,
-        groups: null == groups
-            ? _value._groups
-            : groups // ignore: cast_nullable_to_non_nullable
-                  as Map<String, GroupVolume>,
         warnings: null == warnings
             ? _value._warnings
             : warnings // ignore: cast_nullable_to_non_nullable
@@ -2040,11 +1737,9 @@ class _$PlanVolumeImpl extends _PlanVolume {
   const _$PlanVolumeImpl({
     final List<VolumeSession> sessions = const [],
     final Map<String, MuscleVolume> muscles = const {},
-    final Map<String, GroupVolume> groups = const {},
     final List<VolumeWarning> warnings = const [],
   }) : _sessions = sessions,
        _muscles = muscles,
-       _groups = groups,
        _warnings = warnings,
        super._();
 
@@ -2072,18 +1767,6 @@ class _$PlanVolumeImpl extends _PlanVolume {
     return EqualUnmodifiableMapView(_muscles);
   }
 
-  /// Group totals without double counting (only `back` today).
-  final Map<String, GroupVolume> _groups;
-
-  /// Group totals without double counting (only `back` today).
-  @override
-  @JsonKey()
-  Map<String, GroupVolume> get groups {
-    if (_groups is EqualUnmodifiableMapView) return _groups;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableMapView(_groups);
-  }
-
   final List<VolumeWarning> _warnings;
   @override
   @JsonKey()
@@ -2095,7 +1778,7 @@ class _$PlanVolumeImpl extends _PlanVolume {
 
   @override
   String toString() {
-    return 'PlanVolume(sessions: $sessions, muscles: $muscles, groups: $groups, warnings: $warnings)';
+    return 'PlanVolume(sessions: $sessions, muscles: $muscles, warnings: $warnings)';
   }
 
   @override
@@ -2105,7 +1788,6 @@ class _$PlanVolumeImpl extends _PlanVolume {
             other is _$PlanVolumeImpl &&
             const DeepCollectionEquality().equals(other._sessions, _sessions) &&
             const DeepCollectionEquality().equals(other._muscles, _muscles) &&
-            const DeepCollectionEquality().equals(other._groups, _groups) &&
             const DeepCollectionEquality().equals(other._warnings, _warnings));
   }
 
@@ -2115,7 +1797,6 @@ class _$PlanVolumeImpl extends _PlanVolume {
     runtimeType,
     const DeepCollectionEquality().hash(_sessions),
     const DeepCollectionEquality().hash(_muscles),
-    const DeepCollectionEquality().hash(_groups),
     const DeepCollectionEquality().hash(_warnings),
   );
 
@@ -2137,7 +1818,6 @@ abstract class _PlanVolume extends PlanVolume {
   const factory _PlanVolume({
     final List<VolumeSession> sessions,
     final Map<String, MuscleVolume> muscles,
-    final Map<String, GroupVolume> groups,
     final List<VolumeWarning> warnings,
   }) = _$PlanVolumeImpl;
   const _PlanVolume._() : super._();
@@ -2151,10 +1831,6 @@ abstract class _PlanVolume extends PlanVolume {
   /// Ordered by muscle group (backend order is preserved).
   @override
   Map<String, MuscleVolume> get muscles;
-
-  /// Group totals without double counting (only `back` today).
-  @override
-  Map<String, GroupVolume> get groups;
   @override
   List<VolumeWarning> get warnings;
 
