@@ -12,6 +12,7 @@ class VolumePreviewSection extends ConsumerStatefulWidget {
   const VolumePreviewSection({
     required this.workouts,
     this.goal,
+    this.experienceLevel,
     this.title = 'Podgląd objętości',
     this.subtitle = 'Aktualizuje się na bieżąco podczas edycji',
     super.key,
@@ -21,6 +22,10 @@ class VolumePreviewSection extends ConsumerStatefulWidget {
 
   /// Overrides the user's goal for the volume targets (generator preview).
   final String? goal;
+
+  /// Overrides the user's level for the volume targets (generated or
+  /// edited plan: the plan's own level).
+  final String? experienceLevel;
   final String title;
   final String subtitle;
 
@@ -40,7 +45,8 @@ class _VolumePreviewSectionState extends ConsumerState<VolumePreviewSection> {
   void didUpdateWidget(VolumePreviewSection oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!listEquals(oldWidget.workouts, widget.workouts) ||
-        oldWidget.goal != widget.goal) {
+        oldWidget.goal != widget.goal ||
+        oldWidget.experienceLevel != widget.experienceLevel) {
       _schedule();
     }
   }
@@ -48,10 +54,13 @@ class _VolumePreviewSectionState extends ConsumerState<VolumePreviewSection> {
   void _schedule() {
     final workouts = List.of(widget.workouts);
     final goal = widget.goal;
+    final level = widget.experienceLevel;
     // Providers must not be modified during build.
     Future.microtask(() {
       if (mounted) {
-        ref.read(volumePreviewProvider.notifier).schedule(workouts, goal: goal);
+        ref
+            .read(volumePreviewProvider.notifier)
+            .schedule(workouts, goal: goal, experienceLevel: level);
       }
     });
   }

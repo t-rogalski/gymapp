@@ -113,7 +113,10 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
             ),
             const SizedBox(height: 28),
             const PlanFormSectionHeader(title: 'Objętość tygodniowa'),
-            VolumePreviewSection(workouts: List.unmodifiable(_workouts)),
+            VolumePreviewSection(
+              workouts: List.unmodifiable(_workouts),
+              experienceLevel: level,
+            ),
           ],
         ),
       ),

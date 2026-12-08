@@ -102,6 +102,7 @@ class _GeneratedPlanScreenState extends ConsumerState<GeneratedPlanScreen> {
         VolumePreviewSection(
           workouts: _plan.workoutDrafts,
           goal: _plan.goal,
+          experienceLevel: _plan.experienceLevel,
           title: 'Objętość planu',
           subtitle: _volumeSubtitle(_plan.goal),
         ),

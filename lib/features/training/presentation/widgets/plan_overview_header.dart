@@ -9,11 +9,22 @@ const _levelLabels = {
   'advanced': 'Zaawansowany',
 };
 
-/// Hero card at the top of the plan view: status tags and key numbers.
+const _goalLabels = {'hypertrophy': 'Hipertrofia', 'strength': 'Siła'};
+
+/// Plan level label; old plans without one count as intermediate (backend
+/// default).
+String planLevelLabel(String level) =>
+    _levelLabels[level] ?? _levelLabels['intermediate']!;
+
+/// Hero card at the top of the plan view: status tags, the goal and level
+/// chips (they pick the volume targets) and key numbers.
 class PlanOverviewHeader extends StatelessWidget {
-  const PlanOverviewHeader({required this.plan, super.key});
+  const PlanOverviewHeader({required this.plan, this.goal, super.key});
 
   final TrainingPlanModel plan;
+
+  /// The user's goal (plans do not store one); hidden when unknown.
+  final String? goal;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +56,12 @@ class PlanOverviewHeader extends StatelessWidget {
                 const _Tag('Aktywny', icon: Icons.bolt_rounded),
               if (plan.isGenerated)
                 const _Tag('Z generatora', icon: Icons.auto_awesome_rounded),
-              _Tag(_levelLabels[plan.experienceLevel] ?? plan.experienceLevel),
+              if (_goalLabels[goal] case final goalLabel?)
+                _Tag(goalLabel, icon: Icons.flag_rounded),
+              _Tag(
+                planLevelLabel(plan.experienceLevel),
+                icon: Icons.signal_cellular_alt_rounded,
+              ),
             ],
           ),
           const SizedBox(height: 18),
@@ -91,12 +107,16 @@ class _Tag extends StatelessWidget {
           Icon(icon, size: 14, color: AppColors.warmWhite),
           const SizedBox(width: 4),
         ],
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: AppColors.warmWhite,
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppColors.warmWhite,
+            ),
           ),
         ),
       ],

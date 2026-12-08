@@ -21,6 +21,7 @@ class VolumePreview extends _$VolumePreview {
   bool _disposed = false;
   List<WorkoutDraft> _latest = const [];
   String? _goal;
+  String? _level;
 
   @override
   Future<PlanVolume?> build() async {
@@ -31,32 +32,36 @@ class VolumePreview extends _$VolumePreview {
     return null;
   }
 
-  /// [goal] (e.g. from the generator) overrides the user's goal.
-  void schedule(List<WorkoutDraft> workouts, {String? goal}) {
+  /// [goal] and [experienceLevel] (e.g. from the generator or the edited
+  /// plan) override the user's own goal / level.
+  void schedule(
+    List<WorkoutDraft> workouts, {
+    String? goal,
+    String? experienceLevel,
+  }) {
     _latest = workouts;
     _goal = goal;
+    _level = experienceLevel;
     _timer?.cancel();
     final version = ++_version;
     if (!hasPreviewableExercises(workouts)) {
       state = const AsyncData(null);
       return;
     }
-    _timer = Timer(debounce, () => _load(workouts, goal, version));
+    _timer = Timer(debounce, () => _load(workouts, version));
   }
 
-  void retry() => schedule(_latest, goal: _goal);
+  void retry() => schedule(_latest, goal: _goal, experienceLevel: _level);
 
-  Future<void> _load(
-    List<WorkoutDraft> workouts,
-    String? goal,
-    int version,
-  ) async {
+  Future<void> _load(List<WorkoutDraft> workouts, int version) async {
+    final goal = _goal;
+    final level = _level;
     // Keep showing the previous matrix while recalculating.
     if (state.valueOrNull == null) state = const AsyncLoading();
     final result = await AsyncValue.guard(
       () => ref
           .read(volumeRepositoryProvider)
-          .previewVolume(workouts, goal: goal),
+          .previewVolume(workouts, goal: goal, experienceLevel: level),
     );
     if (!_disposed && version == _version) state = result;
   }
