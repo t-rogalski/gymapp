@@ -5,7 +5,6 @@ abstract final class ExerciseLabelMapper {
     'cable': 'wyciąg',
     'machine': 'maszyna',
     'smith_machine': 'suwnica Smitha',
-    'kettlebell': 'odważnik kettlebell',
     'resistance_band': 'guma oporowa',
     'pull_up_bar': 'drążek do podciągania',
     'dip_bar': 'poręcze',

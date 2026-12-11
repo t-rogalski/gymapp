@@ -19,7 +19,6 @@ class GeneratorNotifier extends _$GeneratorNotifier {
       'dumbbell',
       'machine',
       'cable',
-      'kettlebell',
       'pull_up_bar',
     };
     final equipment =
