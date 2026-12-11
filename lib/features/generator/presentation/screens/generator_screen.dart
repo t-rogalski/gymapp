@@ -43,6 +43,7 @@ class _GeneratorScreenState extends ConsumerState<GeneratorScreen> {
   Widget build(BuildContext context) {
     final config = ref.watch(generatorNotifierProvider);
     final notifier = ref.read(generatorNotifierProvider.notifier);
+    final canGenerate = config.availableEquipment.isNotEmpty;
 
     return Scaffold(
       body: SafeArea(
@@ -101,6 +102,7 @@ class _GeneratorScreenState extends ConsumerState<GeneratorScreen> {
                 selected: config.availableEquipment,
                 onChanged: (equip) => notifier.updateEquipment(equip),
               ),
+              EquipmentRequiredHint(visible: !canGenerate),
               const SizedBox(height: 24),
 
               // Injured joints
@@ -117,7 +119,9 @@ class _GeneratorScreenState extends ConsumerState<GeneratorScreen> {
                 width: double.infinity,
                 height: 56,
                 child: ElevatedButton(
-                  onPressed: _isGenerating ? null : () => _generate(config),
+                  onPressed: _isGenerating || !canGenerate
+                      ? null
+                      : () => _generate(config),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

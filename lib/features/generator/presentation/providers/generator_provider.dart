@@ -28,7 +28,15 @@ class GeneratorNotifier extends _$GeneratorNotifier {
             .toSet()
             .toList() ??
         <String>[];
-    return GeneratorConfig(goals: goals, availableEquipment: equipment);
+    const supportedJoints = {'shoulder', 'elbow', 'knee', 'lower_back'};
+    final injuredJoints =
+        user?.injuries.where(supportedJoints.contains).toSet().toList() ??
+        <String>[];
+    return GeneratorConfig(
+      goals: goals,
+      availableEquipment: equipment,
+      injuredJoints: injuredJoints,
+    );
   }
 
   void updateGoals(List<String> goals) {

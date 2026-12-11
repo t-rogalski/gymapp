@@ -147,3 +147,25 @@ List<String> _toggleSelection(
   }
   return updated;
 }
+
+const equipmentRequiredMessage = 'Wybierz co najmniej jeden element sprzętu';
+
+/// Shown under the equipment grid while nothing is selected: plans need at
+/// least one item (registration and the profile do not).
+class EquipmentRequiredHint extends StatelessWidget {
+  const EquipmentRequiredHint({required this.visible, super.key});
+
+  final bool visible;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!visible) return const SizedBox.shrink();
+    return const Padding(
+      padding: EdgeInsets.only(top: 8),
+      child: Text(
+        equipmentRequiredMessage,
+        style: TextStyle(fontSize: 13, color: AppColors.blushDark),
+      ),
+    );
+  }
+}
