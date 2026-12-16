@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 
+/// Stacked vertically because the longest label does not fit in a third of
+/// a phone screen. The selected icon is off, so labels never shift.
 class ProfileExperienceSelector extends StatelessWidget {
   const ProfileExperienceSelector({
     required this.selected,
@@ -20,16 +22,28 @@ class ProfileExperienceSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SegmentedButton<String>(
-      segments: [
-        for (final option in _levels.entries)
-          ButtonSegment(value: option.key, label: Text(option.value)),
-      ],
-      selected: {selected},
-      onSelectionChanged: (value) => onChanged(value.first),
-      style: SegmentedButton.styleFrom(
-        selectedBackgroundColor: AppColors.sage,
-        selectedForegroundColor: AppColors.warmWhite,
+    return SizedBox(
+      width: double.infinity,
+      child: SegmentedButton<String>(
+        direction: Axis.vertical,
+        showSelectedIcon: false,
+        segments: [
+          for (final option in _levels.entries)
+            ButtonSegment(value: option.key, label: Text(option.value)),
+        ],
+        selected: {selected},
+        onSelectionChanged: (value) => onChanged(value.first),
+        style: SegmentedButton.styleFrom(
+          selectedBackgroundColor: AppColors.sage,
+          selectedForegroundColor: AppColors.warmWhite,
+          // Full-height segments instead of outer tap padding, which would
+          // push the first and last label off centre.
+          minimumSize: const Size.fromHeight(48),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
       ),
     );
   }

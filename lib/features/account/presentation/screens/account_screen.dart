@@ -99,61 +99,22 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                   ),
                   const SizedBox(height: 32),
 
-                  // Settings section
-                  const Align(
-                    alignment: Alignment.centerLeft,
-                    child: Padding(
-                      padding: EdgeInsets.only(left: 4, bottom: 8),
-                      child: Text(
-                        'USTAWIENIA',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.textMuted,
-                          letterSpacing: 0.8,
-                        ),
-                      ),
-                    ),
+                  // Training profile section
+                  const AccountSectionLabel('PROFIL TRENINGOWY'),
+                  AccountInfoTile(
+                    icon: Icons.trending_up,
+                    title: 'Poziom zaawansowania',
+                    value: _levelLabel(user?.experienceLevel),
                   ),
-                  const AccountSettingsTile(
-                    icon: Icons.notifications_outlined,
-                    title: 'Powiadomienia treningowe',
+                  AccountInfoTile(
+                    icon: Icons.fitness_center,
+                    title: 'Dostępny sprzęt',
+                    value: _listLabel(user?.availableEquipment, _equipmentLabels),
                   ),
-                  const AccountSettingsTile(
-                    icon: Icons.flag_outlined,
-                    title: 'Moje cele',
-                  ),
-                  const AccountSettingsTile(
-                    icon: Icons.straighten_outlined,
-                    title: 'Jednostki (kg/cm)',
-                  ),
-                  const AccountSettingsTileSwitch(
-                    icon: Icons.dark_mode_outlined,
-                    title: 'Tryb ciemny',
-                  ),
-                  const SizedBox(height: 16),
-                  const Align(
-                    alignment: Alignment.centerLeft,
-                    child: Padding(
-                      padding: EdgeInsets.only(left: 4, bottom: 8),
-                      child: Text(
-                        'INFORMACJE',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.textMuted,
-                          letterSpacing: 0.8,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const AccountSettingsTile(
-                    icon: Icons.help_outline,
-                    title: 'Pomoc i wsparcie',
-                  ),
-                  const AccountSettingsTile(
-                    icon: Icons.description_outlined,
-                    title: 'Warunki użytkowania',
+                  AccountInfoTile(
+                    icon: Icons.healing_outlined,
+                    title: 'Kontuzje',
+                    value: _listLabel(user?.injuries, _injuryLabels, empty: 'Brak'),
                   ),
                   const SizedBox(height: 24),
 
@@ -185,3 +146,35 @@ String _goalLabel(String? goal) => switch (goal) {
   'strength' => 'Siła',
   _ => 'Nie ustawiono',
 };
+
+String _levelLabel(String? level) => switch (level) {
+  'beginner' => 'Początkujący',
+  'intermediate' => 'Średniozaawansowany',
+  'advanced' => 'Zaawansowany',
+  _ => 'Nie ustawiono',
+};
+
+const _equipmentLabels = {
+  'barbell': 'Sztanga',
+  'dumbbell': 'Hantle',
+  'machine': 'Maszyny',
+  'cable': 'Wyciąg',
+  'pull_up_bar': 'Drążek',
+  'pullUpBar': 'Drążek',
+};
+
+const _injuryLabels = {
+  'shoulder': 'Bark',
+  'elbow': 'Łokieć',
+  'knee': 'Kolano',
+  'lower_back': 'Dolny odcinek pleców',
+};
+
+String _listLabel(
+  List<String>? items,
+  Map<String, String> labels, {
+  String empty = 'Nie ustawiono',
+}) {
+  if (items == null || items.isEmpty) return empty;
+  return items.map((item) => labels[item] ?? item).join(', ');
+}

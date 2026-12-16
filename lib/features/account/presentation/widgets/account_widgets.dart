@@ -38,44 +38,43 @@ class AccountStatPill extends StatelessWidget {
   }
 }
 
-class AccountSettingsTile extends StatelessWidget {
-  const AccountSettingsTile({
-    required this.icon,
-    required this.title,
-    super.key,
-  });
+class AccountSectionLabel extends StatelessWidget {
+  const AccountSectionLabel(this.text, {super.key});
 
-  final IconData icon;
-  final String title;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      leading: _SettingsIcon(icon: icon),
-      title: Text(
-        title,
-        style: const TextStyle(fontSize: 15, color: AppColors.textPrimary),
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Padding(
+        padding: const EdgeInsets.only(left: 4, bottom: 8),
+        child: Text(
+          text,
+          style: const TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w500,
+            color: AppColors.textMuted,
+            letterSpacing: 0.8,
+          ),
+        ),
       ),
-      trailing: const Icon(
-        Icons.chevron_right,
-        color: AppColors.textMuted,
-        size: 20,
-      ),
-      onTap: () {},
-      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
     );
   }
 }
 
-class AccountSettingsTileSwitch extends StatelessWidget {
-  const AccountSettingsTileSwitch({
+/// Read-only row with one value from the user's training profile.
+class AccountInfoTile extends StatelessWidget {
+  const AccountInfoTile({
     required this.icon,
     required this.title,
+    required this.value,
     super.key,
   });
 
   final IconData icon;
   final String title;
+  final String value;
 
   @override
   Widget build(BuildContext context) {
@@ -83,12 +82,15 @@ class AccountSettingsTileSwitch extends StatelessWidget {
       leading: _SettingsIcon(icon: icon),
       title: Text(
         title,
-        style: const TextStyle(fontSize: 15, color: AppColors.textPrimary),
+        style: const TextStyle(fontSize: 13, color: AppColors.textMuted),
       ),
-      trailing: Switch(
-        value: false,
-        onChanged: (_) {},
-        activeTrackColor: AppColors.sageMid,
+      subtitle: Text(
+        value,
+        style: const TextStyle(
+          fontSize: 15,
+          fontWeight: FontWeight.w500,
+          color: AppColors.textPrimary,
+        ),
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 4),
     );
