@@ -50,7 +50,7 @@ class MuscleDetailSheet extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  ExerciseLabelMapper.muscleLabel(muscle),
+                  ExerciseLabelMapper.muscleLabel(muscle).toUpperCase(),
                   style: theme.textTheme.titleLarge,
                 ),
               ),
