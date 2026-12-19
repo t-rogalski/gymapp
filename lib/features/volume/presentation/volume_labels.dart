@@ -39,6 +39,18 @@ String volumeStatusLabel(VolumeStatus status) => switch (status) {
   VolumeStatus.unknown => '—',
 };
 
+/// "co najmniej 2 sesje w tygodniu"; empty when there is no minimum.
+/// Frequency has no upper limit, so only the minimum is shown.
+String frequencyGoalLabel(int minimum) {
+  if (minimum <= 0) return '';
+  final noun = switch (minimum) {
+    1 => 'sesja',
+    <= 4 => 'sesje',
+    _ => 'sesji',
+  };
+  return 'co najmniej $minimum $noun w tygodniu';
+}
+
 /// Formats a sets value without a trailing ".0" (half sets stay visible).
 String formatSets(double sets) => sets == sets.roundToDouble()
     ? sets.toInt().toString()

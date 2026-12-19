@@ -38,6 +38,7 @@ class MuscleDetailSheet extends StatelessWidget {
     final target = volume.target;
     final statusColor = VolumeColors.of(context).statusColor(volume.status);
     final bySession = {for (final e in volume.perSession) e.sessionId: e};
+    final frequency = frequencyGoalLabel(target.freqMin);
     return DraggableScrollableSheet(
       expand: false,
       initialChildSize: 0.6,
@@ -64,8 +65,8 @@ class MuscleDetailSheet extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             'Cel: ${formatSets(target.weeklyMin)}–${formatSets(target.weeklyMax)} '
-            'serii w tygodniu, maks. ${formatSets(target.sessionMax)} na sesję, '
-            '${target.freqMin}–${target.freqMax} sesje w tygodniu.\n'
+            'serii w tygodniu, maks. ${formatSets(target.sessionMax)} na sesję'
+            '${frequency.isEmpty ? '' : ', $frequency'}.\n'
             'Tydzień: ${setsLabel(volume.weeklySets)} w ${volume.frequency} '
             'sesjach (bezpośrednie: ${formatSets(volume.directSets)}, '
             'pośrednie: ${formatSets(volume.indirectSets)} × 0,5).',
