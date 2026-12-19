@@ -11,8 +11,7 @@ class AppScaffold extends StatelessWidget {
     final location = GoRouterState.of(context).matchedLocation;
     if (location.startsWith('/home')) return 0;
     if (location.startsWith('/generate')) return 1;
-    if (location.startsWith('/stats')) return 2;
-    if (location.startsWith('/account')) return 3;
+    if (location.startsWith('/account')) return 2;
     return 0;
   }
 
@@ -23,8 +22,6 @@ class AppScaffold extends StatelessWidget {
       case 1:
         context.go('/generate');
       case 2:
-        context.go('/stats');
-      case 3:
         context.go('/account');
     }
   }
@@ -52,11 +49,6 @@ class AppScaffold extends StatelessWidget {
               icon: Icon(Icons.calculate_outlined),
               selectedIcon: Icon(Icons.calculate),
               label: 'Generator',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.bar_chart_outlined),
-              selectedIcon: Icon(Icons.bar_chart),
-              label: 'Postęp',
             ),
             NavigationDestination(
               icon: Icon(Icons.person_outline),

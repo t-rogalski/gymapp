@@ -28,9 +28,30 @@ class ApiException implements Exception {
       final entry = data.entries.first;
       final msg = _firstMessage(entry.value);
       if (msg == null) return null;
-      return entry.key == 'non_field_errors' ? msg : '${entry.key}: $msg';
+      return _withFieldLabel(entry.key.toString(), msg);
     }
     return null;
+  }
+
+  /// Polish names of API fields, for generic messages such as
+  /// "To pole jest wymagane." that do not say which field is wrong.
+  static const _fieldLabels = {
+    'username': 'Nazwa użytkownika',
+    'password': 'Hasło',
+    'current_password': 'Obecne hasło',
+    'new_password': 'Nowe hasło',
+    'new_password_confirmation': 'Powtórzone hasło',
+    'birth_year': 'Rok urodzenia',
+    'height_cm': 'Wzrost',
+    'weight_kg': 'Waga',
+    'name': 'Nazwa',
+  };
+
+  /// Never shows the raw (English) field key to the user.
+  static String _withFieldLabel(String field, String message) {
+    final label = _fieldLabels[field];
+    if (label == null || message.startsWith(label)) return message;
+    return '$label: $message';
   }
 
   @override

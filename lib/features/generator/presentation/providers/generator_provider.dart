@@ -31,8 +31,13 @@ class GeneratorNotifier extends _$GeneratorNotifier {
     final injuredJoints =
         user?.injuries.where(supportedJoints.contains).toSet().toList() ??
         <String>[];
+    // The generator has two levels; "advanced" uses the intermediate rules.
+    final level = user?.experienceLevel == 'beginner'
+        ? 'beginner'
+        : 'intermediate';
     return GeneratorConfig(
       goals: goals,
+      level: level,
       availableEquipment: equipment,
       injuredJoints: injuredJoints,
     );
