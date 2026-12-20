@@ -30,7 +30,7 @@ class WorkoutSummary {
           (item.targetSets - 1) * item.restSeconds;
       final weights = exercisesById[item.exerciseId]?.muscleWeights ?? {};
       for (final MapEntry(key: muscle, value: weight) in weights.entries) {
-        if (weight < ExerciseCatalogModel.primaryWeightThreshold) continue;
+        if (!ExerciseCatalogModel.isDirect(weight)) continue;
         directSets[muscle] = (directSets[muscle] ?? 0) + item.targetSets;
       }
     }

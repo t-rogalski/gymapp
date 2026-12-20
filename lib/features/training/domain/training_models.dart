@@ -69,8 +69,10 @@ class StartedWorkoutSessionModel with _$StartedWorkoutSessionModel {
 class ExerciseCatalogModel with _$ExerciseCatalogModel {
   const ExerciseCatalogModel._();
 
-  /// Weight from which a muscle counts as a prime mover.
-  static const primaryWeightThreshold = 0.75;
+  /// Weight of a muscle the exercise trains directly; the other weight is 0.5.
+  static const directWeight = 1.0;
+
+  static bool isDirect(double weight) => weight == directWeight;
 
   const factory ExerciseCatalogModel({
     required int id,
@@ -84,7 +86,7 @@ class ExerciseCatalogModel with _$ExerciseCatalogModel {
     /// Bodyweight exercise prescribed by RIR only, without a rep range.
     @JsonKey(name: 'rir_only') @Default(false) bool rirOnly,
 
-    /// Muscle -> share of a set (1.0 prime mover, 0.5 synergist, 0.25 minor).
+    /// Muscle -> share of a set (1.0 direct, 0.5 indirect).
     @JsonKey(name: 'muscle_weights')
     @Default({})
     Map<String, double> muscleWeights,
@@ -93,8 +95,7 @@ class ExerciseCatalogModel with _$ExerciseCatalogModel {
   factory ExerciseCatalogModel.fromJson(Map<String, dynamic> json) =>
       _$ExerciseCatalogModelFromJson(json);
 
-  List<String> get primaryMuscles =>
-      _musclesWhere((weight) => weight >= primaryWeightThreshold);
+  List<String> get primaryMuscles => _musclesWhere(isDirect);
 
   List<String> _musclesWhere(bool Function(double weight) test) {
     final entries =
