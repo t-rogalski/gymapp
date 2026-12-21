@@ -51,11 +51,10 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isEditing = widget.initialPlan != null;
-    final level =
-        widget.initialPlan?.experienceLevel ??
-        ref.watch(authNotifierProvider).valueOrNull?.experienceLevel ??
-        'beginner';
+    final plan = widget.initialPlan;
+    final user = ref.watch(authNotifierProvider).valueOrNull;
+    final isEditing = plan != null;
+    final level = plan?.experienceLevel ?? user?.experienceLevel ?? 'beginner';
     return Scaffold(
       appBar: AppBar(
         title: Text(
@@ -115,6 +114,7 @@ class _CreatePlanScreenState extends ConsumerState<CreatePlanScreen> {
             const PlanFormSectionHeader(title: 'Objętość tygodniowa'),
             VolumePreviewSection(
               workouts: List.unmodifiable(_workouts),
+              goal: plan?.goal ?? user?.goal,
               experienceLevel: level,
             ),
           ],

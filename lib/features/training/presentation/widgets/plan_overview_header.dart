@@ -19,12 +19,9 @@ String planLevelLabel(String level) =>
 /// Hero card at the top of the plan view: status tags, the goal and level
 /// chips (they pick the volume targets) and key numbers.
 class PlanOverviewHeader extends StatelessWidget {
-  const PlanOverviewHeader({required this.plan, this.goal, super.key});
+  const PlanOverviewHeader({required this.plan, super.key});
 
   final TrainingPlanModel plan;
-
-  /// The user's goal (plans do not store one); hidden when unknown.
-  final String? goal;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +53,7 @@ class PlanOverviewHeader extends StatelessWidget {
                 const _Tag('Aktywny', icon: Icons.bolt_rounded),
               if (plan.isGenerated)
                 const _Tag('Z generatora', icon: Icons.auto_awesome_rounded),
-              if (_goalLabels[goal] case final goalLabel?)
+              if (_goalLabels[plan.goal] case final goalLabel?)
                 _Tag(goalLabel, icon: Icons.flag_rounded),
               _Tag(
                 planLevelLabel(plan.experienceLevel),

@@ -29,6 +29,9 @@ mixin _$TrainingPlanModel {
   int get daysPerWeek => throw _privateConstructorUsedError;
   @JsonKey(name: 'experience_level')
   String get experienceLevel => throw _privateConstructorUsedError;
+
+  /// `hypertrophy` or `strength`; drives the volume targets.
+  String? get goal => throw _privateConstructorUsedError;
   @JsonKey(name: 'mesocycle_weeks')
   int? get mesocycleWeeks => throw _privateConstructorUsedError;
   @JsonKey(name: 'is_generated')
@@ -61,6 +64,7 @@ abstract class $TrainingPlanModelCopyWith<$Res> {
     @JsonKey(name: 'created_at') DateTime? createdAt,
     @JsonKey(name: 'days_per_week') int daysPerWeek,
     @JsonKey(name: 'experience_level') String experienceLevel,
+    String? goal,
     @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
     @JsonKey(name: 'is_generated') bool isGenerated,
     @JsonKey(name: 'recommended_schedule') List<String?>? recommendedSchedule,
@@ -88,6 +92,7 @@ class _$TrainingPlanModelCopyWithImpl<$Res, $Val extends TrainingPlanModel>
     Object? createdAt = freezed,
     Object? daysPerWeek = null,
     Object? experienceLevel = null,
+    Object? goal = freezed,
     Object? mesocycleWeeks = freezed,
     Object? isGenerated = null,
     Object? recommendedSchedule = freezed,
@@ -115,6 +120,10 @@ class _$TrainingPlanModelCopyWithImpl<$Res, $Val extends TrainingPlanModel>
                 ? _value.experienceLevel
                 : experienceLevel // ignore: cast_nullable_to_non_nullable
                       as String,
+            goal: freezed == goal
+                ? _value.goal
+                : goal // ignore: cast_nullable_to_non_nullable
+                      as String?,
             mesocycleWeeks: freezed == mesocycleWeeks
                 ? _value.mesocycleWeeks
                 : mesocycleWeeks // ignore: cast_nullable_to_non_nullable
@@ -152,6 +161,7 @@ abstract class _$$TrainingPlanModelImplCopyWith<$Res>
     @JsonKey(name: 'created_at') DateTime? createdAt,
     @JsonKey(name: 'days_per_week') int daysPerWeek,
     @JsonKey(name: 'experience_level') String experienceLevel,
+    String? goal,
     @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
     @JsonKey(name: 'is_generated') bool isGenerated,
     @JsonKey(name: 'recommended_schedule') List<String?>? recommendedSchedule,
@@ -178,6 +188,7 @@ class __$$TrainingPlanModelImplCopyWithImpl<$Res>
     Object? createdAt = freezed,
     Object? daysPerWeek = null,
     Object? experienceLevel = null,
+    Object? goal = freezed,
     Object? mesocycleWeeks = freezed,
     Object? isGenerated = null,
     Object? recommendedSchedule = freezed,
@@ -205,6 +216,10 @@ class __$$TrainingPlanModelImplCopyWithImpl<$Res>
             ? _value.experienceLevel
             : experienceLevel // ignore: cast_nullable_to_non_nullable
                   as String,
+        goal: freezed == goal
+            ? _value.goal
+            : goal // ignore: cast_nullable_to_non_nullable
+                  as String?,
         mesocycleWeeks: freezed == mesocycleWeeks
             ? _value.mesocycleWeeks
             : mesocycleWeeks // ignore: cast_nullable_to_non_nullable
@@ -235,6 +250,7 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
     @JsonKey(name: 'created_at') this.createdAt,
     @JsonKey(name: 'days_per_week') required this.daysPerWeek,
     @JsonKey(name: 'experience_level') this.experienceLevel = 'intermediate',
+    this.goal,
     @JsonKey(name: 'mesocycle_weeks') this.mesocycleWeeks,
     @JsonKey(name: 'is_generated') this.isGenerated = false,
     @JsonKey(name: 'recommended_schedule')
@@ -258,6 +274,10 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
   @override
   @JsonKey(name: 'experience_level')
   final String experienceLevel;
+
+  /// `hypertrophy` or `strength`; drives the volume targets.
+  @override
+  final String? goal;
   @override
   @JsonKey(name: 'mesocycle_weeks')
   final int? mesocycleWeeks;
@@ -282,7 +302,7 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
 
   @override
   String toString() {
-    return 'TrainingPlanModel(id: $id, name: $name, createdAt: $createdAt, daysPerWeek: $daysPerWeek, experienceLevel: $experienceLevel, mesocycleWeeks: $mesocycleWeeks, isGenerated: $isGenerated, recommendedSchedule: $recommendedSchedule, isActive: $isActive)';
+    return 'TrainingPlanModel(id: $id, name: $name, createdAt: $createdAt, daysPerWeek: $daysPerWeek, experienceLevel: $experienceLevel, goal: $goal, mesocycleWeeks: $mesocycleWeeks, isGenerated: $isGenerated, recommendedSchedule: $recommendedSchedule, isActive: $isActive)';
   }
 
   @override
@@ -298,6 +318,7 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
                 other.daysPerWeek == daysPerWeek) &&
             (identical(other.experienceLevel, experienceLevel) ||
                 other.experienceLevel == experienceLevel) &&
+            (identical(other.goal, goal) || other.goal == goal) &&
             (identical(other.mesocycleWeeks, mesocycleWeeks) ||
                 other.mesocycleWeeks == mesocycleWeeks) &&
             (identical(other.isGenerated, isGenerated) ||
@@ -319,6 +340,7 @@ class _$TrainingPlanModelImpl implements _TrainingPlanModel {
     createdAt,
     daysPerWeek,
     experienceLevel,
+    goal,
     mesocycleWeeks,
     isGenerated,
     const DeepCollectionEquality().hash(_recommendedSchedule),
@@ -349,6 +371,7 @@ abstract class _TrainingPlanModel implements TrainingPlanModel {
     @JsonKey(name: 'created_at') final DateTime? createdAt,
     @JsonKey(name: 'days_per_week') required final int daysPerWeek,
     @JsonKey(name: 'experience_level') final String experienceLevel,
+    final String? goal,
     @JsonKey(name: 'mesocycle_weeks') final int? mesocycleWeeks,
     @JsonKey(name: 'is_generated') final bool isGenerated,
     @JsonKey(name: 'recommended_schedule')
@@ -372,6 +395,10 @@ abstract class _TrainingPlanModel implements TrainingPlanModel {
   @override
   @JsonKey(name: 'experience_level')
   String get experienceLevel;
+
+  /// `hypertrophy` or `strength`; drives the volume targets.
+  @override
+  String? get goal;
   @override
   @JsonKey(name: 'mesocycle_weeks')
   int? get mesocycleWeeks;
@@ -1143,7 +1170,7 @@ mixin _$ExerciseCatalogModel {
   @JsonKey(name: 'rir_only')
   bool get rirOnly => throw _privateConstructorUsedError;
 
-  /// Muscle -> share of a set (1.0 prime mover, 0.5 synergist, 0.25 minor).
+  /// Muscle -> share of a set (1.0 direct, 0.5 indirect).
   @JsonKey(name: 'muscle_weights')
   Map<String, double> get muscleWeights => throw _privateConstructorUsedError;
 
@@ -1352,10 +1379,10 @@ class _$ExerciseCatalogModelImpl extends _ExerciseCatalogModel {
   @JsonKey(name: 'rir_only')
   final bool rirOnly;
 
-  /// Muscle -> share of a set (1.0 prime mover, 0.5 synergist, 0.25 minor).
+  /// Muscle -> share of a set (1.0 direct, 0.5 indirect).
   final Map<String, double> _muscleWeights;
 
-  /// Muscle -> share of a set (1.0 prime mover, 0.5 synergist, 0.25 minor).
+  /// Muscle -> share of a set (1.0 direct, 0.5 indirect).
   @override
   @JsonKey(name: 'muscle_weights')
   Map<String, double> get muscleWeights {
@@ -1453,7 +1480,7 @@ abstract class _ExerciseCatalogModel extends ExerciseCatalogModel {
   @JsonKey(name: 'rir_only')
   bool get rirOnly;
 
-  /// Muscle -> share of a set (1.0 prime mover, 0.5 synergist, 0.25 minor).
+  /// Muscle -> share of a set (1.0 direct, 0.5 indirect).
   @override
   @JsonKey(name: 'muscle_weights')
   Map<String, double> get muscleWeights;
@@ -2351,6 +2378,7 @@ mixin _$TrainingPlanDraft {
   String get name => throw _privateConstructorUsedError;
   List<WorkoutDraft> get workouts => throw _privateConstructorUsedError;
   String? get experienceLevel => throw _privateConstructorUsedError;
+  String? get goal => throw _privateConstructorUsedError;
   bool get isGenerated => throw _privateConstructorUsedError;
 
   /// 7 entries (Mon–Sun): workout name or null for a rest day.
@@ -2374,6 +2402,7 @@ abstract class $TrainingPlanDraftCopyWith<$Res> {
     String name,
     List<WorkoutDraft> workouts,
     String? experienceLevel,
+    String? goal,
     bool isGenerated,
     List<String?>? recommendedSchedule,
   });
@@ -2397,6 +2426,7 @@ class _$TrainingPlanDraftCopyWithImpl<$Res, $Val extends TrainingPlanDraft>
     Object? name = null,
     Object? workouts = null,
     Object? experienceLevel = freezed,
+    Object? goal = freezed,
     Object? isGenerated = null,
     Object? recommendedSchedule = freezed,
   }) {
@@ -2413,6 +2443,10 @@ class _$TrainingPlanDraftCopyWithImpl<$Res, $Val extends TrainingPlanDraft>
             experienceLevel: freezed == experienceLevel
                 ? _value.experienceLevel
                 : experienceLevel // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            goal: freezed == goal
+                ? _value.goal
+                : goal // ignore: cast_nullable_to_non_nullable
                       as String?,
             isGenerated: null == isGenerated
                 ? _value.isGenerated
@@ -2441,6 +2475,7 @@ abstract class _$$TrainingPlanDraftImplCopyWith<$Res>
     String name,
     List<WorkoutDraft> workouts,
     String? experienceLevel,
+    String? goal,
     bool isGenerated,
     List<String?>? recommendedSchedule,
   });
@@ -2463,6 +2498,7 @@ class __$$TrainingPlanDraftImplCopyWithImpl<$Res>
     Object? name = null,
     Object? workouts = null,
     Object? experienceLevel = freezed,
+    Object? goal = freezed,
     Object? isGenerated = null,
     Object? recommendedSchedule = freezed,
   }) {
@@ -2479,6 +2515,10 @@ class __$$TrainingPlanDraftImplCopyWithImpl<$Res>
         experienceLevel: freezed == experienceLevel
             ? _value.experienceLevel
             : experienceLevel // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        goal: freezed == goal
+            ? _value.goal
+            : goal // ignore: cast_nullable_to_non_nullable
                   as String?,
         isGenerated: null == isGenerated
             ? _value.isGenerated
@@ -2500,6 +2540,7 @@ class _$TrainingPlanDraftImpl implements _TrainingPlanDraft {
     required this.name,
     required final List<WorkoutDraft> workouts,
     this.experienceLevel,
+    this.goal,
     this.isGenerated = false,
     final List<String?>? recommendedSchedule,
   }) : _workouts = workouts,
@@ -2517,6 +2558,8 @@ class _$TrainingPlanDraftImpl implements _TrainingPlanDraft {
 
   @override
   final String? experienceLevel;
+  @override
+  final String? goal;
   @override
   @JsonKey()
   final bool isGenerated;
@@ -2537,7 +2580,7 @@ class _$TrainingPlanDraftImpl implements _TrainingPlanDraft {
 
   @override
   String toString() {
-    return 'TrainingPlanDraft(name: $name, workouts: $workouts, experienceLevel: $experienceLevel, isGenerated: $isGenerated, recommendedSchedule: $recommendedSchedule)';
+    return 'TrainingPlanDraft(name: $name, workouts: $workouts, experienceLevel: $experienceLevel, goal: $goal, isGenerated: $isGenerated, recommendedSchedule: $recommendedSchedule)';
   }
 
   @override
@@ -2549,6 +2592,7 @@ class _$TrainingPlanDraftImpl implements _TrainingPlanDraft {
             const DeepCollectionEquality().equals(other._workouts, _workouts) &&
             (identical(other.experienceLevel, experienceLevel) ||
                 other.experienceLevel == experienceLevel) &&
+            (identical(other.goal, goal) || other.goal == goal) &&
             (identical(other.isGenerated, isGenerated) ||
                 other.isGenerated == isGenerated) &&
             const DeepCollectionEquality().equals(
@@ -2563,6 +2607,7 @@ class _$TrainingPlanDraftImpl implements _TrainingPlanDraft {
     name,
     const DeepCollectionEquality().hash(_workouts),
     experienceLevel,
+    goal,
     isGenerated,
     const DeepCollectionEquality().hash(_recommendedSchedule),
   );
@@ -2584,6 +2629,7 @@ abstract class _TrainingPlanDraft implements TrainingPlanDraft {
     required final String name,
     required final List<WorkoutDraft> workouts,
     final String? experienceLevel,
+    final String? goal,
     final bool isGenerated,
     final List<String?>? recommendedSchedule,
   }) = _$TrainingPlanDraftImpl;
@@ -2594,6 +2640,8 @@ abstract class _TrainingPlanDraft implements TrainingPlanDraft {
   List<WorkoutDraft> get workouts;
   @override
   String? get experienceLevel;
+  @override
+  String? get goal;
   @override
   bool get isGenerated;
 

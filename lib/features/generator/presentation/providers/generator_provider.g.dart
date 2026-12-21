@@ -6,7 +6,7 @@ part of 'generator_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$generatorNotifierHash() => r'1e3800e9b8f860f006a64aa07884a80ba36f2a7c';
+String _$generatorNotifierHash() => r'33245871727cc995fba274c65705cec17126f194';
 
 /// See also [GeneratorNotifier].
 @ProviderFor(GeneratorNotifier)

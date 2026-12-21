@@ -79,6 +79,7 @@ class TrainingRepository {
             'days_per_week': draft.workouts.length,
             if (draft.experienceLevel != null)
               'experience_level': draft.experienceLevel,
+            'goal': ?draft.goal,
             if (draft.isGenerated) 'is_generated': true,
             if (draft.recommendedSchedule != null)
               'recommended_schedule': draft.recommendedSchedule,

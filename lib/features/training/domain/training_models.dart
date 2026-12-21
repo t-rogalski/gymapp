@@ -16,6 +16,9 @@ class TrainingPlanModel with _$TrainingPlanModel {
     @JsonKey(name: 'experience_level')
     @Default('intermediate')
     String experienceLevel,
+
+    /// `hypertrophy` or `strength`; drives the volume targets.
+    String? goal,
     @JsonKey(name: 'mesocycle_weeks') int? mesocycleWeeks,
     @JsonKey(name: 'is_generated') @Default(false) bool isGenerated,
     @JsonKey(name: 'recommended_schedule') List<String?>? recommendedSchedule,
@@ -157,6 +160,7 @@ class TrainingPlanDraft with _$TrainingPlanDraft {
     required String name,
     required List<WorkoutDraft> workouts,
     String? experienceLevel,
+    String? goal,
     @Default(false) bool isGenerated,
 
     /// 7 entries (Mon–Sun): workout name or null for a rest day.

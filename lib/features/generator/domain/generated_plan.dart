@@ -131,6 +131,7 @@ class GeneratedPlan with _$GeneratedPlan {
     return TrainingPlanDraft(
       name: name,
       experienceLevel: experienceLevel,
+      goal: goal,
       isGenerated: true,
       recommendedSchedule: recommendedSchedule.length == 7
           ? [

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../auth/presentation/providers/auth_provider.dart';
 import '../../domain/training_models.dart';
 import '../providers/training_provider.dart';
 import '../../../volume/presentation/widgets/volume_section.dart';
@@ -48,10 +47,7 @@ class TrainingPlanWorkoutList extends ConsumerWidget {
           header: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              PlanOverviewHeader(
-                plan: plan,
-                goal: ref.watch(authNotifierProvider).valueOrNull?.goal,
-              ),
+              PlanOverviewHeader(plan: plan),
               if (plan.recommendedSchedule case final schedule?) ...[
                 const SizedBox(height: 14),
                 Card(
