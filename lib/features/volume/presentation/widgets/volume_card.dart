@@ -15,7 +15,7 @@ class VolumeCard extends StatelessWidget {
     required this.volume,
     required this.onRetry,
     required this.title,
-    this.subtitle = 'Powtórzenia na mięsień w każdej sesji',
+    this.subtitle = 'Serie na mięsień w każdej sesji',
     super.key,
   });
 
